@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { Badge } from '@/components/ui';
 import type { Experience } from '@/data/experience';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -62,13 +64,23 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
         ))}
       </ul>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 mb-4">
         {experience.technologies.map((tech) => (
           <Badge key={tech} variant="secondary" size="sm">
             {tech}
           </Badge>
         ))}
       </div>
+
+      {experience.caseStudySlug && (
+        <Link
+          href={`/portfolio/${experience.caseStudySlug}`}
+          className="inline-flex items-center text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
+        >
+          {t('portfolio.viewCaseStudy')}
+          <ArrowRight className="w-4 h-4 ml-1" />
+        </Link>
+      )}
     </div>
   );
 }

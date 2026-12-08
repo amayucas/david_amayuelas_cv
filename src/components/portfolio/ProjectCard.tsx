@@ -103,7 +103,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           href={`/portfolio/${project.slug}`}
           className="inline-flex items-center text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
         >
-          {t('portfolio.viewDetails')}
+          {project.caseStudy ? t('portfolio.viewCaseStudy') : t('portfolio.viewDetails')}
           <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>

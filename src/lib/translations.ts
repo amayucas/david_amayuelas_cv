@@ -61,6 +61,31 @@ export const translations: Record<Locale, Record<string, string>> = {
     'portfolio.viewLiveSite': 'Ver Sitio en Vivo',
     'portfolio.viewSource': 'Ver Código Fuente',
     'portfolio.projectNotFound': 'Proyecto No Encontrado',
+    'portfolio.viewCaseStudy': 'Ver caso de estudio',
+    'portfolio.architecture': 'Arquitectura',
+    'portfolio.codeFromProject': 'Código del proyecto',
+    'portfolio.proprietaryCode': 'Código propietario',
+    'portfolio.architectureDiagramNote': 'Diagrama de la arquitectura real del proyecto, de arriba a abajo.',
+
+    // Impact bar
+    'impact.years': '7+ años',
+    'impact.yearsLabel': 'de experiencia mobile',
+    'impact.swiftui': '6 años',
+    'impact.swiftuiLabel': 'SwiftUI · Combine · Concurrency',
+    'impact.users': 'Millones',
+    'impact.usersLabel': 'de usuarios activos',
+    'impact.stability': '+70%',
+    'impact.stabilityLabel': 'estabilidad de la app',
+    'impact.deploy': '−30%',
+    'impact.deployLabel': 'tiempos de despliegue',
+
+    // Case study
+    'casestudy.context': 'Contexto',
+    'casestudy.challenge': 'El reto',
+    'casestudy.architecture': 'Arquitectura',
+    'casestudy.pipeline': 'Pipeline de CI/CD',
+    'casestudy.results': 'Resultados',
+    'casestudy.improvement': 'Mejora',
 
     // Contact
     'contact.title': 'Contacto',
@@ -192,6 +217,31 @@ export const translations: Record<Locale, Record<string, string>> = {
     'portfolio.viewLiveSite': 'View Live Site',
     'portfolio.viewSource': 'View Source',
     'portfolio.projectNotFound': 'Project Not Found',
+    'portfolio.viewCaseStudy': 'Read the case study',
+    'portfolio.architecture': 'Architecture',
+    'portfolio.codeFromProject': 'Code from the project',
+    'portfolio.proprietaryCode': 'Proprietary code',
+    'portfolio.architectureDiagramNote': 'Diagram of the project’s real architecture, top to bottom.',
+
+    // Impact bar
+    'impact.years': '7+ years',
+    'impact.yearsLabel': 'of mobile experience',
+    'impact.swiftui': '6 years',
+    'impact.swiftuiLabel': 'SwiftUI · Combine · Concurrency',
+    'impact.users': 'Millions',
+    'impact.usersLabel': 'of active users',
+    'impact.stability': '+70%',
+    'impact.stabilityLabel': 'app stability',
+    'impact.deploy': '−30%',
+    'impact.deployLabel': 'deployment times',
+
+    // Case study
+    'casestudy.context': 'Context',
+    'casestudy.challenge': 'The challenge',
+    'casestudy.architecture': 'Architecture',
+    'casestudy.pipeline': 'CI/CD pipeline',
+    'casestudy.results': 'Results',
+    'casestudy.improvement': 'Improvement',
 
     // Contact
     'contact.title': 'Get In Touch',

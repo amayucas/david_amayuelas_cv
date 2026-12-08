@@ -2,11 +2,13 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Github, Calendar, User, CheckCircle } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Github, Calendar, User, CheckCircle, Lock } from 'lucide-react';
 import { Badge, Button, Card, CardContent } from '@/components/ui';
 import type { Project } from '@/data/projects';
 import { useLanguage } from '@/lib/LanguageContext';
 import { getLocalizedValue } from '@/lib/localized';
+import { ArchitectureDiagram, CodeSamples } from './ArchitectureDiagram';
+import { CaseStudy } from './CaseStudy';
 
 interface ProjectDetailProps {
   project: Project;
@@ -87,6 +89,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
+            className="mb-8"
           >
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
               {t('portfolio.technologiesUsed')}
@@ -99,6 +102,37 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               ))}
             </div>
           </motion.div>
+
+          {project.caseStudy ? (
+            <CaseStudy project={project} />
+          ) : (
+            <>
+              {project.architecture && (
+                <ArchitectureDiagram
+                  title={
+                    getLocalizedValue(project.architecture.title, locale) ??
+                    t('portfolio.architecture')
+                  }
+                  layers={project.architecture.layers}
+                />
+              )}
+              {project.codeSamples && <CodeSamples samples={project.codeSamples} />}
+            </>
+          )}
+
+          {!project.caseStudy && project.proprietaryNote && (
+            <div className="flex items-start gap-3 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-5 mb-8">
+              <Lock className="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="font-medium text-gray-900 dark:text-white mb-1">
+                  {t('portfolio.proprietaryCode')}
+                </p>
+                <p className="text-sm text-gray-700 dark:text-gray-300">
+                  {getLocalizedValue(project.proprietaryNote, locale)}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
 
         <motion.div

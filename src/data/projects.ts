@@ -3,6 +3,37 @@ import type { Localized } from '@/lib/localized';
 export type LocalizedText = Localized<string>;
 export type LocalizedTextList = Localized<string[]>;
 
+export interface ArchitectureLayer {
+  name: string;
+  description: string | LocalizedText;
+  items: string[];
+}
+
+export interface CodeSample {
+  title: string | LocalizedText;
+  file: string;
+  code: string;
+}
+
+export interface CaseStudyMetric {
+  label: string | LocalizedText;
+  value: string;
+  detail: string | LocalizedText;
+}
+
+export interface CaseStudy {
+  intro: string | LocalizedText;
+  context: string | LocalizedText;
+  challenge: string | LocalizedText;
+  architectureIntro: string | LocalizedText;
+  pipelineIntro: string | LocalizedText;
+  pipelineSteps: Array<{
+    title: string | LocalizedText;
+    description: string | LocalizedText;
+  }>;
+  metrics: CaseStudyMetric[];
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -19,6 +50,17 @@ export interface Project {
   githubUrl?: string;
   featured: boolean;
   highlights: string[] | LocalizedTextList;
+  /** Stacked architecture diagram (layers shown top to bottom). */
+  architecture?: {
+    title: string | LocalizedText;
+    layers: ArchitectureLayer[];
+  };
+  /** Real code excerpts copied verbatim from the project's public repo. */
+  codeSamples?: CodeSample[];
+  /** Full case study shown on the project page (Carrefour). */
+  caseStudy?: CaseStudy;
+  /** Note shown when the source code cannot be shared (proprietary work). */
+  proprietaryNote?: string | LocalizedText;
 }
 
 export const projectCategories: string[] = ['All', 'Mobile App', 'IoT', 'Personal Project'];
@@ -58,6 +100,96 @@ export const projects: Project[] = [
         'State handling for loading, empty, and error views with visual feedback',
       ],
     },
+    architecture: {
+      title: { es: 'Arquitectura MVVM', en: 'MVVM architecture' },
+      layers: [
+        {
+          name: 'Views',
+          description: {
+            es: 'Vistas SwiftUI: formulario de búsqueda, selectores de estación y filas de vuelo, con estados de carga, vacío y error.',
+            en: 'SwiftUI views: search form, station pickers and flight rows, with loading, empty and error states.',
+          },
+          items: ['ContentView', 'StationPickerView', 'FlightRowView'],
+        },
+        {
+          name: 'ViewModel',
+          description: {
+            es: 'ObservableObject en @MainActor con estado @Published: estaciones, filtros, pasajeros y resultados.',
+            en: '@MainActor ObservableObject with @Published state: stations, filters, passengers and results.',
+          },
+          items: ['AppViewModel'],
+        },
+        {
+          name: 'Network',
+          description: {
+            es: 'Red con async/await, URLSession y decodificación Codable.',
+            en: 'Networking with async/await, URLSession and Codable decoding.',
+          },
+          items: ['APIService', 'fetchStations()', 'searchFlights(_:)'],
+        },
+        {
+          name: 'API',
+          description: {
+            es: 'API de disponibilidad de Ryanair y catálogo de estaciones.',
+            en: 'Ryanair availability API and stations catalogue.',
+          },
+          items: ['ryanair.com/api/v4/Availability', 'stations.json'],
+        },
+      ],
+    },
+    codeSamples: [
+      {
+        title: {
+          es: 'Carga de estaciones con async/await y Codable',
+          en: 'Loading stations with async/await and Codable',
+        },
+        file: 'Network/ApiService.swift',
+        code: `func fetchStations() async throws -> [Station] {
+    let req = makeRequest(url: stationsURL)
+    let (data, resp) = try await URLSession.shared.data(for: req)
+    guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+        throw URLError(.badServerResponse)
+    }
+    let decoded = try JSONDecoder().decode(StationsResponse.self, from: data)
+    return decoded.stations
+}`,
+      },
+      {
+        title: {
+          es: 'Búsqueda de vuelos en el ViewModel (@MainActor)',
+          en: 'Flight search in the ViewModel (@MainActor)',
+        },
+        file: 'ViewModel/ViewModel.swift',
+        code: `// Search flights with the selected options
+func search() async {
+    guard let o = selectedOrigin?.code, let d = selectedDestination?.code else {
+        errorMessage = "Select at least one origin and destination"; return
+    }
+
+    isLoading = true
+    errorMessage = nil
+    results = []
+
+    do {
+        let q = APIService.FlightQuery(origin: o, destination: d, dateOut: dateOut, adt: adt, teen: teen, chd: chd)
+        let resp = try await APIService.shared.searchFlights(q)
+
+        currency = resp.currency
+        self.results = resp.trips.flatMap { $0.dates.flatMap { $0.flights } }
+
+        if results.isEmpty {
+            self.showNoFlightsAlert = true
+        }
+
+    } catch {
+        self.errorMessage = "Could not load airports list. Please try again."
+        self.showError = true // Asegúrate de mostrar el error
+    }
+
+    isLoading = false
+}`,
+      },
+    ],
   },
   {
     id: 'proj-2',
@@ -93,6 +225,73 @@ export const projects: Project[] = [
         'No external dependencies, 100% Swift',
       ],
     },
+    architecture: {
+      title: { es: 'Arquitectura MVVM', en: 'MVVM architecture' },
+      layers: [
+        {
+          name: 'Views',
+          description: {
+            es: 'Vistas SwiftUI con materiales nativos, haptics y swipe-to-delete.',
+            en: 'SwiftUI views with native materials, haptics and swipe-to-delete.',
+          },
+          items: ['ContentView', 'TimeLineList', 'TimeLineRow', 'AddMed', 'EmptyState'],
+        },
+        {
+          name: 'ViewModel',
+          description: {
+            es: 'ObservableObject que expone los registros con @Published y las operaciones de añadir y eliminar.',
+            en: 'ObservableObject exposing the logs with @Published, plus add and delete operations.',
+          },
+          items: ['MedicationViewModel'],
+        },
+        {
+          name: 'Model',
+          description: {
+            es: 'Tipo de valor para cada registro de medicación.',
+            en: 'Value type for each medication log.',
+          },
+          items: ['MedModel: Identifiable, Equatable, Codable'],
+        },
+        {
+          name: 'Persistence',
+          description: {
+            es: 'Persistencia local: los registros se conservan entre sesiones.',
+            en: 'Local persistence: records are kept across sessions.',
+          },
+          items: ['Local persistence'],
+        },
+      ],
+    },
+    codeSamples: [
+      {
+        title: {
+          es: 'El modelo de cada registro',
+          en: 'The model behind each log entry',
+        },
+        file: 'Models/MedModel.swift',
+        code: `struct MedModel: Identifiable, Equatable, Codable {
+    let id: UUID
+    let medicationName: String
+    let dosage: String
+    let timestamp: Date
+    let notes: String?
+}`,
+      },
+      {
+        title: {
+          es: 'Estado vacío o timeline, según haya registros',
+          en: 'Empty state or timeline, depending on the logs',
+        },
+        file: 'ContentView.swift',
+        code: `Group {
+    if vm.logs.isEmpty {
+        EmptyState { showingAdd = true }
+    } else {
+        TimeLineList(logs: vm.logs)
+    }
+}`,
+      },
+    ],
   },
   {
     id: 'proj-3',
@@ -126,6 +325,132 @@ export const projects: Project[] = [
         'Clean, modular architecture, with reusable components in XCFramework and SPM',
         'Part of Carrefour Spain’s digital transformation program',
       ],
+    },
+    architecture: {
+      title: { es: 'Arquitectura modular MVVM/MVI', en: 'Modular MVVM/MVI architecture' },
+      layers: [
+        {
+          name: 'Features',
+          description: {
+            es: 'Funcionalidades de Mi Carrefour para iOS, desarrolladas principalmente en Swift y SwiftUI.',
+            en: 'Mi Carrefour features for iOS, built mainly in Swift and SwiftUI.',
+          },
+          items: ['Swift', 'SwiftUI', 'UIKit', 'Combine', 'Swift Concurrency'],
+        },
+        {
+          name: 'Architecture',
+          description: {
+            es: 'Arquitectura limpia y modular MVVM/MVI, con separación clara de responsabilidades.',
+            en: 'Clean, modular MVVM/MVI architecture with a clear separation of concerns.',
+          },
+          items: ['MVVM', 'MVI', 'SOLID'],
+        },
+        {
+          name: 'Components',
+          description: {
+            es: 'Componentes reutilizables empaquetados y distribuidos como módulos.',
+            en: 'Reusable components packaged and distributed as modules.',
+          },
+          items: ['XCFramework', 'Swift Package Manager'],
+        },
+        {
+          name: 'Quality & Delivery',
+          description: {
+            es: 'Testing, calidad y despliegue automatizados.',
+            en: 'Automated testing, quality checks and delivery.',
+          },
+          items: ['XCTest', 'Swift Testing', 'Firebase Test Lab', 'Fastlane', 'GitHub Actions', 'SonarQube'],
+        },
+      ],
+    },
+    caseStudy: {
+      intro: {
+        es: 'Mi Carrefour es una de las apps de retail más utilizadas en España, con millones de usuarios activos en iOS y Android para compra online, ofertas y fidelización. Trabajo en ella desde octubre de 2021, principalmente en Swift y SwiftUI en iOS.',
+        en: 'Mi Carrefour is one of the most used retail apps in Spain, with millions of active users on iOS and Android for online shopping, offers and loyalty. I have worked on it since October 2021, mainly in Swift and SwiftUI on iOS.',
+      },
+      context: {
+        es: 'La app es el canal digital principal de Carrefour España y forma parte de su programa de transformación digital. Cada cambio llega a millones de personas, así que la estabilidad y la velocidad de entrega no son opcionales: son el producto.',
+        en: 'The app is Carrefour Spain’s main digital channel and part of its digital transformation program. Every change reaches millions of people, so stability and delivery speed are not optional: they are the product.',
+      },
+      challenge: {
+        es: 'Seguir lanzando funcionalidades para millones de usuarios mientras se mejora la estabilidad de la app y se acortan los tiempos de despliegue, sin romper la experiencia de compra.',
+        en: 'Keep shipping features for millions of users while improving app stability and shortening deployment times, without breaking the shopping experience.',
+      },
+      architectureIntro: {
+        es: 'El trabajo se apoya en una arquitectura limpia y modular MVVM/MVI, con componentes reutilizables empaquetados como XCFrameworks y distribuidos con Swift Package Manager, y revisiones de código y guías de estilo en el equipo.',
+        en: 'The work builds on a clean, modular MVVM/MVI architecture, with reusable components packaged as XCFrameworks and distributed with Swift Package Manager, plus code reviews and style guides within the team.',
+      },
+      pipelineIntro: {
+        es: 'El flujo de entrega combina testing, integración continua y controles de calidad antes de cada despliegue.',
+        en: 'The delivery flow combines testing, continuous integration and quality checks before every release.',
+      },
+      pipelineSteps: [
+        {
+          title: { es: 'Revisión de código', en: 'Code review' },
+          description: {
+            es: 'Revisiones de código y guías de estilo en el equipo.',
+            en: 'Code reviews and style guides within the team.',
+          },
+        },
+        {
+          title: { es: 'Testing', en: 'Testing' },
+          description: {
+            es: 'Tests con XCTest y Swift Testing, y Firebase Test Lab.',
+            en: 'Testing with XCTest and Swift Testing, and Firebase Test Lab.',
+          },
+        },
+        {
+          title: { es: 'CI/CD', en: 'CI/CD' },
+          description: {
+            es: 'Pipelines automatizados con Fastlane y GitHub Actions.',
+            en: 'Automated pipelines with Fastlane and GitHub Actions.',
+          },
+        },
+        {
+          title: { es: 'Calidad', en: 'Quality gates' },
+          description: {
+            es: 'Controles de calidad con SonarQube.',
+            en: 'Quality checks with SonarQube.',
+          },
+        },
+        {
+          title: { es: 'Despliegue', en: 'Release' },
+          description: {
+            es: 'Tiempos de despliegue reducidos en un 30%.',
+            en: 'Deployment times reduced by 30%.',
+          },
+        },
+      ],
+      metrics: [
+        {
+          label: { es: 'Estabilidad de la app', en: 'App stability' },
+          value: '+70%',
+          detail: {
+            es: 'Mejora de la estabilidad general con desarrollo nativo Swift/SwiftUI, CI/CD automatizado y controles de calidad.',
+            en: 'Overall stability improvement through native Swift/SwiftUI development, automated CI/CD and quality checks.',
+          },
+        },
+        {
+          label: { es: 'Tiempos de despliegue', en: 'Deployment times' },
+          value: '−30%',
+          detail: {
+            es: 'Reducción de los tiempos de despliegue con pipelines de CI/CD en Fastlane y GitHub Actions.',
+            en: 'Deployment times reduced with CI/CD pipelines in Fastlane and GitHub Actions.',
+          },
+        },
+        {
+          label: { es: 'Usuarios activos', en: 'Active users' },
+          value: 'Millones',
+          detail: {
+            es: 'Millones de usuarios activos en Android e iOS.',
+            en: 'Millions of active users on Android and iOS.',
+          },
+        },
+      ],
+    },
+    proprietaryNote: {
+      es: 'El código de la app de Carrefour es propietario y no se puede compartir. La arquitectura y el pipeline descritos arriba son un resumen de cómo está construido el trabajo, sin código interno.',
+      en: 'The Carrefour app code is proprietary and cannot be shared. The architecture and pipeline described above summarise how the work is built, without internal code.',
     },
   },
   {

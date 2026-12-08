@@ -16,6 +16,8 @@ export interface Experience {
   description: string | LocalizedText;
   achievements: string[] | LocalizedTextList;
   technologies: string[];
+  /** Slug of the portfolio project page with the full case study, if any. */
+  caseStudySlug?: string;
 }
 
 export const experience: Experience[] = [
@@ -55,6 +57,7 @@ export const experience: Experience[] = [
       ],
     },
     technologies: ['Swift', 'SwiftUI', 'UIKit', 'Combine', 'Swift Concurrency', 'XCFramework', 'Swift Package Manager', 'MVVM', 'MVI', 'Fastlane', 'GitHub Actions', 'SonarQube', 'XCTest', 'Firebase', 'Kotlin', 'Jetpack Compose', 'CI/CD'],
+    caseStudySlug: 'app-carrefour-espana',
   },
   {
     id: 'exp-2',

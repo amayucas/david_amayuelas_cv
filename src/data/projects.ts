@@ -315,13 +315,13 @@ func search() async {
     highlights: {
       es: [
         'Millones de usuarios activos en Android e iOS',
-        'Estabilidad de la app mejorada en un 70% y tiempos de despliegue reducidos en un 30%',
+        'Estabilidad de la app mejorada en un 70% hasta superar el 95% y tiempos de despliegue reducidos en un 30%',
         'Arquitectura limpia y modular, con componentes reutilizables en XCFramework y SPM',
         'Parte del proceso de transformación digital de Carrefour España',
       ],
       en: [
         'Millions of active users on Android and iOS',
-        'App stability improved by 70% and deployment times reduced by 30%',
+        'App stability improved by 70% to over 95% and deployment times reduced by 30%',
         'Clean, modular architecture, with reusable components in XCFramework and SPM',
         'Part of Carrefour Spain’s digital transformation program',
       ],
@@ -423,11 +423,11 @@ func search() async {
       ],
       metrics: [
         {
-          label: { es: 'Estabilidad de la app', en: 'App stability' },
-          value: '+70%',
+          label: { es: 'Estabilidad actual de la app', en: 'Current app stability' },
+          value: '>95%',
           detail: {
-            es: 'Mejora de la estabilidad general con desarrollo nativo Swift/SwiftUI, CI/CD automatizado y controles de calidad.',
-            en: 'Overall stability improvement through native Swift/SwiftUI development, automated CI/CD and quality checks.',
+            es: 'Nivel actual de estabilidad por encima del 95%, tras una mejora del 70% con desarrollo nativo Swift/SwiftUI, CI/CD automatizado y controles de calidad.',
+            en: 'Current stability level above 95%, after a 70% improvement through native Swift/SwiftUI development, automated CI/CD and quality checks.',
           },
         },
         {

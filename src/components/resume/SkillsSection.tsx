@@ -77,6 +77,11 @@ const categoryIcons: Record<string, React.ReactNode> = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
     </svg>
   ),
+  'IA (proyectos propios)': (
+    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+    </svg>
+  ),
 };
 
 function SkillChip({ skill, yearsSuffix }: { skill: Skill; yearsSuffix: string }) {
@@ -101,11 +106,16 @@ function SkillChip({ skill, yearsSuffix }: { skill: Skill; yearsSuffix: string }
 }
 
 function SkillCategory({ category, index, categoryLabel, yearsSuffix }: { category: string; index: number; categoryLabel: string; yearsSuffix: string }) {
+  const { t } = useLanguage();
   const categorySkills = getSkillsByCategory(category);
   if (categorySkills.length === 0) return null;
 
   // Sort skills by level (highest first)
   const sortedSkills = [...categorySkills].sort((a, b) => b.level - a.level);
+  // The AI category is personal exploration, not professional work:
+  // frame it explicitly so it is never read as mobile AI/ML experience.
+  const framingNote =
+    category === 'IA (proyectos propios)' ? t('skills.aiNote') : null;
 
   return (
     <motion.div
@@ -128,6 +138,11 @@ function SkillCategory({ category, index, categoryLabel, yearsSuffix }: { catego
           <SkillChip key={skill.name} skill={skill} yearsSuffix={yearsSuffix} />
         ))}
       </div>
+      {framingNote && (
+        <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          {framingNote}
+        </p>
+      )}
     </motion.div>
   );
 }

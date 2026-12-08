@@ -43,14 +43,14 @@ export const experience: Experience[] = [
     achievements: {
       es: [
         'Desarrollo de funcionalidades clave en la app Mi Carrefour, con millones de usuarios activos',
-        'Mejora de la estabilidad general de la app en un 70% con desarrollo nativo Swift/SwiftUI, CI/CD automatizado y controles de calidad con SonarQube',
+        'Mejora de la estabilidad general de la app en un 70%, hasta situarla por encima del 95%, con desarrollo nativo Swift/SwiftUI, CI/CD automatizado y controles de calidad con SonarQube',
         'Reducción de los tiempos de despliegue en un 30% con pipelines de CI/CD en Fastlane y GitHub Actions',
         'Componentes reutilizables empaquetados como XCFrameworks y distribuidos con Swift Package Manager (SPM)',
         'Testing con XCTest y Swift Testing, y Firebase Test Lab; revisiones de código y guías de estilo en el equipo',
       ],
       en: [
         'Development of key features in the Mi Carrefour app, with millions of active users',
-        'Improved overall app stability by 70% through native Swift/SwiftUI development, automated CI/CD pipelines and SonarQube quality checks',
+        'Improved overall app stability by 70%, taking it above 95%, through native Swift/SwiftUI development, automated CI/CD pipelines and SonarQube quality checks',
         'Reduced deployment times by 30% with CI/CD pipelines in Fastlane and GitHub Actions',
         'Reusable components packaged as XCFrameworks and distributed with Swift Package Manager (SPM)',
         'Testing with XCTest and Swift Testing, and Firebase Test Lab; code reviews and style guides within the team',

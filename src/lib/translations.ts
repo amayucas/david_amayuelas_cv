@@ -24,6 +24,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'skills.title': 'Habilidades y Experiencia',
     'skills.subtitle': 'Tecnologías y herramientas con las que trabajo',
     'skills.proficiency': 'Nivel:',
+    'skills.aiNote': 'Exploración personal y proyectos propios: probar los últimos LLMs, agentes e IAs, con RAG y domótica. No es experiencia profesional de IA/ML en apps móviles ni trabajo en Carrefour.',
     'skills.expert': 'Experto (90%+)',
     'skills.advanced': 'Avanzado (75%+)',
     'skills.intermediate': 'Intermedio (60%+)',
@@ -74,8 +75,8 @@ export const translations: Record<Locale, Record<string, string>> = {
     'impact.swiftuiLabel': 'SwiftUI · Combine · Concurrency',
     'impact.users': 'Millones',
     'impact.usersLabel': 'de usuarios activos',
-    'impact.stability': '+70%',
-    'impact.stabilityLabel': 'estabilidad de la app',
+    'impact.stability': '>95%',
+    'impact.stabilityLabel': 'estabilidad actual de la app',
     'impact.deploy': '−30%',
     'impact.deployLabel': 'tiempos de despliegue',
 
@@ -86,6 +87,8 @@ export const translations: Record<Locale, Record<string, string>> = {
     'casestudy.pipeline': 'Pipeline de CI/CD',
     'casestudy.results': 'Resultados',
     'casestudy.improvement': 'Mejora',
+    'casestudy.stabilityImprovement': 'Mejora de estabilidad',
+    'casestudy.deployImprovement': 'Reducción de despliegues',
 
     // Contact
     'contact.title': 'Contacto',
@@ -148,6 +151,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'category.Lenguajes': 'Lenguajes',
     'category.Backend': 'Backend',
     'category.IA / LLM': 'IA / LLM',
+    'category.IA (proyectos propios)': 'IA (proyectos propios)',
     'category.Cloud': 'Cloud',
     'category.DevOps': 'DevOps',
 
@@ -180,6 +184,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'skills.title': 'Skills & Expertise',
     'skills.subtitle': 'Technologies and tools I work with',
     'skills.proficiency': 'Proficiency:',
+    'skills.aiNote': 'Personal exploration and side projects: trying the latest LLMs, AI agents and AI tools, with RAG and home automation. Not professional AI/ML experience in mobile apps, nor work at Carrefour.',
     'skills.expert': 'Expert (90%+)',
     'skills.advanced': 'Advanced (75%+)',
     'skills.intermediate': 'Intermediate (60%+)',
@@ -230,8 +235,8 @@ export const translations: Record<Locale, Record<string, string>> = {
     'impact.swiftuiLabel': 'SwiftUI · Combine · Concurrency',
     'impact.users': 'Millions',
     'impact.usersLabel': 'of active users',
-    'impact.stability': '+70%',
-    'impact.stabilityLabel': 'app stability',
+    'impact.stability': '>95%',
+    'impact.stabilityLabel': 'current app stability',
     'impact.deploy': '−30%',
     'impact.deployLabel': 'deployment times',
 
@@ -242,6 +247,8 @@ export const translations: Record<Locale, Record<string, string>> = {
     'casestudy.pipeline': 'CI/CD pipeline',
     'casestudy.results': 'Results',
     'casestudy.improvement': 'Improvement',
+    'casestudy.stabilityImprovement': 'Stability improvement',
+    'casestudy.deployImprovement': 'Deployment time reduction',
 
     // Contact
     'contact.title': 'Get In Touch',
@@ -306,6 +313,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'category.Cloud': 'Cloud',
     'category.DevOps': 'DevOps',
     'category.IA / LLM': 'AI / LLM',
+    'category.IA (proyectos propios)': 'AI (personal projects)',
 
     // Misc
     'education.gpa': 'GPA',

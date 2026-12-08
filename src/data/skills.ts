@@ -15,7 +15,7 @@ export interface Language {
   level: 'Native' | 'Fluent' | 'Professional' | 'Intermediate' | 'Basic';
 }
 
-export const skillCategories: string[] = ['Móvil', 'Lenguajes', 'Testing y Calidad', 'DevOps', 'Backend', 'Cloud'];
+export const skillCategories: string[] = ['Móvil', 'Lenguajes', 'Testing y Calidad', 'DevOps', 'Backend', 'Cloud', 'IA (proyectos propios)'];
 
 export const skills: Skill[] = [
   { name: 'iOS (Swift)', level: 95, category: 'Móvil', yearsOfExperience: 6 },
@@ -54,6 +54,15 @@ export const skills: Skill[] = [
   { name: 'MongoDB', level: 70, category: 'Backend', yearsOfExperience: 3 },
 
   { name: 'Google Cloud (GCP)', level: 72, category: 'Cloud', yearsOfExperience: 3 },
+
+  // Personal exploration and side projects with AI: trying the latest LLMs,
+  // AI agents and AI tools, with RAG and AI-powered home automation.
+  // Not professional AI/ML experience in mobile apps, and not work at
+  // Carrefour. No years of experience and modest levels on purpose.
+  { name: 'LLMs', level: 65, category: 'IA (proyectos propios)' },
+  { name: 'AI agents', level: 65, category: 'IA (proyectos propios)' },
+  { name: 'RAG', level: 65, category: 'IA (proyectos propios)' },
+  { name: 'AI-powered home automation', level: 65, category: 'IA (proyectos propios)' },
 ];
 
 export const languages: Language[] = [

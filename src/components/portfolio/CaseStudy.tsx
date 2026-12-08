@@ -29,15 +29,16 @@ export function CaseStudy({ project }: CaseStudyProps) {
     ? getLocalizedValue(project.proprietaryNote, locale)
     : null;
 
-  // Chart values are the same confirmed figures as the metric cards above:
-  // app stability improved by 70%, deployment times reduced by 30%.
+  // The chart shows the two improvements, not the metric cards above:
+  // app stability improved by 70% (current level above 95%) and
+  // deployment times reduced by 30%.
   const chartData = [
     {
-      name: getLocalizedValue(study.metrics[0].label, locale) ?? '',
+      name: t('casestudy.stabilityImprovement'),
       value: 70,
     },
     {
-      name: getLocalizedValue(study.metrics[1].label, locale) ?? '',
+      name: t('casestudy.deployImprovement'),
       value: 30,
     },
   ];

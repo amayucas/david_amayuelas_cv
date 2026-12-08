@@ -79,3 +79,43 @@ export function generateTextResume(locale: Locale = 'es'): string {
     const field = getLocalizedValue(edu.field, locale) ?? '';
     const school = getLocalizedValue(edu.school, locale) ?? '';
     const eduLoc = getLocalizedValue(edu.location, locale) ?? '';
+    lines.push(`${degree}${field ? ` ${field}` : ''} — ${school} (${edu.startYear}–${edu.endYear})`);
+    if (eduLoc) lines.push(`  ${eduLoc}`);
+    lines.push('');
+  });
+
+  // Certifications
+  if (certifications.length > 0) {
+    lines.push(locale === 'es' ? 'CERTIFICACIONES' : 'CERTIFICATIONS');
+    lines.push('-'.repeat(40));
+    certifications.forEach((cert) => {
+      const certName = getLocalizedValue(cert.name, locale) ?? '';
+      const issuer = getLocalizedValue(cert.issuer, locale) ?? '';
+      lines.push(`• ${certName} — ${issuer} (${cert.date})`);
+    });
+    lines.push('');
+  }
+
+  // Languages
+  lines.push(locale === 'es' ? 'IDIOMAS' : 'LANGUAGES');
+  lines.push('-'.repeat(40));
+  languages.forEach((lang) => {
+    const langName = getLocalizedValue(lang.name, locale) ?? '';
+    lines.push(`• ${langName}: ${lang.level}`);
+  });
+
+  return lines.join('\n');
+}
+
+// Structured resume data for JSON downloads
+export function getResumeData() {
+  return {
+    profile,
+    experience,
+    skills,
+    skillCategories,
+    education,
+    certifications,
+    languages,
+  };
+}

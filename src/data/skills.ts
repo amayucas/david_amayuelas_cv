@@ -15,37 +15,45 @@ export interface Language {
   level: 'Native' | 'Fluent' | 'Professional' | 'Intermediate' | 'Basic';
 }
 
-export const skillCategories: string[] = ['Móvil', 'Lenguajes', 'Backend', 'IA / LLM', 'Cloud', 'DevOps'];
+export const skillCategories: string[] = ['Móvil', 'Lenguajes', 'Testing y Calidad', 'DevOps', 'Backend', 'Cloud'];
 
 export const skills: Skill[] = [
-  { name: 'Android (Kotlin)', level: 95, category: 'Móvil', yearsOfExperience: 7 },
-  { name: 'iOS (Swift)', level: 90, category: 'Móvil', yearsOfExperience: 6 },
-  { name: 'Jetpack Compose', level: 88, category: 'Móvil', yearsOfExperience: 3 },
-  { name: 'SwiftUI', level: 82, category: 'Móvil', yearsOfExperience: 3 },
-  { name: 'Clean Architecture / MVVM', level: 90, category: 'Móvil', yearsOfExperience: 5 },
+  { name: 'iOS (Swift)', level: 95, category: 'Móvil', yearsOfExperience: 6 },
+  { name: 'SwiftUI', level: 90, category: 'Móvil', yearsOfExperience: 6 },
+  { name: 'Combine', level: 88, category: 'Móvil', yearsOfExperience: 6 },
+  { name: 'Swift Concurrency (async/await)', level: 88, category: 'Móvil', yearsOfExperience: 6 },
+  { name: 'UIKit', level: 88, category: 'Móvil' },
+  { name: 'Clean Architecture / MVVM / MVI', level: 90, category: 'Móvil', yearsOfExperience: 5 },
+  { name: 'Android (Kotlin)', level: 85, category: 'Móvil', yearsOfExperience: 7 },
+  { name: 'Jetpack Compose', level: 80, category: 'Móvil', yearsOfExperience: 3 },
+  { name: 'XCFramework', level: 85, category: 'Móvil' },
+  { name: 'Swift Package Manager (SPM)', level: 85, category: 'Móvil' },
+  { name: 'CocoaPods', level: 80, category: 'Móvil', yearsOfExperience: 5 },
 
-  { name: 'Kotlin', level: 95, category: 'Lenguajes', yearsOfExperience: 7 },
-  { name: 'Swift', level: 90, category: 'Lenguajes', yearsOfExperience: 6 },
+  { name: 'Swift', level: 95, category: 'Lenguajes', yearsOfExperience: 6 },
+  { name: 'Kotlin', level: 85, category: 'Lenguajes', yearsOfExperience: 7 },
   { name: 'Java', level: 80, category: 'Lenguajes', yearsOfExperience: 5 },
   { name: 'JavaScript', level: 75, category: 'Lenguajes', yearsOfExperience: 4 },
   { name: 'Python', level: 65, category: 'Lenguajes', yearsOfExperience: 3 },
 
+  { name: 'XCTest / Swift Testing', level: 85, category: 'Testing y Calidad' },
+  { name: 'Firebase Test Lab', level: 80, category: 'Testing y Calidad' },
+  { name: 'SonarQube', level: 85, category: 'Testing y Calidad' },
+  { name: 'Firebase', level: 80, category: 'Testing y Calidad' },
+
+  { name: 'Fastlane', level: 88, category: 'DevOps' },
+  { name: 'GitHub Actions', level: 88, category: 'DevOps' },
+  { name: 'CI/CD', level: 85, category: 'DevOps', yearsOfExperience: 4 },
+  { name: 'Git', level: 92, category: 'DevOps', yearsOfExperience: 8 },
+  { name: 'Atlassian suite', level: 88, category: 'DevOps' },
+  { name: 'Agile / Scrum', level: 88, category: 'DevOps', yearsOfExperience: 6 },
+
+  { name: 'REST APIs', level: 92, category: 'Backend', yearsOfExperience: 7 },
   { name: 'Node.js / Express', level: 72, category: 'Backend', yearsOfExperience: 3 },
   { name: 'Django / Python', level: 68, category: 'Backend', yearsOfExperience: 2 },
-  { name: 'REST APIs', level: 92, category: 'Backend', yearsOfExperience: 7 },
   { name: 'MongoDB', level: 70, category: 'Backend', yearsOfExperience: 3 },
 
-  { name: 'Prompt Engineering', level: 82, category: 'IA / LLM', yearsOfExperience: 2 },
-  { name: 'OpenAI API / GPT', level: 78, category: 'IA / LLM', yearsOfExperience: 2 },
-  { name: 'Google Gemini / Gemini CLI', level: 75, category: 'IA / LLM', yearsOfExperience: 1 },
-  { name: 'Claude Code', level: 70, category: 'IA / LLM', yearsOfExperience: 1 },
-  { name: 'Codex', level: 68, category: 'IA / LLM', yearsOfExperience: 1 },
-  { name: 'OpenClaw', level: 65, category: 'IA / LLM', yearsOfExperience: 1 },
-
   { name: 'Google Cloud (GCP)', level: 72, category: 'Cloud', yearsOfExperience: 3 },
-  { name: 'Git', level: 92, category: 'DevOps', yearsOfExperience: 8 },
-  { name: 'CI/CD', level: 80, category: 'DevOps', yearsOfExperience: 4 },
-  { name: 'Agile / Scrum', level: 88, category: 'DevOps', yearsOfExperience: 6 },
 ];
 
 export const languages: Language[] = [

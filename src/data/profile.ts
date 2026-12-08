@@ -21,8 +21,8 @@ export interface Profile {
 export const profile: Profile = {
   name: 'David Amayuelas Díaz',
   title: {
-    es: 'Senior Mobile Developer (Android & iOS)',
-    en: 'Senior Mobile Developer (Android & iOS)',
+    es: 'Senior iOS & Mobile Developer',
+    en: 'Senior iOS & Mobile Developer',
   },
   photo: '/images/profile.jpg',
   email: 'amayudance@gmail.com',
@@ -30,24 +30,25 @@ export const profile: Profile = {
     es: 'Madrid, España',
     en: 'Madrid, Spain',
   },
+  website: 'https://david-amayuelas-cv.vercel.app',
   linkedin: 'https://linkedin.com/in/amayuelas',
   github: 'https://github.com/amayucas',
   summary: {
-    es: 'Si buscas un desarrollador mobile con una sólida base tecnológica y pasión por crear experiencias digitales de primer nivel, has llegado al lugar correcto. Senior Mobile Developer con experiencia en apps Android e iOS, arquitectura limpia y experiencia de usuario de alto impacto.',
-    en: 'If you are looking for a mobile developer with a solid technical foundation and a passion for creating top-tier digital experiences, you have come to the right place. Senior Mobile Developer with experience in Android and iOS apps, clean architecture, and high-impact user experiences.',
+    es: 'Senior iOS & Mobile Developer con más de 7 años de experiencia construyendo apps nativas para millones de usuarios. Especializado en Swift 6, SwiftUI, Combine y Swift Concurrency, con 6 años de experiencia en producción en estas tecnologías, arquitectura MVVM/MVI y automatización de CI/CD. Actualmente en Carrefour España, donde trabajo principalmente en Swift y SwiftUI en la app Mi Carrefour.',
+    en: 'Senior iOS & Mobile Developer with 7+ years of experience building native apps for millions of users. Specialised in Swift 6, SwiftUI, Combine and Swift Concurrency, with 6 years of production experience in these technologies, MVVM/MVI architecture and CI/CD automation. Currently at Carrefour Spain, working primarily in Swift and SwiftUI on the Mi Carrefour app.',
   },
   highlights: {
     es: [
       'Senior Mobile Developer en Carrefour España',
-      'Desarrollo de apps Android e iOS con millones de usuarios',
-      'Especialista en Kotlin, Swift y React Native',
-      'Formación continua: IA, Cloud y arquitecturas modernas',
+      'Apps iOS y Android con millones de usuarios activos',
+      'Especialista en Swift, SwiftUI, Combine y Swift Concurrency',
+      'CI/CD con Fastlane, GitHub Actions y SonarQube; testing con XCTest y Swift Testing',
     ],
     en: [
       'Senior Mobile Developer at Carrefour Spain',
-      'Development of Android and iOS apps with millions of users',
-      'Specialist in Kotlin, Swift and React Native',
-      'Continuous learning: AI, Cloud and modern architectures',
+      'iOS and Android apps with millions of active users',
+      'Specialist in Swift, SwiftUI, Combine and Swift Concurrency',
+      'CI/CD with Fastlane, GitHub Actions and SonarQube; testing with XCTest and Swift Testing',
     ],
   },
 };

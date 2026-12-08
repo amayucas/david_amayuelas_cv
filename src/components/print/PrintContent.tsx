@@ -81,3 +81,66 @@ export function PrintContent() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section className="mb-6">
+        <h2 className="text-lg font-bold mb-2 uppercase tracking-wide">{t('print.skills')}</h2>
+        {skillCategories.map((category) => {
+          const categorySkills = getSkillsByCategory(category);
+          if (categorySkills.length === 0) return null;
+          return (
+            <p key={category} className="text-sm text-gray-700 mb-1">
+              <span className="font-semibold">{category}: </span>
+              {categorySkills.map((s) => s.name).join(', ')}
+            </p>
+          );
+        })}
+      </section>
+
+      {/* Education */}
+      <section className="mb-6">
+        <h2 className="text-lg font-bold mb-2 uppercase tracking-wide">{t('print.education')}</h2>
+        {education.map((edu) => {
+          const degree = getLocalizedValue(edu.degree, locale) ?? '';
+          const school = getLocalizedValue(edu.school, locale) ?? '';
+          return (
+            <p key={edu.id} className="text-sm text-gray-700 mb-1">
+              <span className="font-semibold">{degree}</span> — {school} ({edu.startYear}–{edu.endYear})
+            </p>
+          );
+        })}
+      </section>
+
+      {/* Certifications */}
+      <section className="mb-6">
+        <h2 className="text-lg font-bold mb-2 uppercase tracking-wide">{t('print.certifications')}</h2>
+        {certifications.map((cert) => {
+          const certName = getLocalizedValue(cert.name, locale) ?? '';
+          const issuer = getLocalizedValue(cert.issuer, locale) ?? '';
+          return (
+            <p key={cert.id} className="text-sm text-gray-700 mb-1">
+              {certName} — {issuer} ({cert.date})
+            </p>
+          );
+        })}
+      </section>
+
+      {/* Languages */}
+      <section className="mb-6">
+        <h2 className="text-lg font-bold mb-2 uppercase tracking-wide">{t('print.languages')}</h2>
+        {languages.map((lang) => {
+          const langName = getLocalizedValue(lang.name, locale) ?? '';
+          const label =
+            levelLabels[locale]?.[lang.level] ?? levelLabels.en[lang.level] ?? lang.level;
+          return (
+            <p key={langName} className="text-sm text-gray-700 mb-1">
+              <span className="font-semibold">{langName}:</span> {label}
+            </p>
+          );
+        })}
+      </section>
+    </div>
+  );
+}

@@ -149,6 +149,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     // Skill categories
     'category.Móvil': 'Móvil',
     'category.Lenguajes': 'Lenguajes',
+    'category.Testing y Calidad': 'Testing y Calidad',
     'category.Backend': 'Backend',
     'category.IA / LLM': 'IA / LLM',
     'category.IA (proyectos propios)': 'IA (proyectos propios)',
@@ -309,6 +310,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     // Skill categories
     'category.Móvil': 'Mobile',
     'category.Lenguajes': 'Languages',
+    'category.Testing y Calidad': 'Testing and Quality',
     'category.Backend': 'Backend',
     'category.Cloud': 'Cloud',
     'category.DevOps': 'DevOps',

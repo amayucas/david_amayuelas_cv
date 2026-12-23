@@ -9,3 +9,4 @@ export { CaseStudy } from './CaseStudy';
 export { AppsSection } from './AppsSection';
 export { AvailabilityBadge } from './AvailabilityBadge';
 export { SocialSection } from './SocialSection';
+export { AISection } from './AISection';

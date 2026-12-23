@@ -20,6 +20,7 @@ export function Header() {
     { href: '/#education', label: t('nav.education') },
     { href: '/portfolio', label: t('nav.portfolio') },
     { href: '/#social', label: t('nav.social') },
+    { href: '/#ia', label: t('nav.ai') },
     { href: '/#contact', label: t('nav.contact') },
   ];
 

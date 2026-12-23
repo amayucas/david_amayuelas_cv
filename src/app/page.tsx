@@ -11,7 +11,7 @@ import {
   LanguagesSection,
 } from '@/components/resume';
 import { ContactSection } from '@/components/contact';
-import { ProjectGrid, ImpactBar, AppsSection, AvailabilityBadge, SocialSection } from '@/components/portfolio';
+import { ProjectGrid, ImpactBar, AppsSection, AvailabilityBadge, SocialSection, AISection } from '@/components/portfolio';
 import { Section } from '@/components/ui';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -34,6 +34,7 @@ export default function HomePage() {
       <ImpactBar />
       <AppsSection />
       <SocialSection />
+      <AISection />
 
       <ExperienceTimeline />
       <SkillsSection />

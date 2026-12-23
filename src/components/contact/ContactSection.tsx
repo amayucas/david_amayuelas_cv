@@ -1,6 +1,6 @@
 'use client';
 
-import { Mail, Phone, MapPin, Calendar } from 'lucide-react';
+import { Mail, Phone, MapPin, Calendar, Heart, Coffee } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { Section, Card, CardContent } from '@/components/ui';
 import { ContactForm } from './ContactForm';
@@ -85,6 +85,36 @@ export function ContactSection() {
               </div>
 
               <CalBookingButton />
+
+              <div className="pt-4 border-t border-gray-200 dark:border-gray-800">
+                <h4 className="flex items-center gap-2 font-semibold text-gray-900 dark:text-white">
+                  <Heart className="h-5 w-5 text-rose-500" aria-hidden="true" />
+                  {t('support.title')}
+                </h4>
+                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                  {t('support.description')}
+                </p>
+                <div className="mt-4 grid gap-3">
+                  <a
+                    href="https://www.paypal.com/paypalme/Amayu"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#003087] px-4 py-3 font-semibold text-white transition hover:bg-[#00205c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  >
+                    <Heart className="h-5 w-5" aria-hidden="true" />
+                    {t('support.paypal')}
+                  </a>
+                  <a
+                    href="https://buymeacoffee.com/amayucas"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ffdd00] px-4 py-3 font-semibold text-gray-900 transition hover:bg-[#f5d000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+                  >
+                    <Coffee className="h-5 w-5" aria-hidden="true" />
+                    {t('support.coffee')}
+                  </a>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>

@@ -13,6 +13,10 @@ const knowledge = [
   { icon: Clapperboard, es: ['Divulgación IA', 'Vídeos cortos sobre IA, agentes y noticias tech en TikTok, YouTube y X como @amayucas.'], en: ['AI content', 'Short videos on AI, agents and tech news on TikTok, YouTube and X as @amayucas.'] },
 ];
 
+const verifiedProfiles = [
+  { es: ['Microsoft Learn — Copilot e IA', 'Microsoft · dic. 2026 · 11 insignias y 2 trofeos en rutas de agentes con Copilot Studio y Copilot Chat'], en: ['Microsoft Learn — Copilot and AI', 'Microsoft · Dec 2026 · 11 badges and 2 trophies in Copilot Studio agent and Copilot Chat learning paths'], href: 'https://learn.microsoft.com/es-es/users/davidamayuelas-7669/?username=DAVIDAMAYUELAS-7669&section=activity' },
+];
+
 const projects = [
   { es: ['Estudio de vídeos IA', 'Flujo propio para crear vídeos verticales con escenas visuales, voz en off y subtítulos, y publicarlos en TikTok, YouTube y X.'], en: ['AI video studio', 'My own workflow to create vertical videos with visual scenes, voiceover and subtitles, published to TikTok, YouTube and X.'], href: 'https://www.tiktok.com/@amayucas' },
   { es: ['Canal @amayucas', 'Divulgación de IA y agentes en 30 segundos, sin humo.'], en: ['@amayucas channel', 'AI and agents explained in 30 seconds, no hype.'], href: 'https://www.youtube.com/@amayucas' },
@@ -54,6 +58,15 @@ export function AISection() {
             </div>
           </li>
         ))}
+        {verifiedProfiles.map((c) => { const [title, desc] = locale === 'es' ? c.es : c.en; return (
+          <li key={title} className="flex items-start gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <Award className="mt-1 h-6 w-6 shrink-0 text-violet-700 dark:text-violet-300" aria-hidden="true" />
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white">{title}</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-300">{desc}</p>
+              <a href={c.href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 dark:text-blue-300">{locale === 'es' ? 'Ver perfil' : 'View profile'} <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+            </div>
+          </li>); })}
       </ul>
 
       <h3 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">{locale === 'es' ? 'Proyectos IA' : 'AI projects'}</h3>

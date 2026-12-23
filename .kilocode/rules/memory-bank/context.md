@@ -36,3 +36,8 @@
 - Certifications section now shows 6 featured visual cards (BIG AI Development, Google AI for App Building, Google Cloud Fundamentals, Cloud Security Engineer journey, Advanced Kotlin, Mobile Apps) with gradient headers/icons, credential IDs and Coursera verification links where IDs exist; “Ver todas” expands the remaining certifications (16 total, sorted newest first).
 - LinkedIn public profile checked 2026-12-23: latest visible certification is Certificado de Desarrollo con IA (BIG school, Mar 2026); public page truncates older titles and hides the full list behind sign-in, so no new certification names were invented.
 - Manual light/dark toggle in header (desktop + mobile), persisted in localStorage `theme`; first visit follows system, afterwards the manual choice wins. Tailwind dark variant is class-based and an inline script applies the theme before paint.
+
+## 2026-12-23 — AI section verified profiles
+- Dedicated AI section (#ia) with knowledge, AI certifications already verified on the site (BIG school + Google AI), projects, and explicit non-professional AI/ML framing.
+- Added Microsoft Learn verified profile card (11 badges, 2 trophies, Copilot Studio/Copilot Chat paths, Dec 2026).
+- LinkedIn public recheck 2026-12-23 still truncates certifications (latest visible BIG school Mar 2026); Credential.net wallet and Claude Academy dashboard could not be read publicly, so no specific OpenAI/Claude badge names were added without logged-in verification.

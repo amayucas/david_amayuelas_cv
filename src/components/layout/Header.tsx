@@ -13,14 +13,16 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { t, locale, toggleLanguage } = useLanguage();
 
+  // Order matches the home page scroll order:
+  // about -> apps -> social -> ia -> experience -> skills -> education -> portfolio -> contact
   const navItems = [
     { href: '/#apps', label: t('nav.apps') },
+    { href: '/#social', label: t('nav.social') },
+    { href: '/#ia', label: t('nav.ai') },
     { href: '/#experience', label: t('nav.experience') },
     { href: '/#skills', label: t('nav.skills') },
     { href: '/#education', label: t('nav.education') },
     { href: '/portfolio', label: t('nav.portfolio') },
-    { href: '/#social', label: t('nav.social') },
-    { href: '/#ia', label: t('nav.ai') },
     { href: '/#contact', label: t('nav.contact') },
   ];
 

@@ -12,15 +12,16 @@ interface SideNavProps {
 export function SideNav({ className }: SideNavProps) {
   const { t } = useLanguage();
 
+  // Order matches the home page scroll order.
   const navItems = [
     { href: '/#about', label: t('nav.about'), icon: User },
     { href: '/#apps', label: t('nav.apps'), icon: Smartphone },
+    { href: '/#social', label: t('nav.social'), icon: Share2 },
+    { href: '/#ia', label: t('nav.ai'), icon: BrainCircuit },
     { href: '/#experience', label: t('nav.experience'), icon: Briefcase },
     { href: '/#skills', label: t('nav.skills'), icon: Code },
     { href: '/#education', label: t('nav.education'), icon: GraduationCap },
     { href: '/portfolio', label: t('nav.portfolio'), icon: Folder },
-    { href: '/#social', label: t('nav.social'), icon: Share2 },
-    { href: '/#ia', label: t('nav.ai'), icon: BrainCircuit },
     { href: '/#contact', label: t('nav.contact'), icon: Mail },
   ];
 

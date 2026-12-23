@@ -1,0 +1,112 @@
+'use client';
+
+import Link from 'next/link';
+import { ArrowLeft, ArrowUpRight, Award, BrainCircuit } from 'lucide-react';
+import { Container, Section } from '@/components/ui';
+import { useLanguage } from '@/lib/LanguageContext';
+import { aiBadgeGroups, aiKnowledge, aiProjects } from '@/data/ai';
+import { AIIssuerLogos } from '@/components/portfolio/AIIssuerLogo';
+
+export default function IAPage() {
+  const { locale } = useLanguage();
+  const es = locale === 'es';
+
+  return (
+    <Container size="lg" className="py-12">
+      <Link
+        href="/#ia"
+        className="mb-8 inline-flex items-center gap-2 font-medium text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        {es ? 'Volver al CV' : 'Back to CV'}
+      </Link>
+
+      <Section
+        id="ia-detalle"
+        title={es ? 'Inteligencia Artificial' : 'Artificial Intelligence'}
+        subtitle={
+          es
+            ? 'Certificaciones, conocimientos y proyectos propios con IA. Exploración y divulgación, no experiencia profesional de IA/ML en apps móviles.'
+            : 'AI certifications, knowledge and personal projects. Exploration and content creation, not professional AI/ML experience in mobile apps.'
+        }
+        className="scroll-mt-20"
+      >
+        <div className="mb-8 flex items-start gap-4 rounded-2xl border border-violet-200 bg-violet-50 p-5 dark:border-violet-900 dark:bg-violet-950/40">
+          <BrainCircuit className="mt-1 h-8 w-8 shrink-0 text-violet-700 dark:text-violet-300" aria-hidden="true" />
+          <p className="text-sm leading-6 text-gray-700 dark:text-gray-200">
+            {es
+              ? 'Me encanta probar los últimos LLMs, agentes e IAs y convertirlos en proyectos reales: automatización, RAG, domótica y divulgación en vídeo.'
+              : 'I love testing the latest LLMs, agents and AI tools and turning them into real projects: automation, RAG, home automation and video content.'}
+          </p>
+        </div>
+
+        <div className="mb-10">
+          <AIIssuerLogos locale={locale} />
+        </div>
+
+        <h3 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">{es ? 'Conocimientos' : 'Knowledge'}</h3>
+        <ul className="mb-10 grid gap-5 sm:grid-cols-2" role="list">
+          {aiKnowledge.map((item) => (
+            <li
+              key={item.title.en}
+              className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+            >
+              <h4 className="font-bold text-gray-900 dark:text-white">{item.title[locale]}</h4>
+              <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">{item.desc[locale]}</p>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="mb-6 text-xl font-bold text-gray-900 dark:text-white">
+          {es ? 'Certificaciones de IA' : 'AI certifications'}
+        </h3>
+        {aiBadgeGroups.map((group) => (
+          <div key={group.id} id={group.id} className="mb-10 scroll-mt-24">
+            <h4 className="text-lg font-bold text-gray-900 dark:text-white">{group.issuer[locale]}</h4>
+            <p className="mb-3 text-sm text-gray-600 dark:text-gray-300">{group.note[locale]}</p>
+            <ul className="grid gap-3 sm:grid-cols-2" role="list">
+              {group.badges.map(([name, href]) => (
+                <li
+                  key={href}
+                  className="flex items-start gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+                >
+                  <Award className="mt-1 h-6 w-6 shrink-0 text-violet-700 dark:text-violet-300" aria-hidden="true" />
+                  <div>
+                    <h5 className="font-semibold text-gray-900 dark:text-white">{name}</h5>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 dark:text-blue-300"
+                    >
+                      {es ? 'Ver credencial' : 'View credential'}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <h3 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">{es ? 'Proyectos IA' : 'AI projects'}</h3>
+        <ul className="grid gap-5 sm:grid-cols-3" role="list">
+          {aiProjects.map((project) => (
+            <li key={project.title.en}>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 motion-reduce:transform-none dark:border-gray-800 dark:bg-gray-900"
+              >
+                <h4 className="font-bold text-gray-900 dark:text-white">{project.title[locale]}</h4>
+                <p className="mt-2 flex-1 text-sm leading-6 text-gray-600 dark:text-gray-300">{project.desc[locale]}</p>
+                <span className="mt-4 text-sm font-semibold text-blue-700 dark:text-blue-300">{es ? 'Ver' : 'View'} →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </Container>
+  );
+}

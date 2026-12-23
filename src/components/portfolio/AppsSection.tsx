@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { ArrowRight, Building2, ExternalLink, HeartPulse, Plane, ShoppingBag, Users } from 'lucide-react';
+import { ArrowRight, Building2, ExternalLink, HeartPulse, Plane, ShoppingBag, Truck, Users } from 'lucide-react';
 import { Section } from '@/components/ui';
 import { useLanguage } from '@/lib/LanguageContext';
 
@@ -8,6 +8,7 @@ type AppItem={name:string;kind:'production'|'internal'|'own';icon:typeof Shoppin
 const apps:AppItem[]=[
 {name:'Mi Carrefour',kind:'production',icon:ShoppingBag,logo:'/logos/carrefour.png',accent:'from-blue-600 to-cyan-500',es:'App de Carrefour España para millones de usuarios. Desarrollo iOS principalmente con Swift y SwiftUI; estabilidad superior al 95%.',en:'Carrefour Spain app for millions of users. iOS development mainly with Swift and SwiftUI; stability above 95%.',tags:['SwiftUI','Combine','MVVM/MVI','CI/CD'],href:'/portfolio/app-carrefour-espana',cta:'viewCase'},
 {name:'App interna de RR. HH. · Carrefour',kind:'internal',icon:Users,logo:'/logos/carrefour.png',accent:'from-indigo-600 to-blue-500',es:'App creada desde cero para una plantilla de 50.000 empleados.',en:'App built from scratch for a 50,000-employee workforce.',tags:['iOS','Android','Producto interno'],cta:'viewProject'},
+{name:'App de transporte · Carrefour',kind:'internal',icon:Truck,accent:'from-amber-500 to-orange-600',es:'Colaboración en la app de transporte de Carrefour.',en:'Collaboration on the Carrefour transport app.',tags:['Carrefour','Transporte'],cta:'viewProject'},
 {name:'IMbox.me',kind:'production',icon:Building2,logo:'/logos/imbox.png',accent:'from-violet-600 to-fuchsia-500',es:'Aplicación Android de mensajería empresarial: desarrollo y diseño, coordinando con varios equipos.',en:'Android business-messaging app: development and design, coordinating with multiple teams.',tags:['Android','Java','Mensajería empresarial'],href:'https://www.imbox.me',external:true,cta:'visit'},
 {name:'Ryanair Finder',kind:'own',icon:Plane,accent:'from-sky-500 to-blue-700',es:'App iOS propia para buscar vuelos con SwiftUI, async/await y arquitectura MVVM.',en:'My own iOS flight-search app with SwiftUI, async/await and MVVM architecture.',tags:['SwiftUI','async/await','MVVM'],href:'/portfolio/ryanair-lab',cta:'viewProject'},
 {name:'MyMeds',kind:'own',icon:HeartPulse,accent:'from-emerald-500 to-teal-600',es:'App iOS propia para registrar la toma de medicamentos, con SwiftUI, MVVM y persistencia local con Core Data.',en:'My own iOS medication-log app with SwiftUI, MVVM and local Core Data persistence.',tags:['SwiftUI','Core Data','MVVM'],href:'/portfolio/mymeds',cta:'viewProject'},

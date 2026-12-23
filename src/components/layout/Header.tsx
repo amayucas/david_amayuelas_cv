@@ -7,6 +7,7 @@ import { Button } from '@/components/ui';
 import { profile } from '@/data/profile';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/lib/LanguageContext';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -46,6 +47,7 @@ export function Header() {
               <Download className="w-4 h-4 mr-2" />
               {t('nav.resume')}
             </Button>
+            <ThemeToggle />
             <button
               onClick={toggleLanguage}
               className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white border border-gray-300 dark:border-gray-700 rounded-lg transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
@@ -73,7 +75,7 @@ export function Header() {
           id="mobile-navigation"
           className={cn(
             'lg:hidden overflow-hidden transition-all duration-300',
-            isMenuOpen ? 'max-h-96 pb-4' : 'max-h-0'
+            isMenuOpen ? 'max-h-[32rem] pb-4' : 'max-h-0'
           )}
         >
           <nav className="flex flex-col gap-2">
@@ -92,6 +94,7 @@ export function Header() {
                 <Download className="w-4 h-4 mr-2" />
                 {t('nav.downloadResume')}
               </Button>
+              <ThemeToggle className="w-full py-2" />
               <button
                 onClick={toggleLanguage}
                 className="flex items-center justify-center gap-1 px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white border border-gray-300 dark:border-gray-700 rounded-lg transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"

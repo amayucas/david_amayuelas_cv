@@ -27,6 +27,7 @@ export interface Certification {
   expirationDate?: string;
   credentialId?: string;
   credentialUrl?: string;
+  featured?: boolean;
 }
 
 export interface Award {
@@ -111,6 +112,7 @@ export const education: Education[] = [
 export const certifications: Certification[] = [
   {
     id: 'cert-1',
+    featured: true,
     name: {
       es: 'Certificado de Desarrollo con IA',
       en: 'AI Development Certification',
@@ -126,6 +128,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'cert-3',
+    featured: true,
     name: {
       es: 'Google Cloud Fundamentals: Core Infrastructure en Español',
       en: 'Google Cloud Fundamentals: Core Infrastructure',
@@ -133,9 +136,11 @@ export const certifications: Certification[] = [
     issuer: { es: 'Coursera', en: 'Coursera' },
     date: '2022-11',
     credentialId: '44LW6DYXEGKG',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/44LW6DYXEGKG',
   },
   {
     id: 'cert-4',
+    featured: true,
     name: {
       es: 'Preparing for Your Professional Cloud Security Engineer Journey',
       en: 'Preparing for Your Professional Cloud Security Engineer Journey',
@@ -143,6 +148,7 @@ export const certifications: Certification[] = [
     issuer: { es: 'Coursera', en: 'Coursera' },
     date: '2022-11',
     credentialId: 'C2M4U67L7C4V',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/C2M4U67L7C4V',
   },
   {
     id: 'cert-5',
@@ -162,6 +168,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'cert-7',
+    featured: true,
     name: { es: 'Advanced Kotlin', en: 'Advanced Kotlin' },
     issuer: { es: 'KeepCoding®', en: 'KeepCoding®' },
     date: '2018-07',
@@ -179,6 +186,7 @@ export const certifications: Certification[] = [
   },
   {
     id: 'cert-9',
+    featured: true,
     name: { es: 'Mobile Apps', en: 'Mobile Apps' },
     issuer: { es: 'Actívate con Google', en: 'Actívate con Google' },
     date: '2017-02',
@@ -195,10 +203,12 @@ export const certifications: Certification[] = [
   },
   {
     id: 'cert-11',
+    featured: true,
     name: { es: 'AI for App Building', en: 'AI for App Building' },
     issuer: { es: 'Google', en: 'Google' },
     date: '2026-06',
     credentialId: 'Y7ASFRT7ZGJY',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/Y7ASFRT7ZGJY',
   },
   {
     id: 'cert-12',
@@ -206,6 +216,7 @@ export const certifications: Certification[] = [
     issuer: { es: 'Google', en: 'Google' },
     date: '2026-06',
     credentialId: 'GT2A0EX9YLUD',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/GT2A0EX9YLUD',
   },
   {
     id: 'cert-13',
@@ -213,6 +224,7 @@ export const certifications: Certification[] = [
     issuer: { es: 'Google', en: 'Google' },
     date: '2026-06',
     credentialId: 'O5XJLCMV9LBH',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/O5XJLCMV9LBH',
   },
   {
     id: 'cert-14',
@@ -223,6 +235,7 @@ export const certifications: Certification[] = [
     issuer: { es: 'Google', en: 'Google' },
     date: '2026-06',
     credentialId: '66GQZZ7WAQXX',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/66GQZZ7WAQXX',
   },
   {
     id: 'cert-15',
@@ -230,6 +243,7 @@ export const certifications: Certification[] = [
     issuer: { es: 'Google', en: 'Google' },
     date: '2026-06',
     credentialId: '1AXB8CPMT0US',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/1AXB8CPMT0US',
   },
   {
     id: 'cert-16',
@@ -240,6 +254,7 @@ export const certifications: Certification[] = [
     issuer: { es: 'Google', en: 'Google' },
     date: '2026-06',
     credentialId: 'BMENNNGIRDEP',
+    credentialUrl: 'https://www.coursera.org/account/accomplishments/verify/BMENNNGIRDEP',
   },
 ];
 

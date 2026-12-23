@@ -54,6 +54,9 @@ export const translations: Record<Locale, Record<string, string>> = {
     'certifications.issued': 'Emitida',
     'certifications.expires': 'Caduca',
     'certifications.viewCredential': 'Ver Credencial',
+    'certifications.viewAll': 'Ver todas las certificaciones',
+    'certifications.showLess': 'Ver menos',
+    'certifications.featured': 'Destacada',
 
     // Languages
     'languages.title': 'Idiomas',
@@ -227,6 +230,9 @@ export const translations: Record<Locale, Record<string, string>> = {
     'certifications.issued': 'Issued',
     'certifications.expires': 'Expires',
     'certifications.viewCredential': 'View Credential',
+    'certifications.viewAll': 'View all certifications',
+    'certifications.showLess': 'Show less',
+    'certifications.featured': 'Featured',
 
     // Languages
     'languages.title': 'Languages',

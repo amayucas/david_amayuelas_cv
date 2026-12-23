@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, Calendar } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { Section, Card, CardContent } from '@/components/ui';
 import { ContactForm } from './ContactForm';
+import { CalBookingButton } from './CalBookingButton';
 import { SocialLinks } from './SocialLinks';
 import { useLanguage } from '@/lib/LanguageContext';
 import { getLocalizedValue } from '@/lib/localized';
@@ -82,6 +83,8 @@ export function ContactSection() {
                 </p>
                 <SocialLinks size="md" />
               </div>
+
+              <CalBookingButton />
             </CardContent>
           </Card>
         </div>

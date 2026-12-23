@@ -11,12 +11,11 @@ import {
   LanguagesSection,
 } from '@/components/resume';
 import { ContactSection } from '@/components/contact';
-import { ProjectGrid, ImpactBar } from '@/components/portfolio';
+import { ProjectGrid, ImpactBar, AppsSection, AvailabilityBadge } from '@/components/portfolio';
 import { Section } from '@/components/ui';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
-import { VisitCounter } from '@/components/VisitCounter';
 
 export default function HomePage() {
   const { t } = useLanguage();
@@ -24,7 +23,7 @@ export default function HomePage() {
   return (
     <Container size="lg" className="py-12">
       <div className="mb-6 flex justify-end">
-        <VisitCounter />
+        <AvailabilityBadge />
       </div>
 
       <section id="about" className="mb-16">
@@ -33,6 +32,7 @@ export default function HomePage() {
       </section>
 
       <ImpactBar />
+      <AppsSection />
 
       <ExperienceTimeline />
       <SkillsSection />

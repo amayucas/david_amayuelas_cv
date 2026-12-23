@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { User, Briefcase, Code, GraduationCap, Folder, Mail } from 'lucide-react';
+import { User, Briefcase, Code, GraduationCap, Folder, Mail, Smartphone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/lib/LanguageContext';
 
@@ -14,6 +14,7 @@ export function SideNav({ className }: SideNavProps) {
 
   const navItems = [
     { href: '/#about', label: t('nav.about'), icon: User },
+    { href: '/#apps', label: t('nav.apps'), icon: Smartphone },
     { href: '/#experience', label: t('nav.experience'), icon: Briefcase },
     { href: '/#skills', label: t('nav.skills'), icon: Code },
     { href: '/#education', label: t('nav.education'), icon: GraduationCap },
@@ -33,6 +34,7 @@ export function SideNav({ className }: SideNavProps) {
           <li key={href}>
             <Link
               href={href}
+              aria-label={label}
               className="flex items-center gap-3 p-3 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors group relative"
             >
               <Icon className="w-5 h-5" />

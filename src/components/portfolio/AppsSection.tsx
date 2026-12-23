@@ -1,0 +1,33 @@
+'use client';
+import Link from 'next/link';
+import { ArrowRight, Building2, ExternalLink, HeartPulse, Plane, ShoppingBag, Users } from 'lucide-react';
+import { Section } from '@/components/ui';
+import { useLanguage } from '@/lib/LanguageContext';
+
+type AppItem={name:string;kind:'production'|'internal'|'own';icon:typeof ShoppingBag;logo?:string;accent:string;es:string;en:string;tags:string[];href?:string;external?:boolean;cta:'viewCase'|'viewProject'|'visit'};
+const apps:AppItem[]=[
+{name:'Mi Carrefour',kind:'production',icon:ShoppingBag,logo:'/logos/carrefour.png',accent:'from-blue-600 to-cyan-500',es:'App de Carrefour España para millones de usuarios. Desarrollo iOS principalmente con Swift y SwiftUI; estabilidad superior al 95%.',en:'Carrefour Spain app for millions of users. iOS development mainly with Swift and SwiftUI; stability above 95%.',tags:['SwiftUI','Combine','MVVM/MVI','CI/CD'],href:'/portfolio/app-carrefour-espana',cta:'viewCase'},
+{name:'App interna de RR. HH. · Carrefour',kind:'internal',icon:Users,logo:'/logos/carrefour.png',accent:'from-indigo-600 to-blue-500',es:'App creada desde cero para una plantilla de 50.000 empleados.',en:'App built from scratch for a 50,000-employee workforce.',tags:['iOS','Android','Producto interno'],cta:'viewProject'},
+{name:'IMbox.me',kind:'production',icon:Building2,logo:'/logos/imbox.png',accent:'from-violet-600 to-fuchsia-500',es:'Aplicación Android de mensajería empresarial: desarrollo y diseño, coordinando con varios equipos.',en:'Android business-messaging app: development and design, coordinating with multiple teams.',tags:['Android','Java','Mensajería empresarial'],href:'https://www.imbox.me',external:true,cta:'visit'},
+{name:'Ryanair Finder',kind:'own',icon:Plane,accent:'from-sky-500 to-blue-700',es:'App iOS propia para buscar vuelos con SwiftUI, async/await y arquitectura MVVM.',en:'My own iOS flight-search app with SwiftUI, async/await and MVVM architecture.',tags:['SwiftUI','async/await','MVVM'],href:'/portfolio/ryanair-lab',cta:'viewProject'},
+{name:'MyMeds',kind:'own',icon:HeartPulse,accent:'from-emerald-500 to-teal-600',es:'App iOS propia para registrar la toma de medicamentos, con SwiftUI, MVVM y persistencia local con Core Data.',en:'My own iOS medication-log app with SwiftUI, MVVM and local Core Data persistence.',tags:['SwiftUI','Core Data','MVVM'],href:'/portfolio/mymeds',cta:'viewProject'},
+];
+export function AppsSection(){
+ const {t,locale}=useLanguage();
+ return <Section id="apps" title={t('apps.title')} subtitle={t('apps.subtitle')} className="scroll-mt-20">
+ <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" role="list">
+ {apps.map((app,i)=>{const Icon=app.icon;const card=<>
+  <div className={`flex items-center justify-between bg-gradient-to-br ${app.accent} p-5 text-white`}>
+   <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-md">{app.logo?<img src={app.logo} alt="" width={64} height={64} loading="lazy" className="h-full w-full object-contain p-2"/>:<Icon className="h-8 w-8 text-gray-800" aria-hidden="true"/>}</span>
+   <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur">{t(`apps.${app.kind}`)}</span>
+  </div>
+  <div className="flex flex-1 flex-col p-5">
+   <h3 className="text-lg font-bold text-gray-900 dark:text-white">{app.name}</h3>
+   <p className="mt-2 flex-1 text-sm leading-6 text-gray-600 dark:text-gray-300">{locale==='es'?app.es:app.en}</p>
+   <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={locale==='es'?'Tecnologías':'Technologies'}>{app.tags.map(tag=><li key={tag} className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-200">{tag}</li>)}</ul>
+   {app.href&&<span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-300">{t(`apps.${app.cta}`)}{app.external?<ExternalLink className="h-4 w-4" aria-hidden="true"/>:<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"/>}</span>}
+  </div></>;
+  const cls='group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none dark:border-gray-800 dark:bg-gray-900';
+  return <li key={app.name} className={i===0?'sm:col-span-2 xl:col-span-1':''}>{app.href?(app.external?<a href={app.href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={`${app.name}: ${t(`apps.${app.cta}`)}`}>{card}</a>:<Link href={app.href} className={cls} aria-label={`${app.name}: ${t(`apps.${app.cta}`)}`}>{card}</Link>):<article className={cls}>{card}</article>}</li>})}
+ </ul></Section>;
+}

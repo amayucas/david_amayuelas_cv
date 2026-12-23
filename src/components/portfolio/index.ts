@@ -6,3 +6,5 @@ export { ImpactBar } from './ImpactBar';
 export { ArchitectureDiagram, CodeSamples } from './ArchitectureDiagram';
 export { MetricsChart } from './MetricsChart';
 export { CaseStudy } from './CaseStudy';
+export { AppsSection } from './AppsSection';
+export { AvailabilityBadge } from './AvailabilityBadge';

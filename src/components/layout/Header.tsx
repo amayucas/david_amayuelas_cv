@@ -13,7 +13,7 @@ export function Header() {
   const { t, locale, toggleLanguage } = useLanguage();
 
   const navItems = [
-    { href: '/#about', label: t('nav.about') },
+    { href: '/#apps', label: t('nav.apps') },
     { href: '/#experience', label: t('nav.experience') },
     { href: '/#skills', label: t('nav.skills') },
     { href: '/#education', label: t('nav.education') },
@@ -59,7 +59,9 @@ export function Header() {
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="lg:hidden p-2 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -67,6 +69,7 @@ export function Header() {
 
         {/* Mobile Navigation */}
         <div
+          id="mobile-navigation"
           className={cn(
             'lg:hidden overflow-hidden transition-all duration-300',
             isMenuOpen ? 'max-h-96 pb-4' : 'max-h-0'

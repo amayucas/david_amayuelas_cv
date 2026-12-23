@@ -4,6 +4,16 @@ export const translations: Record<Locale, Record<string, string>> = {
   es: {
     // Navigation
     'nav.about': 'Sobre mí',
+    'nav.apps': 'Apps',
+    'availability.label': 'Disponible para nuevos proyectos',
+    'apps.title': 'Apps en las que he trabajado',
+    'apps.subtitle': 'Productos en producción, herramientas internas y apps propias: el trabajo, visible de un vistazo.',
+    'apps.production': 'En producción',
+    'apps.internal': 'Interna',
+    'apps.own': 'App propia',
+    'apps.viewCase': 'Ver caso',
+    'apps.viewProject': 'Ver proyecto',
+    'apps.visit': 'Visitar',
     'nav.experience': 'Experiencia',
     'nav.skills': 'Habilidades',
     'nav.education': 'Educación',
@@ -159,12 +169,20 @@ export const translations: Record<Locale, Record<string, string>> = {
     // Misc
     'education.gpa': 'Promedio',
     'skills.yearsSuffix': 'a',
-    'visits.label': 'visitas',
-    'visits.loading': 'Cargando visitas...',
   },
   en: {
     // Navigation
     'nav.about': 'About',
+    'nav.apps': 'Apps',
+    'availability.label': 'Available for new projects',
+    'apps.title': 'Apps I have worked on',
+    'apps.subtitle': 'Production products, internal tools and my own apps: the work, visible at a glance.',
+    'apps.production': 'In production',
+    'apps.internal': 'Internal',
+    'apps.own': 'Own app',
+    'apps.viewCase': 'View case study',
+    'apps.viewProject': 'View project',
+    'apps.visit': 'Visit',
     'nav.experience': 'Experience',
     'nav.skills': 'Skills',
     'nav.education': 'Education',
@@ -320,8 +338,6 @@ export const translations: Record<Locale, Record<string, string>> = {
     // Misc
     'education.gpa': 'GPA',
     'skills.yearsSuffix': 'y',
-    'visits.label': 'visits',
-    'visits.loading': 'Loading visits...',
   },
 };
 

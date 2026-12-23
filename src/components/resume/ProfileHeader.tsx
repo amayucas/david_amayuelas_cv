@@ -19,6 +19,9 @@ export function ProfileHeader() {
           <img
             src={profile.photo}
             alt={profile.name}
+            width={160}
+            height={160}
+            decoding="async"
             className="w-full h-full object-cover"
           />
         ) : (

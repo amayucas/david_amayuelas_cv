@@ -5,6 +5,10 @@ export const translations: Record<Locale, Record<string, string>> = {
     // Navigation
     'nav.about': 'Sobre mí',
     'nav.apps': 'Apps',
+    'nav.social': 'Social',
+    'social.title': 'Divulgación',
+    'social.subtitle': 'IA, agentes y noticias tech en 30 segundos. Sígueme donde publico los vídeos.',
+    'social.follow': 'Seguir',
     'availability.label': 'Disponible para nuevos proyectos',
     'apps.title': 'Apps en las que he trabajado',
     'apps.subtitle': 'Productos en producción, herramientas internas y apps propias: el trabajo, visible de un vistazo.',
@@ -174,6 +178,10 @@ export const translations: Record<Locale, Record<string, string>> = {
     // Navigation
     'nav.about': 'About',
     'nav.apps': 'Apps',
+    'nav.social': 'Social',
+    'social.title': 'Content & outreach',
+    'social.subtitle': 'AI, agents and tech news in 30 seconds. Follow me where I publish the videos.',
+    'social.follow': 'Follow',
     'availability.label': 'Available for new projects',
     'apps.title': 'Apps I have worked on',
     'apps.subtitle': 'Production products, internal tools and my own apps: the work, visible at a glance.',

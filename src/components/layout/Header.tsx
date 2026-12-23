@@ -18,6 +18,7 @@ export function Header() {
     { href: '/#skills', label: t('nav.skills') },
     { href: '/#education', label: t('nav.education') },
     { href: '/portfolio', label: t('nav.portfolio') },
+    { href: '/#social', label: t('nav.social') },
     { href: '/#contact', label: t('nav.contact') },
   ];
 

@@ -21,6 +21,7 @@ import { Section } from '@/components/ui';
 import { useLanguage } from '@/lib/LanguageContext';
 import { formatDateLocale } from '@/lib/date';
 import { getLocalizedValue } from '@/lib/localized';
+import { AIIssuerMark, issuerIdFor } from '@/components/portfolio/AIIssuerLogo';
 
 const accents = [
   'from-violet-600 to-fuchsia-500',
@@ -70,7 +71,7 @@ function CertificationCard({
         <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/15" aria-hidden="true" />
         <div className="relative flex items-start justify-between gap-3">
           <span className={`flex ${featured ? 'h-16 w-16' : 'h-12 w-12'} items-center justify-center rounded-2xl bg-white shadow-md`}>
-            {iconFor(cert, `${featured ? 'h-8 w-8' : 'h-6 w-6'} text-gray-900`)}
+            {issuerIdFor(issuer) ? (<AIIssuerMark id={issuerIdFor(issuer) as string} className={featured ? 'h-9 w-9' : 'h-7 w-7'} />) : (iconFor(cert, `${featured ? 'h-8 w-8' : 'h-6 w-6'} text-gray-900`))}
           </span>
           {featured && (
             <span className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide backdrop-blur">

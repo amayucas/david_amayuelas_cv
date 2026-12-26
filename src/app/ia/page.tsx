@@ -1,11 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, Award, BrainCircuit } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BrainCircuit } from 'lucide-react';
 import { Container, Section } from '@/components/ui';
 import { useLanguage } from '@/lib/LanguageContext';
 import { aiBadgeGroups, aiKnowledge, aiProjects } from '@/data/ai';
-import { AIIssuerLogos } from '@/components/portfolio/AIIssuerLogo';
+import { AIIssuerLogos, AIIssuerMark } from '@/components/portfolio/AIIssuerLogo';
 
 export default function IAPage() {
   const { locale } = useLanguage();
@@ -62,7 +62,7 @@ export default function IAPage() {
         </h3>
         {aiBadgeGroups.map((group) => (
           <div key={group.id} id={group.id} className="mb-10 scroll-mt-24">
-            <h4 className="text-lg font-bold text-gray-900 dark:text-white">{group.issuer[locale]}</h4>
+            <h4 className="flex items-center gap-3 text-lg font-bold text-gray-900 dark:text-white"><AIIssuerMark id={group.id} className="h-8 w-8" />{group.issuer[locale]}</h4>
             <p className="mb-3 text-sm text-gray-600 dark:text-gray-300">{group.note[locale]}</p>
             <ul className="grid gap-3 sm:grid-cols-2" role="list">
               {group.badges.map(([name, href]) => (
@@ -70,7 +70,7 @@ export default function IAPage() {
                   key={href}
                   className="flex items-start gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
                 >
-                  <Award className="mt-1 h-6 w-6 shrink-0 text-violet-700 dark:text-violet-300" aria-hidden="true" />
+                  <AIIssuerMark id={group.id} className="mt-0.5 h-7 w-7" />
                   <div>
                     <h5 className="font-semibold text-gray-900 dark:text-white">{name}</h5>
                     <a

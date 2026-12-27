@@ -21,8 +21,8 @@ export interface Profile {
 export const profile: Profile = {
   name: 'David Amayuelas Díaz',
   title: {
-    es: 'Senior iOS & Mobile Developer',
-    en: 'Senior iOS & Mobile Developer',
+    es: 'Forward Deployed Engineer · Senior Mobile Developer',
+    en: 'Forward Deployed Engineer · Senior Mobile Developer',
   },
   photo: '/images/profile.jpg',
   email: 'amayudance@gmail.com',
@@ -34,21 +34,25 @@ export const profile: Profile = {
   linkedin: 'https://linkedin.com/in/amayuelas',
   github: 'https://github.com/amayucas',
   summary: {
-    es: 'Senior iOS & Mobile Developer con más de 7 años de experiencia construyendo apps nativas para millones de usuarios. Especializado en Swift 6, SwiftUI, Combine y Swift Concurrency, con 6 años de experiencia en producción en estas tecnologías, arquitectura MVVM/MVI y automatización de CI/CD. Actualmente en Carrefour España, donde trabajo principalmente en Swift y SwiftUI en la app Mi Carrefour.',
-    en: 'Senior iOS & Mobile Developer with 7+ years of experience building native apps for millions of users. Specialised in Swift 6, SwiftUI, Combine and Swift Concurrency, with 6 years of production experience in these technologies, MVVM/MVI architecture and CI/CD automation. Currently at Carrefour Spain, working primarily in Swift and SwiftUI on the Mi Carrefour app.',
+    es: 'Forward Deployed Engineer con base senior mobile: más de 7 años construyendo y entregando producto con stakeholders para millones de usuarios en Carrefour España, actuando como Tech Product Owner de Mi Carrefour. Construyo con el cliente de principio a fin —descubrimiento, integración de SDKs/APIs, delivery, estabilidad (>95%) y mejora continua— en Swift/SwiftUI y Android. En proyectos propios exploro agentes IA y RAGs a diario; esa IA es exploración y divulgación, no IA/ML profesional en producción.',
+    en: 'Forward Deployed Engineer with a senior mobile base: 7+ years building and shipping product with stakeholders for millions of users at Carrefour Spain, acting as Tech Product Owner of Mi Carrefour. I build with the customer end to end — discovery, SDK/API integration, delivery, stability (>95%) and continuous improvement — in Swift/SwiftUI and Android. In personal projects I explore AI agents and RAGs daily; that AI work is exploration and outreach, not professional AI/ML in production.',
   },
   highlights: {
     es: [
-      'Senior Mobile Developer en Carrefour España',
+      'Forward Deployed Engineer: construir con el cliente, delivery end-to-end',
+      'Tech Product Owner en funciones de Mi Carrefour (millones de usuarios)',
       'Apps iOS y Android con millones de usuarios activos',
       'Especialista en Swift, SwiftUI, Combine y Swift Concurrency',
       'CI/CD con Fastlane, GitHub Actions y SonarQube; testing con XCTest y Swift Testing',
+      'Agentes IA y RAGs en proyectos propios y divulgación @amayucas',
     ],
     en: [
-      'Senior Mobile Developer at Carrefour Spain',
+      'Forward Deployed Engineer: building with the customer, end-to-end delivery',
+      'Acting Tech Product Owner of Mi Carrefour (millions of users)',
       'iOS and Android apps with millions of active users',
       'Specialist in Swift, SwiftUI, Combine and Swift Concurrency',
       'CI/CD with Fastlane, GitHub Actions and SonarQube; testing with XCTest and Swift Testing',
+      'AI agents and RAGs in personal projects and @amayucas outreach',
     ],
   },
 };

@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/lib/LanguageContext';
 
 interface ProjectFiltersProps {
   categories: string[];
@@ -8,7 +9,16 @@ interface ProjectFiltersProps {
   onCategoryChange: (category: string) => void;
 }
 
+const filterKeys: Record<string, string> = {
+  All: 'portfolio.filter.all',
+  'Mobile App': 'portfolio.filter.mobile',
+  IoT: 'portfolio.filter.iot',
+  'Personal Project': 'portfolio.filter.personal',
+};
+
 export function ProjectFilters({ categories, activeCategory, onCategoryChange }: ProjectFiltersProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="flex flex-wrap gap-2 mb-8">
       {categories.map((category) => (
@@ -22,7 +32,7 @@ export function ProjectFilters({ categories, activeCategory, onCategoryChange }:
               : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
           )}
         >
-          {category}
+          {t(filterKeys[category] ?? category)}
         </button>
       ))}
     </div>

@@ -1,4 +1,4 @@
-import { Github, Linkedin, Globe } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { cn } from '@/lib/utils';
 
@@ -10,14 +10,12 @@ interface SocialLinksProps {
 const socialIcons = {
   github: Github,
   linkedin: Linkedin,
-  website: Globe,
 };
 
 export function SocialLinks({ size = 'md', className }: SocialLinksProps) {
   const links = [
     { href: profile.github, icon: 'github', label: 'GitHub' },
     { href: profile.linkedin, icon: 'linkedin', label: 'LinkedIn' },
-    { href: profile.website, icon: 'website', label: 'Website' },
   ].filter((link) => link.href);
 
   const sizes = {

@@ -1,5 +1,15 @@
 # Memory context
 
+## 2026-12-27 — Approved CV site improvements
+- Hero summary replaced with the approved shorter ES/EN intro. The AI exploration disclaimer now lives only in the AI section (/ and /ia), not in the intro, skills note, print summary, or homepage meta description.
+- Home order is now intro → stats → experience → merged projects → divulgación → IA → skills. Navigation matches. Apps and featured projects were merged without dropping HR, transport, IMbox, IoT or Be Real Talent; Carrefour stays first.
+- Portfolio cards use real assets: Carrefour/Be Real Talent logos, Ryanair and MyMeds app icons from their GitHub repos, and an IoT Fritzing diagram from the IoT repo. No real app screenshots were available (Ryanair README screenshot URL returns 404).
+- CV buttons download `/cv/David_Amayuelas_Diaz_CV_ES.pdf` or `_EN.pdf` (2 pages). `/print` remains a clean print view without site chrome. PDF drops PADI/RPAS and groups professional certifications.
+- Mobile menu is an opaque full-page overlay. Copy, dates, leftover English strings, donation links and the self-referential Portfolio/globe links were cleaned up.
+- SEO: per-page titles and canonicals, shorter meta description, robots.txt, sitemap.xml, 1200×630 OG image, large Twitter card.
+- PDF polish: experience lines show role · company with dates on the right; each certification group stays on one page. Both CVs remain 2 pages.
+- Verified with typecheck, lint (img warnings only), production build, desktop/mobile checks in ES/EN, and PDF render.
+
 - Phone number removed from the public site and data source on 2026-10-15.
 - Files updated: src/data/profile.ts, src/components/resume/ProfileHeader.tsx, src/components/contact/ContactSection.tsx, src/components/print/PrintContent.tsx, src/lib/pdf.ts
 - Reason: User requested the phone number to be removed from the website's public UI and exports.

@@ -1,34 +1,197 @@
 'use client';
+
 import Link from 'next/link';
-import { ArrowRight, Building2, ExternalLink, HeartPulse, Plane, ShoppingBag, Truck, Users } from 'lucide-react';
+import { ArrowRight, Building2, Cpu, ExternalLink, HeartPulse, Plane, ShoppingBag, Truck, Users } from 'lucide-react';
 import { Section } from '@/components/ui';
 import { useLanguage } from '@/lib/LanguageContext';
 
-type AppItem={name:string;kind:'production'|'internal'|'own';icon:typeof ShoppingBag;logo?:string;accent:string;es:string;en:string;tags:string[];href?:string;external?:boolean;cta:'viewCase'|'viewProject'|'visit'};
-const apps:AppItem[]=[
-{name:'Mi Carrefour',kind:'production',icon:ShoppingBag,logo:'/logos/carrefour.png',accent:'from-blue-600 to-cyan-500',es:'App de Carrefour España para millones de usuarios. Desarrollo iOS principalmente con Swift y SwiftUI; estabilidad superior al 95%.',en:'Carrefour Spain app for millions of users. iOS development mainly with Swift and SwiftUI; stability above 95%.',tags:['SwiftUI','Combine','MVVM/MVI','CI/CD'],href:'/portfolio/app-carrefour-espana',cta:'viewCase'},
-{name:'App interna de RR. HH. · Carrefour',kind:'internal',icon:Users,accent:'from-indigo-600 to-blue-500',es:'App creada desde cero para una plantilla de 50.000 empleados.',en:'App built from scratch for a 50,000-employee workforce.',tags:['iOS','Android','Producto interno'],cta:'viewProject'},
-{name:'App de transporte · Carrefour',kind:'internal',icon:Truck,accent:'from-amber-500 to-orange-600',es:'Colaboración en la app de transporte de Carrefour.',en:'Collaboration on the Carrefour transport app.',tags:['Carrefour','Transporte'],cta:'viewProject'},
-{name:'IMbox.me',kind:'production',icon:Building2,logo:'/logos/imbox.png',accent:'from-violet-600 to-fuchsia-500',es:'Aplicación Android de mensajería empresarial: desarrollo y diseño, coordinando con varios equipos.',en:'Android business-messaging app: development and design, coordinating with multiple teams.',tags:['Android','Java','Mensajería empresarial'],href:'https://www.imbox.me',external:true,cta:'visit'},
-{name:'Ryanair Finder',kind:'own',icon:Plane,accent:'from-sky-500 to-blue-700',es:'App iOS propia para buscar vuelos con SwiftUI, async/await y arquitectura MVVM.',en:'My own iOS flight-search app with SwiftUI, async/await and MVVM architecture.',tags:['SwiftUI','async/await','MVVM'],href:'/portfolio/ryanair-lab',cta:'viewProject'},
-{name:'MyMeds',kind:'own',icon:HeartPulse,accent:'from-emerald-500 to-teal-600',es:'App iOS propia para registrar la toma de medicamentos, con SwiftUI, MVVM y persistencia local con Core Data.',en:'My own iOS medication-log app with SwiftUI, MVVM and local Core Data persistence.',tags:['SwiftUI','Core Data','MVVM'],href:'/portfolio/mymeds',cta:'viewProject'},
+type AppItem = {
+  name: { es: string; en: string };
+  kind: 'production' | 'internal' | 'own' | 'academic';
+  icon: typeof ShoppingBag;
+  logo?: string;
+  image?: string;
+  accent: string;
+  es: string;
+  en: string;
+  tags: { es: string[]; en: string[] };
+  href?: string;
+  external?: boolean;
+  cta: 'viewCase' | 'viewProject' | 'visit';
+};
+
+const apps: AppItem[] = [
+  {
+    name: { es: 'Mi Carrefour', en: 'Mi Carrefour' },
+    kind: 'production',
+    icon: ShoppingBag,
+    logo: '/logos/carrefour.png',
+    image: '/projects/carrefour-thumb.png',
+    accent: 'from-blue-600 to-cyan-500',
+    es: 'App de Carrefour España para millones de usuarios. Desarrollo iOS principalmente con Swift y SwiftUI; estabilidad superior al 95%.',
+    en: 'Carrefour Spain app for millions of users. iOS development mainly with Swift and SwiftUI; stability above 95%.',
+    tags: { es: ['SwiftUI', 'Combine', 'MVVM/MVI', 'CI/CD'], en: ['SwiftUI', 'Combine', 'MVVM/MVI', 'CI/CD'] },
+    href: '/portfolio/app-carrefour-espana',
+    cta: 'viewCase',
+  },
+  {
+    name: { es: 'App interna de RR. HH. · Carrefour', en: 'Internal HR app · Carrefour' },
+    kind: 'internal',
+    icon: Users,
+    accent: 'from-indigo-600 to-blue-500',
+    es: 'App creada desde cero para una plantilla de 50.000 empleados.',
+    en: 'App built from scratch for a 50,000-employee workforce.',
+    tags: { es: ['iOS', 'Android', 'Producto interno'], en: ['iOS', 'Android', 'Internal product'] },
+    cta: 'viewProject',
+  },
+  {
+    name: { es: 'App de transporte · Carrefour', en: 'Transport app · Carrefour' },
+    kind: 'internal',
+    icon: Truck,
+    accent: 'from-amber-500 to-orange-600',
+    es: 'Colaboración en la app de transporte de Carrefour.',
+    en: 'Collaboration on the Carrefour transport app.',
+    tags: { es: ['Carrefour', 'Transporte'], en: ['Carrefour', 'Transport'] },
+    cta: 'viewProject',
+  },
+  {
+    name: { es: 'IMbox.me', en: 'IMbox.me' },
+    kind: 'production',
+    icon: Building2,
+    logo: '/logos/imbox.png',
+    accent: 'from-violet-600 to-fuchsia-500',
+    es: 'Aplicación Android de mensajería empresarial: desarrollo y diseño, coordinando con varios equipos.',
+    en: 'Android business-messaging app: development and design, coordinating with several teams.',
+    tags: { es: ['Android', 'Java', 'Mensajería empresarial'], en: ['Android', 'Java', 'Business messaging'] },
+    href: 'https://www.imbox.me',
+    external: true,
+    cta: 'visit',
+  },
+  {
+    name: { es: 'Ryanair Finder', en: 'Ryanair Finder' },
+    kind: 'own',
+    icon: Plane,
+    logo: '/projects/ryanair-icon.png',
+    image: '/projects/ryanair-thumb.png',
+    accent: 'from-sky-500 to-blue-700',
+    es: 'App iOS propia para buscar vuelos con SwiftUI, async/await y arquitectura MVVM.',
+    en: 'My own iOS flight-search app with SwiftUI, async/await and MVVM architecture.',
+    tags: { es: ['SwiftUI', 'async/await', 'MVVM'], en: ['SwiftUI', 'async/await', 'MVVM'] },
+    href: '/portfolio/ryanair-lab',
+    cta: 'viewProject',
+  },
+  {
+    name: { es: 'MyMeds', en: 'MyMeds' },
+    kind: 'own',
+    icon: HeartPulse,
+    logo: '/projects/mymeds-icon.png',
+    image: '/projects/mymeds-thumb.png',
+    accent: 'from-emerald-500 to-teal-600',
+    es: 'App iOS propia para registrar la toma de medicamentos, con SwiftUI, MVVM y persistencia local con Core Data.',
+    en: 'My own iOS medication-log app with SwiftUI, MVVM and local Core Data persistence.',
+    tags: { es: ['SwiftUI', 'Core Data', 'MVVM'], en: ['SwiftUI', 'Core Data', 'MVVM'] },
+    href: '/portfolio/mymeds',
+    cta: 'viewProject',
+  },
+  {
+    name: { es: 'IoT Energy Efficiency Monitoring', en: 'IoT Energy Efficiency Monitoring' },
+    kind: 'academic',
+    icon: Cpu,
+    image: '/projects/iot-thumb.png',
+    accent: 'from-slate-700 to-cyan-700',
+    es: 'Sistema IoT de monitorización ambiental y energética con Arduino, XBee y Raspberry Pi.',
+    en: 'IoT environmental and energy monitoring system with Arduino, XBee and Raspberry Pi.',
+    tags: { es: ['Arduino', 'Raspberry Pi', 'MQTT'], en: ['Arduino', 'Raspberry Pi', 'MQTT'] },
+    href: '/portfolio/iot-energy-monitoring',
+    cta: 'viewProject',
+  },
+  {
+    name: { es: 'Be Real Talent App', en: 'Be Real Talent App' },
+    kind: 'production',
+    icon: Users,
+    logo: '/logos/berealtalent.svg',
+    image: '/projects/beretalent-thumb.png',
+    accent: 'from-blue-700 to-indigo-600',
+    es: 'Plataforma mobile para conectar empresas con talento tecnológico. Mar 2017 – Nov 2018.',
+    en: 'Mobile platform connecting companies with technology talent. Mar 2017 – Nov 2018.',
+    tags: { es: ['Android', 'iOS', 'REST APIs'], en: ['Android', 'iOS', 'REST APIs'] },
+    href: '/portfolio/be-real-talent-app',
+    cta: 'viewProject',
+  },
 ];
-export function AppsSection(){
- const {t,locale}=useLanguage();
- return <Section id="apps" title={t('apps.title')} subtitle={t('apps.subtitle')} className="scroll-mt-20">
- <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" role="list">
- {apps.map((app,i)=>{const Icon=app.icon;const card=<>
-  <div className={`flex items-center justify-between bg-gradient-to-br ${app.accent} p-5 text-white`}>
-   <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-md">{app.logo?<img src={app.logo} alt="" width={64} height={64} loading="lazy" className="h-full w-full object-contain p-2"/>:<Icon className="h-8 w-8 text-gray-800" aria-hidden="true"/>}</span>
-   <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur">{t(`apps.${app.kind}`)}</span>
-  </div>
-  <div className="flex flex-1 flex-col p-5">
-   <h3 className="text-lg font-bold text-gray-900 dark:text-white">{app.name}</h3>
-   <p className="mt-2 flex-1 text-sm leading-6 text-gray-600 dark:text-gray-300">{locale==='es'?app.es:app.en}</p>
-   <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={locale==='es'?'Tecnologías':'Technologies'}>{app.tags.map(tag=><li key={tag} className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-200">{tag}</li>)}</ul>
-   {app.href&&<span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-300">{t(`apps.${app.cta}`)}{app.external?<ExternalLink className="h-4 w-4" aria-hidden="true"/>:<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true"/>}</span>}
-  </div></>;
-  const cls='group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none dark:border-gray-800 dark:bg-gray-900';
-  return <li key={app.name} className={i===0?'sm:col-span-2 xl:col-span-1':''}>{app.href?(app.external?<a href={app.href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={`${app.name}: ${t(`apps.${app.cta}`)}`}>{card}</a>:<Link href={app.href} className={cls} aria-label={`${app.name}: ${t(`apps.${app.cta}`)}`}>{card}</Link>):<article className={cls}>{card}</article>}</li>})}
- </ul></Section>;
+
+export function AppsSection() {
+  const { t, locale } = useLanguage();
+
+  return (
+    <Section id="apps" title={t('apps.title')} subtitle={t('apps.subtitle')} className="scroll-mt-20">
+      <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" role="list">
+        {apps.map((app, i) => {
+          const Icon = app.icon;
+          const name = app.name[locale];
+          const tags = app.tags[locale];
+          const card = (
+            <>
+              <div className={`flex items-center justify-between bg-gradient-to-br ${app.accent} p-5 text-white`}>
+                <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-md">
+                  {app.logo ? (
+                    <img src={app.logo} alt="" width={64} height={64} loading="lazy" className="h-full w-full object-contain p-2" />
+                  ) : app.image ? (
+                    <img src={app.image} alt="" width={64} height={64} loading="lazy" className="h-full w-full object-cover" />
+                  ) : (
+                    <Icon className="h-8 w-8 text-gray-800" aria-hidden="true" />
+                  )}
+                </span>
+                <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur">
+                  {t(`apps.${app.kind}`)}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">{name}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                  {locale === 'es' ? app.es : app.en}
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={locale === 'es' ? 'Tecnologías' : 'Technologies'}>
+                  {tags.map((tag) => (
+                    <li key={tag} className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-200">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+                {app.href && (
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-300">
+                    {t(`apps.${app.cta}`)}
+                    {app.external ? (
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+                    )}
+                  </span>
+                )}
+              </div>
+            </>
+          );
+          const cls =
+            'group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none dark:border-gray-800 dark:bg-gray-900';
+          return (
+            <li key={name} className={i === 0 ? 'sm:col-span-2 xl:col-span-1' : ''}>
+              {app.href ? (
+                app.external ? (
+                  <a href={app.href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={`${name}: ${t(`apps.${app.cta}`)}`}>
+                    {card}
+                  </a>
+                ) : (
+                  <Link href={app.href} className={cls} aria-label={`${name}: ${t(`apps.${app.cta}`)}`}>
+                    {card}
+                  </Link>
+                )
+              ) : (
+                <article className={cls}>{card}</article>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
 }

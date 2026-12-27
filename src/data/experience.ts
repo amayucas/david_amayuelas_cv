@@ -78,8 +78,8 @@ export const experience: Experience[] = [
     endDate: '2021-09',
     current: false,
     description: {
-      es: 'Desarrollador y diseñador de la aplicación Android. Encargado de lidiar con varios equipos de desarrolladores.',
-      en: 'Android developer and designer for the company’s application, coordinating with multiple development teams.',
+      es: 'Desarrollador y diseñador de la aplicación Android. Coordinación con varios equipos de desarrolladores.',
+      en: 'Android developer and designer for the company’s application, coordinating with several development teams.',
     },
     achievements: {
       es: [

@@ -34,8 +34,8 @@ export const profile: Profile = {
   linkedin: 'https://linkedin.com/in/amayuelas',
   github: 'https://github.com/amayucas',
   summary: {
-    es: 'Forward Deployed Engineer con base senior mobile: más de 7 años construyendo y entregando producto con stakeholders para millones de usuarios en Carrefour España, actuando como Tech Product Owner de Mi Carrefour. Construyo con el cliente de principio a fin —descubrimiento, integración de SDKs/APIs, delivery, estabilidad (>95%) y mejora continua— en Swift/SwiftUI y Android. En proyectos propios exploro agentes IA y RAGs a diario; esa IA es exploración y divulgación, no IA/ML profesional en producción.',
-    en: 'Forward Deployed Engineer with a senior mobile base: 7+ years building and shipping product with stakeholders for millions of users at Carrefour Spain, acting as Tech Product Owner of Mi Carrefour. I build with the customer end to end — discovery, SDK/API integration, delivery, stability (>95%) and continuous improvement — in Swift/SwiftUI and Android. In personal projects I explore AI agents and RAGs daily; that AI work is exploration and outreach, not professional AI/ML in production.',
+    es: 'Llevo más de 7 años construyendo y entregando producto. En Mi Carrefour, una app con millones de usuarios, hago de Tech Product Owner y me ocupo del descubrimiento, la integración de SDKs y APIs y la entrega. Fuera del trabajo desarrollo agentes de IA y RAG en proyectos propios.',
+    en: 'I have spent more than 7 years building and shipping product. At Mi Carrefour, an app used by millions of people, I work as Tech Product Owner and handle discovery, SDK and API integration, and delivery. Outside of work I build AI agents and RAG systems in personal projects.',
   },
   highlights: {
     es: [

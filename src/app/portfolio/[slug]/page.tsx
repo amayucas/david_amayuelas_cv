@@ -28,8 +28,14 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const projectDesc = typeof project.description === 'string' ? project.description : project.description.es;
 
   return {
-    title: `${projectTitle} | Portfolio`,
+    title: projectTitle,
     description: projectDesc,
+    alternates: { canonical: `/portfolio/${project.slug}` },
+    openGraph: {
+      title: `${projectTitle} | Portfolio`,
+      description: projectDesc,
+      url: `/portfolio/${project.slug}`,
+    },
   };
 }
 

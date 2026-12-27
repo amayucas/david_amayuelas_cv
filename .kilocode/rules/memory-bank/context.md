@@ -7,6 +7,7 @@
 - CV buttons download `/cv/David_Amayuelas_Diaz_CV_ES.pdf` or `_EN.pdf` (2 pages). `/print` remains a clean print view without site chrome. PDF drops PADI/RPAS and groups professional certifications.
 - Mobile menu is an opaque full-page overlay. Copy, dates, leftover English strings, donation links and the self-referential Portfolio/globe links were cleaned up.
 - SEO: per-page titles and canonicals, shorter meta description, robots.txt, sitemap.xml, 1200×630 OG image, large Twitter card.
+- PDF polish: experience lines show role · company with dates on the right; each certification group stays on one page. Both CVs remain 2 pages.
 - Verified with typecheck, lint (img warnings only), production build, desktop/mobile checks in ES/EN, and PDF render.
 
 - Phone number removed from the public site and data source on 2026-10-15.

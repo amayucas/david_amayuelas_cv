@@ -41,3 +41,6 @@
 - Dedicated AI section (#ia) with knowledge, AI certifications already verified on the site (BIG school + Google AI), projects, and explicit non-professional AI/ML framing.
 - Added Microsoft Learn verified profile card (11 badges, 2 trophies, Copilot Studio/Copilot Chat paths, Dec 2026).
 - LinkedIn public recheck 2026-12-23 still truncates certifications (latest visible BIG school Mar 2026); Credential.net wallet and Claude Academy dashboard could not be read publicly, so no specific OpenAI/Claude badge names were added without logged-in verification.
+
+## 2026-12-27 — Logos OpenAI/BIG school
+- OpenAI mark forced black on light certification cards (was white-on-white in dark mode); BIG school official blue logo from thebigschool.com saved locally; /ia group subtitle spacing increased.

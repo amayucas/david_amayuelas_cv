@@ -63,7 +63,7 @@ export default function IAPage() {
         {aiBadgeGroups.map((group) => (
           <div key={group.id} id={group.id} className="mb-10 scroll-mt-24">
             <h4 className="flex items-center gap-3 text-lg font-bold text-gray-900 dark:text-white"><AIIssuerMark id={group.id} className="h-8 w-8" />{group.issuer[locale]}</h4>
-            <p className="mb-3 text-sm text-gray-600 dark:text-gray-300">{group.note[locale]}</p>
+            <p className="mb-5 mt-3 text-sm text-gray-600 dark:text-gray-300">{group.note[locale]}</p>
             <ul className="grid gap-3 sm:grid-cols-2" role="list">
               {group.badges.map(([name, href]) => (
                 <li

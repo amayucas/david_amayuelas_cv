@@ -118,17 +118,11 @@ function SkillChip({ skill, yearsSuffix }: { skill: Skill; yearsSuffix: string }
 }
 
 function SkillCategory({ category, index, categoryLabel, yearsSuffix }: { category: string; index: number; categoryLabel: string; yearsSuffix: string }) {
-  const { t } = useLanguage();
   const categorySkills = getSkillsByCategory(category);
   if (categorySkills.length === 0) return null;
 
   // Sort skills by level (highest first)
   const sortedSkills = [...categorySkills].sort((a, b) => b.level - a.level);
-  // The AI category is personal exploration, not professional work:
-  // frame it explicitly so it is never read as mobile AI/ML experience.
-  const framingNote =
-    category === 'IA (proyectos propios)' ? t('skills.aiNote') : null;
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -150,11 +144,6 @@ function SkillCategory({ category, index, categoryLabel, yearsSuffix }: { catego
           <SkillChip key={skill.name} skill={skill} yearsSuffix={yearsSuffix} />
         ))}
       </div>
-      {framingNote && (
-        <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-          {framingNote}
-        </p>
-      )}
     </motion.div>
   );
 }

@@ -32,11 +32,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
       className="group relative bg-white dark:bg-gray-900 rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all duration-300"
     >
       <div className="relative h-48 bg-gradient-to-br from-blue-500 to-purple-600 overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-white/50 text-4xl font-bold">
-            {title.substring(0, 2).toUpperCase()}
-          </span>
-        </div>
+        {project.thumbnail ? (
+          <img
+            src={project.thumbnail}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="text-white/50 text-4xl font-bold">
+              {title.substring(0, 2).toUpperCase()}
+            </span>
+          </div>
+        )}
 
         <motion.div
           initial={{ opacity: 0 }}

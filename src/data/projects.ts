@@ -67,233 +67,6 @@ export const projectCategories: string[] = ['All', 'Mobile App', 'IoT', 'Persona
 
 export const projects: Project[] = [
   {
-    id: 'proj-1',
-    slug: 'ryanair-lab',
-    title: { es: 'Ryanair Finder (iOS)', en: 'Ryanair Finder (iOS)' },
-    description: {
-      es: 'App iOS para buscar vuelos de Ryanair con SwiftUI moderno, async/await y arquitectura MVVM limpia.',
-      en: 'iOS app to search Ryanair flights using modern SwiftUI, async/await and a clean MVVM architecture.',
-    },
-    longDescription: {
-      es: 'Aplicación iOS que permite buscar vuelos de Ryanair seleccionando origen, destino y fecha de salida. Desarrollada con las últimas características de SwiftUI, gestión de estado, y una arquitectura clara para facilitar la expansión.',
-      en: 'iOS application that lets users search Ryanair flights by selecting origin, destination, and departure date. Built with the latest SwiftUI features, state management, and a clean architecture designed for future expansion.',
-    },
-    thumbnail: '/projects/ryanair-thumb.jpg',
-    images: [],
-    technologies: ['Swift 5', 'SwiftUI', 'MVVM', 'async/await', 'Codable', 'iOS 16+'],
-    category: { es: 'Mobile App', en: 'Mobile App' },
-    role: { es: 'Developer', en: 'Developer' },
-    duration: { es: 'Sep 2025', en: 'Sep 2025' },
-    githubUrl: 'https://github.com/amayucas/Ryanair_lab',
-    featured: true,
-    highlights: {
-      es: [
-        'Arquitectura MVVM con separación limpia de responsabilidades',
-        'Concurrencia moderna con async/await y @MainActor',
-        'Búsqueda y filtrado de estaciones Ryanair en tiempo real',
-        'Manejo de estados: carga, vacío y error con feedback visual',
-      ],
-      en: [
-        'MVVM architecture with clean separation of responsibilities',
-        'Modern concurrency using async/await and @MainActor',
-        'Live search and filtering of Ryanair stations',
-        'State handling for loading, empty, and error views with visual feedback',
-      ],
-    },
-    architecture: {
-      title: { es: 'Arquitectura MVVM', en: 'MVVM architecture' },
-      layers: [
-        {
-          name: 'Views',
-          description: {
-            es: 'Vistas SwiftUI: formulario de búsqueda, selectores de estación y filas de vuelo, con estados de carga, vacío y error.',
-            en: 'SwiftUI views: search form, station pickers and flight rows, with loading, empty and error states.',
-          },
-          items: ['ContentView', 'StationPickerView', 'FlightRowView'],
-        },
-        {
-          name: 'ViewModel',
-          description: {
-            es: 'ObservableObject en @MainActor con estado @Published: estaciones, filtros, pasajeros y resultados.',
-            en: '@MainActor ObservableObject with @Published state: stations, filters, passengers and results.',
-          },
-          items: ['AppViewModel'],
-        },
-        {
-          name: 'Network',
-          description: {
-            es: 'Red con async/await, URLSession y decodificación Codable.',
-            en: 'Networking with async/await, URLSession and Codable decoding.',
-          },
-          items: ['APIService', 'fetchStations()', 'searchFlights(_:)'],
-        },
-        {
-          name: 'API',
-          description: {
-            es: 'API de disponibilidad de Ryanair y catálogo de estaciones.',
-            en: 'Ryanair availability API and stations catalogue.',
-          },
-          items: ['ryanair.com/api/v4/Availability', 'stations.json'],
-        },
-      ],
-    },
-    codeSamples: [
-      {
-        title: {
-          es: 'Carga de estaciones con async/await y Codable',
-          en: 'Loading stations with async/await and Codable',
-        },
-        file: 'Network/ApiService.swift',
-        code: `func fetchStations() async throws -> [Station] {
-    let req = makeRequest(url: stationsURL)
-    let (data, resp) = try await URLSession.shared.data(for: req)
-    guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-        throw URLError(.badServerResponse)
-    }
-    let decoded = try JSONDecoder().decode(StationsResponse.self, from: data)
-    return decoded.stations
-}`,
-      },
-      {
-        title: {
-          es: 'Búsqueda de vuelos en el ViewModel (@MainActor)',
-          en: 'Flight search in the ViewModel (@MainActor)',
-        },
-        file: 'ViewModel/ViewModel.swift',
-        code: `// Search flights with the selected options
-func search() async {
-    guard let o = selectedOrigin?.code, let d = selectedDestination?.code else {
-        errorMessage = "Select at least one origin and destination"; return
-    }
-
-    isLoading = true
-    errorMessage = nil
-    results = []
-
-    do {
-        let q = APIService.FlightQuery(origin: o, destination: d, dateOut: dateOut, adt: adt, teen: teen, chd: chd)
-        let resp = try await APIService.shared.searchFlights(q)
-
-        currency = resp.currency
-        self.results = resp.trips.flatMap { $0.dates.flatMap { $0.flights } }
-
-        if results.isEmpty {
-            self.showNoFlightsAlert = true
-        }
-
-    } catch {
-        self.errorMessage = "Could not load airports list. Please try again."
-        self.showError = true // Asegúrate de mostrar el error
-    }
-
-    isLoading = false
-}`,
-      },
-    ],
-  },
-  {
-    id: 'proj-2',
-    slug: 'mymeds',
-    title: { es: 'MyMeds – Medication Log', en: 'MyMeds – Medication Log' },
-    description: {
-      es: 'App iOS para registrar la toma de medicamentos con SwiftUI + MVVM, persistencia local y micro-interacciones nativas.',
-      en: 'iOS app for tracking medication intake with SwiftUI + MVVM, local persistence, and native micro-interactions.',
-    },
-    longDescription: {
-      es: 'MyMeds es una app de salud personal para llevar el control de la ingesta de medicamentos. Permite seleccionar medicamento, introducir dosis, elegir fecha/hora y añadir nota personal.',
-      en: 'MyMeds is a personal health app for tracking medication intake. It allows users to select a medicine, enter dosage, choose date and time, and add personal notes.',
-    },
-    thumbnail: '/projects/mymeds-thumb.jpg',
-    images: [],
-    technologies: ['Swift', 'SwiftUI', 'MVVM', 'iOS 17+', 'Persistence'],
-    category: { es: 'Mobile App', en: 'Mobile App' },
-    role: { es: 'Developer', en: 'Developer' },
-    duration: { es: 'Nov 2025', en: 'Nov 2025' },
-    githubUrl: 'https://github.com/amayucas/MyMeds',
-    featured: true,
-    highlights: {
-      es: [
-        'Persistencia local de registros entre sesiones',
-        'Timeline inversa con swipe-to-delete',
-        'Haptic feedback y efectos de material blur nativos',
-        'Sin dependencias externas, 100% Swift',
-      ],
-      en: [
-        'Local persistence for records across sessions',
-        'Reverse timeline with swipe-to-delete interactions',
-        'Native haptic feedback and blur material effects',
-        'No external dependencies, 100% Swift',
-      ],
-    },
-    architecture: {
-      title: { es: 'Arquitectura MVVM', en: 'MVVM architecture' },
-      layers: [
-        {
-          name: 'Views',
-          description: {
-            es: 'Vistas SwiftUI con materiales nativos, haptics y swipe-to-delete.',
-            en: 'SwiftUI views with native materials, haptics and swipe-to-delete.',
-          },
-          items: ['ContentView', 'TimeLineList', 'TimeLineRow', 'AddMed', 'EmptyState'],
-        },
-        {
-          name: 'ViewModel',
-          description: {
-            es: 'ObservableObject que expone los registros con @Published y las operaciones de añadir y eliminar.',
-            en: 'ObservableObject exposing the logs with @Published, plus add and delete operations.',
-          },
-          items: ['MedicationViewModel'],
-        },
-        {
-          name: 'Model',
-          description: {
-            es: 'Tipo de valor para cada registro de medicación.',
-            en: 'Value type for each medication log.',
-          },
-          items: ['MedModel: Identifiable, Equatable, Codable'],
-        },
-        {
-          name: 'Persistence',
-          description: {
-            es: 'Persistencia local: los registros se conservan entre sesiones.',
-            en: 'Local persistence: records are kept across sessions.',
-          },
-          items: ['Local persistence'],
-        },
-      ],
-    },
-    codeSamples: [
-      {
-        title: {
-          es: 'El modelo de cada registro',
-          en: 'The model behind each log entry',
-        },
-        file: 'Models/MedModel.swift',
-        code: `struct MedModel: Identifiable, Equatable, Codable {
-    let id: UUID
-    let medicationName: String
-    let dosage: String
-    let timestamp: Date
-    let notes: String?
-}`,
-      },
-      {
-        title: {
-          es: 'Estado vacío o timeline, según haya registros',
-          en: 'Empty state or timeline, depending on the logs',
-        },
-        file: 'ContentView.swift',
-        code: `Group {
-    if vm.logs.isEmpty {
-        EmptyState { showingAdd = true }
-    } else {
-        TimeLineList(logs: vm.logs)
-    }
-}`,
-      },
-    ],
-  },
-  {
     id: 'proj-3',
     slug: 'app-carrefour-espana',
     title: { es: 'App Carrefour España', en: 'Carrefour Spain App' },
@@ -305,10 +78,10 @@ func search() async {
       es: 'Contribución al desarrollo y mantenimiento de la app oficial de Carrefour España, una de las aplicaciones de retail más utilizadas en España. La app permite compra online, gestión de ofertas y fidelización.',
       en: 'Contribution to the development and maintenance of Carrefour Spain’s official app, one of the most used retail apps in Spain. The app supports online purchases, offers, and loyalty features.',
     },
-    thumbnail: '/projects/carrefour-thumb.jpg',
+    thumbnail: '/projects/carrefour-thumb.png',
     images: [],
     technologies: ['Swift', 'SwiftUI', 'Combine', 'Kotlin', 'Jetpack Compose', 'XCFramework', 'Swift Package Manager', 'Fastlane', 'GitHub Actions', 'REST APIs'],
-    category: { es: 'Mobile App', en: 'Mobile App' },
+    category: { es: 'App móvil', en: 'Mobile App' },
     role: { es: 'Senior Mobile Developer', en: 'Senior Mobile Developer' },
     duration: { es: 'Oct 2021 – Actualidad', en: 'Oct 2021 – Present' },
     featured: true,
@@ -454,6 +227,233 @@ func search() async {
     },
   },
   {
+    id: 'proj-1',
+    slug: 'ryanair-lab',
+    title: { es: 'Ryanair Finder (iOS)', en: 'Ryanair Finder (iOS)' },
+    description: {
+      es: 'App iOS para buscar vuelos de Ryanair con SwiftUI moderno, async/await y arquitectura MVVM limpia.',
+      en: 'iOS app to search Ryanair flights using modern SwiftUI, async/await and a clean MVVM architecture.',
+    },
+    longDescription: {
+      es: 'Aplicación iOS que permite buscar vuelos de Ryanair seleccionando origen, destino y fecha de salida. Desarrollada con las últimas características de SwiftUI, gestión de estado, y una arquitectura clara para facilitar la expansión.',
+      en: 'iOS application that lets users search Ryanair flights by selecting origin, destination, and departure date. Built with the latest SwiftUI features, state management, and a clean architecture designed for future expansion.',
+    },
+    thumbnail: '/projects/ryanair-thumb.png',
+    images: [],
+    technologies: ['Swift 5', 'SwiftUI', 'MVVM', 'async/await', 'Codable', 'iOS 16+'],
+    category: { es: 'Proyecto personal', en: 'Personal Project' },
+    role: { es: 'Developer', en: 'Developer' },
+    duration: { es: 'Sep 2025', en: 'Sep 2025' },
+    githubUrl: 'https://github.com/amayucas/Ryanair_lab',
+    featured: true,
+    highlights: {
+      es: [
+        'Arquitectura MVVM con separación limpia de responsabilidades',
+        'Concurrencia moderna con async/await y @MainActor',
+        'Búsqueda y filtrado de estaciones Ryanair en tiempo real',
+        'Manejo de estados: carga, vacío y error con feedback visual',
+      ],
+      en: [
+        'MVVM architecture with clean separation of responsibilities',
+        'Modern concurrency using async/await and @MainActor',
+        'Live search and filtering of Ryanair stations',
+        'State handling for loading, empty, and error views with visual feedback',
+      ],
+    },
+    architecture: {
+      title: { es: 'Arquitectura MVVM', en: 'MVVM architecture' },
+      layers: [
+        {
+          name: 'Views',
+          description: {
+            es: 'Vistas SwiftUI: formulario de búsqueda, selectores de estación y filas de vuelo, con estados de carga, vacío y error.',
+            en: 'SwiftUI views: search form, station pickers and flight rows, with loading, empty and error states.',
+          },
+          items: ['ContentView', 'StationPickerView', 'FlightRowView'],
+        },
+        {
+          name: 'ViewModel',
+          description: {
+            es: 'ObservableObject en @MainActor con estado @Published: estaciones, filtros, pasajeros y resultados.',
+            en: '@MainActor ObservableObject with @Published state: stations, filters, passengers and results.',
+          },
+          items: ['AppViewModel'],
+        },
+        {
+          name: 'Network',
+          description: {
+            es: 'Red con async/await, URLSession y decodificación Codable.',
+            en: 'Networking with async/await, URLSession and Codable decoding.',
+          },
+          items: ['APIService', 'fetchStations()', 'searchFlights(_:)'],
+        },
+        {
+          name: 'API',
+          description: {
+            es: 'API de disponibilidad de Ryanair y catálogo de estaciones.',
+            en: 'Ryanair availability API and stations catalogue.',
+          },
+          items: ['ryanair.com/api/v4/Availability', 'stations.json'],
+        },
+      ],
+    },
+    codeSamples: [
+      {
+        title: {
+          es: 'Carga de estaciones con async/await y Codable',
+          en: 'Loading stations with async/await and Codable',
+        },
+        file: 'Network/ApiService.swift',
+        code: `func fetchStations() async throws -> [Station] {
+    let req = makeRequest(url: stationsURL)
+    let (data, resp) = try await URLSession.shared.data(for: req)
+    guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+        throw URLError(.badServerResponse)
+    }
+    let decoded = try JSONDecoder().decode(StationsResponse.self, from: data)
+    return decoded.stations
+}`,
+      },
+      {
+        title: {
+          es: 'Búsqueda de vuelos en el ViewModel (@MainActor)',
+          en: 'Flight search in the ViewModel (@MainActor)',
+        },
+        file: 'ViewModel/ViewModel.swift',
+        code: `// Search flights with the selected options
+func search() async {
+    guard let o = selectedOrigin?.code, let d = selectedDestination?.code else {
+        errorMessage = "Select at least one origin and destination"; return
+    }
+
+    isLoading = true
+    errorMessage = nil
+    results = []
+
+    do {
+        let q = APIService.FlightQuery(origin: o, destination: d, dateOut: dateOut, adt: adt, teen: teen, chd: chd)
+        let resp = try await APIService.shared.searchFlights(q)
+
+        currency = resp.currency
+        self.results = resp.trips.flatMap { $0.dates.flatMap { $0.flights } }
+
+        if results.isEmpty {
+            self.showNoFlightsAlert = true
+        }
+
+    } catch {
+        self.errorMessage = "Could not load airports list. Please try again."
+        self.showError = true // Asegúrate de mostrar el error
+    }
+
+    isLoading = false
+}`,
+      },
+    ],
+  },
+  {
+    id: 'proj-2',
+    slug: 'mymeds',
+    title: { es: 'MyMeds – Medication Log', en: 'MyMeds – Medication Log' },
+    description: {
+      es: 'App iOS para registrar la toma de medicamentos con SwiftUI + MVVM, persistencia local y micro-interacciones nativas.',
+      en: 'iOS app for tracking medication intake with SwiftUI + MVVM, local persistence, and native micro-interactions.',
+    },
+    longDescription: {
+      es: 'MyMeds es una app de salud personal para llevar el control de la ingesta de medicamentos. Permite seleccionar medicamento, introducir dosis, elegir fecha/hora y añadir nota personal.',
+      en: 'MyMeds is a personal health app for tracking medication intake. It allows users to select a medicine, enter dosage, choose date and time, and add personal notes.',
+    },
+    thumbnail: '/projects/mymeds-thumb.png',
+    images: [],
+    technologies: ['Swift', 'SwiftUI', 'MVVM', 'iOS 17+', 'Persistence'],
+    category: { es: 'Proyecto personal', en: 'Personal Project' },
+    role: { es: 'Developer', en: 'Developer' },
+    duration: { es: 'Nov 2025', en: 'Nov 2025' },
+    githubUrl: 'https://github.com/amayucas/MyMeds',
+    featured: true,
+    highlights: {
+      es: [
+        'Persistencia local de registros entre sesiones',
+        'Timeline inversa con swipe-to-delete',
+        'Haptic feedback y efectos de material blur nativos',
+        'Sin dependencias externas, 100% Swift',
+      ],
+      en: [
+        'Local persistence for records across sessions',
+        'Reverse timeline with swipe-to-delete interactions',
+        'Native haptic feedback and blur material effects',
+        'No external dependencies, 100% Swift',
+      ],
+    },
+    architecture: {
+      title: { es: 'Arquitectura MVVM', en: 'MVVM architecture' },
+      layers: [
+        {
+          name: 'Views',
+          description: {
+            es: 'Vistas SwiftUI con materiales nativos, haptics y swipe-to-delete.',
+            en: 'SwiftUI views with native materials, haptics and swipe-to-delete.',
+          },
+          items: ['ContentView', 'TimeLineList', 'TimeLineRow', 'AddMed', 'EmptyState'],
+        },
+        {
+          name: 'ViewModel',
+          description: {
+            es: 'ObservableObject que expone los registros con @Published y las operaciones de añadir y eliminar.',
+            en: 'ObservableObject exposing the logs with @Published, plus add and delete operations.',
+          },
+          items: ['MedicationViewModel'],
+        },
+        {
+          name: 'Model',
+          description: {
+            es: 'Tipo de valor para cada registro de medicación.',
+            en: 'Value type for each medication log.',
+          },
+          items: ['MedModel: Identifiable, Equatable, Codable'],
+        },
+        {
+          name: 'Persistence',
+          description: {
+            es: 'Persistencia local: los registros se conservan entre sesiones.',
+            en: 'Local persistence: records are kept across sessions.',
+          },
+          items: ['Local persistence'],
+        },
+      ],
+    },
+    codeSamples: [
+      {
+        title: {
+          es: 'El modelo de cada registro',
+          en: 'The model behind each log entry',
+        },
+        file: 'Models/MedModel.swift',
+        code: `struct MedModel: Identifiable, Equatable, Codable {
+    let id: UUID
+    let medicationName: String
+    let dosage: String
+    let timestamp: Date
+    let notes: String?
+}`,
+      },
+      {
+        title: {
+          es: 'Estado vacío o timeline, según haya registros',
+          en: 'Empty state or timeline, depending on the logs',
+        },
+        file: 'ContentView.swift',
+        code: `Group {
+    if vm.logs.isEmpty {
+        EmptyState { showingAdd = true }
+    } else {
+        TimeLineList(logs: vm.logs)
+    }
+}`,
+      },
+    ],
+  },
+  {
     id: 'proj-4',
     slug: 'iot-energy-monitoring',
     title: { es: 'IoT Energy Efficiency Monitoring', en: 'IoT Energy Efficiency Monitoring' },
@@ -465,7 +465,7 @@ func search() async {
       es: 'Proyecto de ingeniería IoT que despliega un prototipo de adquisición de medidas (temperatura, humedad, luminosidad, movimiento, corriente) para analizar la eficiencia energética.',
       en: 'An IoT engineering project implementing a measurement prototype to capture temperature, humidity, light, motion, and current data for energy-efficiency analysis.',
     },
-    thumbnail: '/projects/iot-thumb.jpg',
+    thumbnail: '/projects/iot-thumb.png',
     images: [],
     technologies: ['Java', 'Arduino', 'C++', 'Raspberry Pi', 'MQTT', 'XBee', 'JSON'],
     category: { es: 'IoT', en: 'IoT' },
@@ -500,12 +500,12 @@ func search() async {
       es: 'Desarrollo de parte de las funcionalidades de la aplicación Be Real Talent, una startup de Madrid que conecta empresas con perfiles tecnológicos. Trabajo en entorno ágil y entregas iterativas.',
       en: 'Development of several features for the Be Real Talent app, a Madrid startup connecting companies with technology profiles. Work was carried out in an agile environment with iterative deliveries.',
     },
-    thumbnail: '/projects/beretalent-thumb.jpg',
+    thumbnail: '/projects/beretalent-thumb.png',
     images: [],
     technologies: ['Android', 'Kotlin', 'iOS', 'Swift', 'REST APIs'],
-    category: { es: 'Mobile App', en: 'Mobile App' },
+    category: { es: 'App móvil', en: 'Mobile App' },
     role: { es: 'Mobile Developer', en: 'Mobile Developer' },
-    duration: { es: '2018 – 2019', en: '2018 – 2019' },
+    duration: { es: 'Mar 2017 – Nov 2018', en: 'Mar 2017 – Nov 2018' },
     featured: false,
     highlights: {
       es: [

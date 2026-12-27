@@ -57,7 +57,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       ) : (
         <Moon className="h-4 w-4" aria-hidden="true" />
       )}
-      <span className="lg:sr-only">{theme === 'dark' ? (locale === 'es' ? 'Claro' : 'Light') : locale === 'es' ? 'Oscuro' : 'Dark'}</span>
+      <span className="xl:sr-only">{theme === 'dark' ? (locale === 'es' ? 'Claro' : 'Light') : locale === 'es' ? 'Oscuro' : 'Dark'}</span>
     </button>
   );
 }

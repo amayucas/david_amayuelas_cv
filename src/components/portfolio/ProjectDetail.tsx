@@ -41,11 +41,19 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             animate={{ opacity: 1, y: 0 }}
             className="relative h-64 md:h-96 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl overflow-hidden mb-8"
           >
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-white/30 text-6xl font-bold">
-                {title.substring(0, 2).toUpperCase()}
-              </span>
-            </div>
+            {project.thumbnail ? (
+              <img
+                src={project.thumbnail}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-white/30 text-6xl font-bold">
+                  {title.substring(0, 2).toUpperCase()}
+                </span>
+              </div>
+            )}
           </motion.div>
 
           <motion.h1

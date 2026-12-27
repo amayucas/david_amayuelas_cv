@@ -24,6 +24,23 @@ export function PrintContent() {
 
   return (
     <div className="max-w-4xl mx-auto p-8 bg-white text-black print:p-0 print:pt-8">
+      <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-gray-600">{t('print.friendlyVersion')}</p>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              const next = locale === 'es' ? 'en' : 'es';
+              localStorage.setItem('locale', next);
+              window.location.reload();
+            }}
+            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700"
+          >
+            {locale === 'es' ? 'English' : 'Español'}
+          </button>
+          <PrintButton />
+        </div>
+      </div>
       {/* Header */}
       <header className="print-header mb-8 border-b pb-6">
         <h1 className="text-3xl font-bold mb-1">{profile.name}</h1>
@@ -74,7 +91,7 @@ export function PrintContent() {
                   </span>
                 </div>
                 <ul className="list-disc list-inside mt-2 text-sm text-gray-700 space-y-1">
-                  {achievements.slice(0, 3).map((achievement, i) => (
+                  {achievements.map((achievement, i) => (
                     <li key={i}>{achievement}</li>
                   ))}
                 </ul>

@@ -82,7 +82,7 @@ export const projects: Project[] = [
     thumbnail: '/projects/carrefour-thumb.png',
     ogImage: '/projects/og/app-carrefour-espana.png',
     images: [],
-    technologies: ['Swift', 'SwiftUI', 'Combine', 'Kotlin', 'Jetpack Compose', 'XCFramework', 'Swift Package Manager', 'Fastlane', 'GitHub Actions', 'REST APIs'],
+    technologies: ['Swift', 'SwiftUI', 'Combine', 'Kotlin', 'Jetpack Compose', 'XCFramework', 'Swift Package Manager', 'Fastlane', 'GitHub Actions', 'GA4', 'REST APIs'],
     category: { es: 'App móvil', en: 'Mobile App' },
     role: { es: 'Senior Mobile Developer', en: 'Senior Mobile Developer' },
     duration: { es: 'Oct 2021 – Actualidad', en: 'Oct 2021 – Present' },
@@ -90,13 +90,13 @@ export const projects: Project[] = [
     highlights: {
       es: [
         'Millones de usuarios activos en Android e iOS',
-        'Estabilidad de la app mejorada en un 70% hasta superar el 95% y tiempos de despliegue reducidos en un 30%',
+        'Estabilidad de la app del 50% a cerca del 99% y tiempos de despliegue reducidos en un 30%',
         'Arquitectura limpia y modular, con componentes reutilizables en XCFramework y SPM',
         'Parte del proceso de transformación digital de Carrefour España',
       ],
       en: [
         'Millions of active users on Android and iOS',
-        'App stability improved by 70% to over 95% and deployment times reduced by 30%',
+        'App stability raised from 50% to around 99% and deployment times reduced by 30%',
         'Clean, modular architecture, with reusable components in XCFramework and SPM',
         'Part of Carrefour Spain’s digital transformation program',
       ],
@@ -140,8 +140,8 @@ export const projects: Project[] = [
     },
     caseStudy: {
       intro: {
-        es: 'Mi Carrefour es una de las apps de retail más utilizadas en España, con millones de usuarios activos en iOS y Android para compra online, ofertas y fidelización. Trabajo en ella desde octubre de 2021, principalmente en Swift y SwiftUI en iOS.',
-        en: 'Mi Carrefour is one of the most used retail apps in Spain, with millions of active users on iOS and Android for online shopping, offers and loyalty. I have worked on it since October 2021, mainly in Swift and SwiftUI on iOS.',
+        es: 'Mi Carrefour es una de las apps de retail más utilizadas en España, con millones de usuarios activos en iOS y Android para compra online, ofertas y fidelización. Trabajo en ella desde octubre de 2021, principalmente en Swift y SwiftUI en iOS. Como Tech Product Owner en funciones de Mi Carrefour, me ocupo del descubrimiento, la toma de requisitos y necesidades de negocio, la gestión de KPIs, la integración de SDKs y APIs y la entrega, y hago seguimiento de métricas de adopción de producto y retención con GA4.',
+        en: 'Mi Carrefour is one of the most used retail apps in Spain, with millions of active users on iOS and Android for online shopping, offers and loyalty. I have worked on it since October 2021, mainly in Swift and SwiftUI on iOS. As acting Tech Product Owner for Mi Carrefour, I handle discovery, gathering requirements and business needs, KPI management, SDK and API integration, and delivery, and I track product adoption and retention metrics with GA4.',
       },
       context: {
         es: 'La app es el canal digital principal de Carrefour España y forma parte de su programa de transformación digital. Cada cambio llega a millones de personas, así que la estabilidad y la velocidad de entrega no son opcionales: son el producto.',
@@ -199,10 +199,10 @@ export const projects: Project[] = [
       metrics: [
         {
           label: { es: 'Estabilidad actual de la app', en: 'Current app stability' },
-          value: '>95%',
+          value: '~99%',
           detail: {
-            es: 'Nivel actual de estabilidad por encima del 95%, tras una mejora del 70% con desarrollo nativo Swift/SwiftUI, CI/CD automatizado y controles de calidad.',
-            en: 'Current stability level above 95%, after a 70% improvement through native Swift/SwiftUI development, automated CI/CD and quality checks.',
+            es: 'Estabilidad de la app del 50% a cerca del 99%, con rediseño, nuevas funcionalidades, desarrollo nativo Swift/SwiftUI, CI/CD y controles de calidad.',
+            en: 'App stability raised from 50% to around 99%, with a redesign, new features, native Swift/SwiftUI development, CI/CD and quality checks.',
           },
         },
         {

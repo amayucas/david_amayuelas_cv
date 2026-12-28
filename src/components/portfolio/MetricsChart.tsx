@@ -14,6 +14,27 @@ interface MetricsChartProps {
   data: MetricBar[];
 }
 
+function ChartTick({
+  x = 0,
+  y = 0,
+  payload,
+}: {
+  x?: number;
+  y?: number;
+  payload?: { value?: string };
+}) {
+  const words = (payload?.value ?? '').split(' ');
+  return (
+    <text x={x} y={y} textAnchor="middle" fill="#6b7280" fontSize={12}>
+      {words.map((word, index) => (
+        <tspan key={`${word}-${index}`} x={x} dy={index === 0 ? 12 : 14}>
+          {word}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
 export function MetricsChart({ data }: MetricsChartProps) {
   const { t } = useLanguage();
   // ResponsiveContainer cannot measure its size during SSR, so render the
@@ -25,18 +46,19 @@ export function MetricsChart({ data }: MetricsChartProps) {
   }, []);
 
   if (!mounted) {
-    return <div className="h-64 w-full mb-8" aria-hidden="true" />;
+    return <div className="h-72 w-full mb-8" aria-hidden="true" />;
   }
 
   return (
     <div className="mb-8">
-      <div className="h-64 w-full" role="img" aria-label={t('casestudy.results')}>
+      <div className="h-72 w-full" role="img" aria-label={t('casestudy.results')}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 24, right: 16, left: 0, bottom: 8 }}>
+          <BarChart data={data} margin={{ top: 24, right: 16, left: 0, bottom: 28 }}>
             <XAxis
               dataKey="name"
-              tick={{ fill: '#6b7280', fontSize: 13 }}
               interval={0}
+              tick={<ChartTick />}
+              height={48}
             />
             <YAxis
               domain={[0, 100]}

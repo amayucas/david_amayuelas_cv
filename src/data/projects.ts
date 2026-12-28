@@ -90,13 +90,13 @@ export const projects: Project[] = [
     highlights: {
       es: [
         'Millones de usuarios activos en Android e iOS',
-        'Estabilidad de la app en torno al 99% (partía de un 50%) y tiempos de despliegue reducidos en un 30%',
+        'Estabilidad de la app del 50% a cerca del 99% y tiempos de despliegue reducidos en un 30%',
         'Arquitectura limpia y modular, con componentes reutilizables en XCFramework y SPM',
         'Parte del proceso de transformación digital de Carrefour España',
       ],
       en: [
         'Millions of active users on Android and iOS',
-        'App stability around 99% (started at 50%) and deployment times reduced by 30%',
+        'App stability raised from 50% to around 99% and deployment times reduced by 30%',
         'Clean, modular architecture, with reusable components in XCFramework and SPM',
         'Part of Carrefour Spain’s digital transformation program',
       ],
@@ -140,16 +140,16 @@ export const projects: Project[] = [
     },
     caseStudy: {
       intro: {
-        es: 'Mi Carrefour es una de las apps de retail más utilizadas en España, con millones de usuarios activos en iOS y Android para compra online, ofertas y fidelización. Trabajo en ella desde octubre de 2021, principalmente en Swift y SwiftUI en iOS. También hago trabajo de producto: gestión de KPIs, comprensión de necesidades de negocio y asunción de requisitos, y métricas de adopción y retención con GA4.',
-        en: 'Mi Carrefour is one of the most used retail apps in Spain, with millions of active users on iOS and Android for online shopping, offers and loyalty. I have worked on it since October 2021, mainly in Swift and SwiftUI on iOS. I also do product work: managing KPIs, understanding business needs and taking on requirements, plus product adoption and retention metrics with GA4.',
+        es: 'Mi Carrefour es una de las apps de retail más utilizadas en España, con millones de usuarios activos en iOS y Android para compra online, ofertas y fidelización. Trabajo en ella desde octubre de 2021, principalmente en Swift y SwiftUI en iOS. Como Tech Product Owner en funciones de Mi Carrefour, me ocupo del descubrimiento, la toma de requisitos y necesidades de negocio, la gestión de KPIs, la integración de SDKs y APIs y la entrega, y hago seguimiento de métricas de adopción de producto y retención con GA4.',
+        en: 'Mi Carrefour is one of the most used retail apps in Spain, with millions of active users on iOS and Android for online shopping, offers and loyalty. I have worked on it since October 2021, mainly in Swift and SwiftUI on iOS. As acting Tech Product Owner for Mi Carrefour, I handle discovery, gathering requirements and business needs, KPI management, SDK and API integration, and delivery, and I track product adoption and retention metrics with GA4.',
       },
       context: {
         es: 'La app es el canal digital principal de Carrefour España y forma parte de su programa de transformación digital. Cada cambio llega a millones de personas, así que la estabilidad y la velocidad de entrega no son opcionales: son el producto.',
         en: 'The app is Carrefour Spain’s main digital channel and part of its digital transformation program. Every change reaches millions of people, so stability and delivery speed are not optional: they are the product.',
       },
       challenge: {
-        es: 'Seguir lanzando funcionalidades para millones de usuarios mientras se mejora la estabilidad de la app, se acortan los tiempos de despliegue y se miden la adopción y la retención, sin romper la experiencia de compra.',
-        en: 'Keep shipping features for millions of users while improving app stability, shortening deployment times and measuring adoption and retention, without breaking the shopping experience.',
+        es: 'Seguir lanzando funcionalidades para millones de usuarios mientras se mejora la estabilidad de la app y se acortan los tiempos de despliegue, sin romper la experiencia de compra.',
+        en: 'Keep shipping features for millions of users while improving app stability and shortening deployment times, without breaking the shopping experience.',
       },
       architectureIntro: {
         es: 'El trabajo se apoya en una arquitectura limpia y modular MVVM/MVI, con componentes reutilizables empaquetados como XCFrameworks y distribuidos con Swift Package Manager, y revisiones de código y guías de estilo en el equipo.',
@@ -201,8 +201,8 @@ export const projects: Project[] = [
           label: { es: 'Estabilidad actual de la app', en: 'Current app stability' },
           value: '~99%',
           detail: {
-            es: 'La estabilidad partía de un 50% y ahora está en torno al 99%, con rediseño, nuevas funciones que antes no existían, desarrollo nativo Swift/SwiftUI, CI/CD automatizado y controles de calidad.',
-            en: 'Stability started at 50% and is now around 99%, with a redesign, new features that did not exist before, native Swift/SwiftUI development, automated CI/CD and quality checks.',
+            es: 'Estabilidad de la app del 50% a cerca del 99%, con rediseño, nuevas funcionalidades, desarrollo nativo Swift/SwiftUI, CI/CD y controles de calidad.',
+            en: 'App stability raised from 50% to around 99%, with a redesign, new features, native Swift/SwiftUI development, CI/CD and quality checks.',
           },
         },
         {

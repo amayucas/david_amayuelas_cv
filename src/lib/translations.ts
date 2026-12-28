@@ -111,8 +111,8 @@ export const translations: Record<Locale, Record<string, string>> = {
     'casestudy.results': 'Resultados',
     'casestudy.improvement': 'Mejora',
     'casestudy.stability': 'Estabilidad',
-    'casestudy.stabilityBefore': 'Antes',
-    'casestudy.stabilityAfter': 'Ahora',
+    'casestudy.stabilityBefore': 'Estabilidad antes',
+    'casestudy.stabilityAfter': 'Estabilidad ahora',
     'casestudy.stabilityImprovement': 'Mejora de estabilidad',
     'casestudy.deployImprovement': 'Reducción de despliegues',
 
@@ -302,8 +302,8 @@ export const translations: Record<Locale, Record<string, string>> = {
     'casestudy.results': 'Results',
     'casestudy.improvement': 'Improvement',
     'casestudy.stability': 'Stability',
-    'casestudy.stabilityBefore': 'Before',
-    'casestudy.stabilityAfter': 'Now',
+    'casestudy.stabilityBefore': 'Stability before',
+    'casestudy.stabilityAfter': 'Stability now',
     'casestudy.stabilityImprovement': 'Stability improvement',
     'casestudy.deployImprovement': 'Deployment time reduction',
 

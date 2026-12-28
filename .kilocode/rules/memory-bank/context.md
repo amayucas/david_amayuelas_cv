@@ -1,5 +1,12 @@
 # Memory context
 
+## 2026-12-28 — Stability ~99%, Carrefour product work, IMbox October 2021
+- App stability now starts at 50% and is around 99%, with a redesign and new features that did not exist before. Headline stat is "~99%". The old 70% improvement and >95% / above 95% claims are removed from the site, print view, case study and both CV PDFs.
+- Case-study chart now plots before (50%) and after (~99%) stability instead of improvement percentages. Deployment-time −30% stays as a separate metric card.
+- Carrefour Tech Product Owner line now includes KPI management, understanding business needs and taking on requirements. Added a GA4 adoption/retention line and GA4 on Carrefour skills/tags. No backlog ownership or numeric adoption/retention results.
+- IMbox.me end date is October 2021, matching the October 2021 Carrefour start.
+- Both CV PDFs regenerated at 2 pages with these facts.
+
 ## 2026-12-28 — Positioning, English URLs, agents case study
 - Public title is now "Senior Mobile Developer (iOS/Android) · Producto e IA aplicada" / "Senior Mobile Developer (iOS/Android) · Product & Applied AI" in hero, footer, metadata, print, OG images and both CV PDFs. The Carrefour job title stays "Mobile Developer — iOS y Android".
 - Hero bullet no longer uses the Forward Deployed Engineer title; it describes end-to-end product delivery, discovery, SDK/API integration and shipping.

@@ -29,17 +29,18 @@ export function CaseStudy({ project }: CaseStudyProps) {
     ? getLocalizedValue(project.proprietaryNote, locale)
     : null;
 
-  // The chart shows the two improvements, not the metric cards above:
-  // app stability improved by 70% (current level above 95%) and
-  // deployment times reduced by 30%.
+  // The chart shows app stability before and after, not an improvement
+  // percentage: starting level 50% and current level around 99%.
   const chartData = [
     {
-      name: t('casestudy.stabilityImprovement'),
-      value: 70,
+      name: t('casestudy.stabilityBefore'),
+      value: 50,
+      display: '50%',
     },
     {
-      name: t('casestudy.deployImprovement'),
-      value: 30,
+      name: t('casestudy.stabilityAfter'),
+      value: 99,
+      display: '~99%',
     },
   ];
 

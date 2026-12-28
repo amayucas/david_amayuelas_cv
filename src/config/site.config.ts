@@ -135,7 +135,7 @@ export const siteConfig: SiteConfig = {
   // ---------------------------------------------------------------------------
   meta: {
     titleTemplate: '{{name}} | {{title}}',
-    defaultDescription: 'Senior iOS & Mobile Developer especializado en Swift, SwiftUI, Combine y Swift Concurrency. Actualmente en Carrefour España.',
+    defaultDescription: 'Senior Mobile Developer (iOS/Android) · Producto e IA aplicada. Actualmente en Carrefour España.',
     keywords: ['mobile developer', 'ios developer', 'android', 'ios', 'kotlin', 'swift', 'swiftui', 'combine', 'carrefour', 'madrid', 'senior developer'],
     siteUrl: 'https://david-amayuelas-cv.vercel.app',
     locale: 'es',

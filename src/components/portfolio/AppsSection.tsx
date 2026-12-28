@@ -94,6 +94,18 @@ const apps: AppItem[] = [
     cta: 'viewProject',
   },
   {
+    name: { es: 'Agents from Scratch', en: 'Agents from Scratch' },
+    kind: 'own',
+    icon: Cpu,
+    image: '/projects/agents-from-scratch-thumb.png',
+    accent: 'from-violet-600 to-indigo-600',
+    es: 'Proyecto educativo en Python: agentes de IA desde cero, con orquestación, RAG, memoria y herramientas.',
+    en: 'Educational Python project: AI agents from scratch, with orchestration, RAG, memory and tools.',
+    tags: { es: ['Python', 'RAG', 'Agentes'], en: ['Python', 'RAG', 'Agents'] },
+    href: '/portfolio/agents-from-scratch',
+    cta: 'viewCase',
+  },
+  {
     name: { es: 'IoT Energy Efficiency Monitoring', en: 'IoT Energy Efficiency Monitoring' },
     kind: 'academic',
     icon: Cpu,
@@ -121,7 +133,7 @@ const apps: AppItem[] = [
 ];
 
 export function AppsSection() {
-  const { t, locale } = useLanguage();
+  const { t, locale, localePath } = useLanguage();
 
   return (
     <Section id="apps" title={t('apps.title')} subtitle={t('apps.subtitle')} className="scroll-mt-20">
@@ -181,7 +193,7 @@ export function AppsSection() {
                     {card}
                   </a>
                 ) : (
-                  <Link href={app.href} className={cls} aria-label={`${name}: ${t(`apps.${app.cta}`)}`}>
+                  <Link href={localePath(app.href)} className={cls} aria-label={`${name}: ${t(`apps.${app.cta}`)}`}>
                     {card}
                   </Link>
                 )

@@ -11,19 +11,19 @@ import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { t, locale, toggleLanguage } = useLanguage();
+  const { t, locale, toggleLanguage, localePath } = useLanguage();
 
   // Order matches the home page scroll order:
   // experience -> projects -> social -> ia -> skills -> education -> portfolio -> contact
   const navItems = [
-    { href: '/#experience', label: t('nav.experience') },
-    { href: '/#apps', label: t('nav.apps') },
-    { href: '/#social', label: t('nav.social') },
-    { href: '/#ia', label: t('nav.ai') },
-    { href: '/#skills', label: t('nav.skills') },
-    { href: '/#education', label: t('nav.education') },
-    { href: '/portfolio', label: t('nav.portfolio') },
-    { href: '/#contact', label: t('nav.contact') },
+    { href: localePath('/#experience'), label: t('nav.experience') },
+    { href: localePath('/#apps'), label: t('nav.apps') },
+    { href: localePath('/#social'), label: t('nav.social') },
+    { href: localePath('/#ia'), label: t('nav.ai') },
+    { href: localePath('/#skills'), label: t('nav.skills') },
+    { href: localePath('/#education'), label: t('nav.education') },
+    { href: localePath('/portfolio'), label: t('nav.portfolio') },
+    { href: localePath('/#contact'), label: t('nav.contact') },
   ];
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export function Header() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="shrink-0 whitespace-nowrap font-bold text-lg text-gray-900 dark:text-white">
+          <Link href={localePath('/')} className="shrink-0 whitespace-nowrap font-bold text-lg text-gray-900 dark:text-white">
             {profile.name}
           </Link>
 

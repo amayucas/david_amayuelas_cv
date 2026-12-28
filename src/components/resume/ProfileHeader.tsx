@@ -1,11 +1,12 @@
 'use client';
 
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, CalendarClock } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { DownloadCvButton } from '@/components/ui/DownloadCvButton';
 import { SocialLinks } from '@/components/contact/SocialLinks';
 import { useLanguage } from '@/lib/LanguageContext';
 import { getLocalizedValue } from '@/lib/localized';
+import { CAL_BOOKING_URL } from '@/lib/localePath';
 
 export function ProfileHeader() {
   const { t, locale } = useLanguage();
@@ -62,6 +63,15 @@ export function ProfileHeader() {
         <div className="flex flex-wrap gap-4 justify-center md:justify-start">
           <SocialLinks />
           <DownloadCvButton label={t('profile.viewResume')} />
+          <a
+            href={CAL_BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 border border-gray-300 text-gray-700 hover:bg-gray-50 focus:ring-blue-500 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800 px-4 py-2 text-sm"
+          >
+            <CalendarClock className="w-4 h-4 mr-2" />
+            {t('contact.bookMeeting')}
+          </a>
         </div>
       </div>
     </header>

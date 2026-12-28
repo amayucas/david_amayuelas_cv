@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/ui';
 import { ProjectDetail } from '@/components/portfolio';
 import { projects, getProjectBySlug } from '@/data/projects';
+import { projectPageMetadata } from '@/lib/projectMetadata';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -16,27 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
-
-  if (!project) {
-    return {
-      title: 'Project Not Found',
-    };
-  }
-
-  const projectTitle = typeof project.title === 'string' ? project.title : project.title.es;
-  const projectDesc = typeof project.description === 'string' ? project.description : project.description.es;
-
-  return {
-    title: projectTitle,
-    description: projectDesc,
-    alternates: { canonical: `/portfolio/${project.slug}` },
-    openGraph: {
-      title: `${projectTitle} | Portfolio`,
-      description: projectDesc,
-      url: `/portfolio/${project.slug}`,
-    },
-  };
+  return projectPageMetadata(slug, 'es');
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

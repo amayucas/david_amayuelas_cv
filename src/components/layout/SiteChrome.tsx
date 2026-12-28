@@ -3,10 +3,11 @@
 import { usePathname } from 'next/navigation';
 import { Header, Footer, SideNav } from '@/components/layout';
 import { SkipLink } from './SkipLink';
+import { isPrintPath } from '@/lib/localePath';
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isPrint = pathname === '/print';
+  const isPrint = isPrintPath(pathname);
 
   if (isPrint) {
     return <main id="main-content">{children}</main>;

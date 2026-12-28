@@ -3,7 +3,7 @@
 import { profile } from '@/data/profile';
 import { experience } from '@/data/experience';
 import { skillCategories, getSkillsByCategory, languages } from '@/data/skills';
-import { education, certifications } from '@/data/education';
+import { education, printCertificationGroups } from '@/data/education';
 import { PrintButton } from '@/components/ui/PrintButton';
 import { useLanguage } from '@/lib/LanguageContext';
 import { formatDateLocale } from '@/lib/date';
@@ -30,9 +30,7 @@ export function PrintContent() {
           <button
             type="button"
             onClick={() => {
-              const next = locale === 'es' ? 'en' : 'es';
-              localStorage.setItem('locale', next);
-              window.location.reload();
+              window.location.href = locale === 'es' ? '/en/print' : '/print';
             }}
             className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700"
           >
@@ -133,15 +131,12 @@ export function PrintContent() {
       {/* Certifications */}
       <section className="mb-6">
         <h2 className="text-lg font-bold mb-2 uppercase tracking-wide">{t('print.certifications')}</h2>
-        {certifications.map((cert) => {
-          const certName = getLocalizedValue(cert.name, locale) ?? '';
-          const issuer = getLocalizedValue(cert.issuer, locale) ?? '';
-          return (
-            <p key={cert.id} className="text-sm text-gray-700 mb-1">
-              {certName} — {issuer} ({cert.date})
-            </p>
-          );
-        })}
+        {printCertificationGroups.map((group) => (
+          <p key={group.title.es} className="text-sm text-gray-700 mb-2">
+            <span className="font-semibold">{group.title[locale]}: </span>
+            {group.body[locale]}
+          </p>
+        ))}
       </section>
 
       {/* Languages */}

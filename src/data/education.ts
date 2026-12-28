@@ -492,6 +492,41 @@ export const certifications: Certification[] = [
 
 export const awards: Award[] = [];
 
+/** Grouped certification copy used by the downloadable CV PDFs and the print page. */
+export const printCertificationGroups: Array<{
+  title: LocalizedText;
+  body: LocalizedText;
+}> = [
+  {
+    title: { es: 'Móvil y desarrollo', en: 'Mobile and development' },
+    body: {
+      es: 'Advanced Kotlin (KeepCoding, 2018); Mobile Apps (Actívate con Google, 2017); Django + Python & REST (KeepCoding, 2018); JavaScript + Node.js + Express + MongoDB (KeepCoding, 2018); Microsoft Pro Badge: GitHub Copilot – Proficient (2026).',
+      en: 'Advanced Kotlin (KeepCoding, 2018); Mobile Apps (Actívate con Google, 2017); Django + Python & REST (KeepCoding, 2018); JavaScript + Node.js + Express + MongoDB (KeepCoding, 2018); Microsoft Pro Badge: GitHub Copilot – Proficient (2026).',
+    },
+  },
+  {
+    title: { es: 'Cloud', en: 'Cloud' },
+    body: {
+      es: 'Google Cloud Fundamentals: Core Infrastructure (Coursera, 2022); Preparing for Your Professional Cloud Security Engineer Journey (Coursera, 2022); skill badges de Google Cloud en Credly: red segura, balanceo de carga, datos para APIs de ML y entorno de desarrollo de apps (2026).',
+      en: 'Google Cloud Fundamentals: Core Infrastructure (Coursera, 2022); Preparing for Your Professional Cloud Security Engineer Journey (Coursera, 2022); Google Cloud Credly skill badges: secure network, load balancing, data for ML APIs and app development environment (2026).',
+    },
+  },
+  {
+    title: { es: 'IA', en: 'AI' },
+    body: {
+      es: 'Certificado de Desarrollo con IA (BIG school, 2026); Google AI: AI for App Building y certificados asociados de análisis, contenido, escritura, investigación y planificación (2026); OpenAI Academy: 11 insignias, entre ellas AI Foundations, Agents and Workflows, RAG y Design and Build Agentic Systems (2026); Claude Academy: Claude Code 101, Claude 101 y otras insignias de la academia (2026).',
+      en: 'AI Development Certification (BIG school, 2026); Google AI: AI for App Building and related certificates in analysis, content, writing, research and planning (2026); OpenAI Academy: 11 badges, including AI Foundations, Agents and Workflows, RAG and Design and Build Agentic Systems (2026); Claude Academy: Claude Code 101, Claude 101 and other academy badges (2026).',
+    },
+  },
+  {
+    title: { es: 'Idiomas', en: 'Languages' },
+    body: {
+      es: 'Certificación B2 en Lengua Inglesa — TOEIC (2016).',
+      en: 'B2 English Language Certification — TOEIC (2016).',
+    },
+  },
+];
+
 export function getLatestEducation(): Education | undefined {
   return education.length > 0 ? education[0] : undefined;
 }

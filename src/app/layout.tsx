@@ -4,7 +4,7 @@ import { LanguageProvider } from '@/lib/LanguageContext';
 import { SiteChrome } from '@/components/layout/SiteChrome';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { defaultDescription, defaultTitle, ogImage, siteUrl } from '@/lib/seo';
+import { defaultDescription, defaultTitle, languageAlternates, ogImage, siteUrl } from '@/lib/seo';
 import { profile } from '@/data/profile';
 import './globals.css';
 
@@ -17,10 +17,19 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description: defaultDescription,
-  keywords: ['David Amayuelas', 'Forward Deployed Engineer', 'Senior Mobile Developer', 'SwiftUI', 'Swift', 'Mi Carrefour', 'Madrid'],
+  keywords: [
+    'David Amayuelas',
+    'Senior Mobile Developer',
+    'iOS',
+    'Android',
+    'SwiftUI',
+    'Swift',
+    'Mi Carrefour',
+    'Madrid',
+  ],
   authors: [{ name: profile.name }],
   creator: profile.name,
-  alternates: { canonical: '/' },
+  alternates: languageAlternates('/'),
   robots: { index: true, follow: true },
   openGraph: {
     title: defaultTitle,
@@ -47,7 +56,7 @@ export default function RootLayout({
   return (
     <html lang="es" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("theme");var dark=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",dark);document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){}})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var p=location.pathname;document.documentElement.lang=(p==="/en"||p.indexOf("/en/")===0)?"en":"es";var t=localStorage.getItem("theme");var dark=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",dark);document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){}})();` }} />
       </head>
       <body className={`${inter.className} bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 antialiased`}>
         <LanguageProvider>

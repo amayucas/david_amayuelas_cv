@@ -16,9 +16,9 @@ declare global {
   }
 }
 
-const rawCalLink = process.env.NEXT_PUBLIC_CAL_LINK?.trim();
+const rawCalLink = process.env.NEXT_PUBLIC_CAL_LINK?.trim() || 'amayucas/reunion-30-min';
 const calLink = rawCalLink
-  ?.replace(/^https?:\/\/(?:www\.)?cal\.com\//i, '')
+  .replace(/^https?:\/\/(?:www\.)?cal\.com\//i, '')
   .replace(/^\/+|\/+$/g, '');
 
 export function CalBookingButton() {

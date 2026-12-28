@@ -10,18 +10,18 @@ interface SideNavProps {
 }
 
 export function SideNav({ className }: SideNavProps) {
-  const { t } = useLanguage();
+  const { t, localePath } = useLanguage();
 
   const navItems = [
-    { href: '/#about', label: t('nav.about'), icon: User },
-    { href: '/#experience', label: t('nav.experience'), icon: Briefcase },
-    { href: '/#apps', label: t('nav.apps'), icon: Smartphone },
-    { href: '/#social', label: t('nav.social'), icon: Share2 },
-    { href: '/#ia', label: t('nav.ai'), icon: BrainCircuit },
-    { href: '/#skills', label: t('nav.skills'), icon: Code },
-    { href: '/#education', label: t('nav.education'), icon: GraduationCap },
-    { href: '/portfolio', label: t('nav.portfolio'), icon: Folder },
-    { href: '/#contact', label: t('nav.contact'), icon: Mail },
+    { href: localePath('/#about'), label: t('nav.about'), icon: User },
+    { href: localePath('/#experience'), label: t('nav.experience'), icon: Briefcase },
+    { href: localePath('/#apps'), label: t('nav.apps'), icon: Smartphone },
+    { href: localePath('/#social'), label: t('nav.social'), icon: Share2 },
+    { href: localePath('/#ia'), label: t('nav.ai'), icon: BrainCircuit },
+    { href: localePath('/#skills'), label: t('nav.skills'), icon: Code },
+    { href: localePath('/#education'), label: t('nav.education'), icon: GraduationCap },
+    { href: localePath('/portfolio'), label: t('nav.portfolio'), icon: Folder },
+    { href: localePath('/#contact'), label: t('nav.contact'), icon: Mail },
   ];
 
   return (

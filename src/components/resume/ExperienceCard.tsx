@@ -13,7 +13,7 @@ interface ExperienceCardProps {
 }
 
 export function ExperienceCard({ experience }: ExperienceCardProps) {
-  const { t, locale } = useLanguage();
+  const { t, locale, localePath } = useLanguage();
   const formatDate = (date: string) => formatDateLocale(date, locale);
 
   const title = getLocalizedValue(experience.title, locale) ?? experience.company;
@@ -74,7 +74,7 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
 
       {experience.caseStudySlug && (
         <Link
-          href={`/portfolio/${experience.caseStudySlug}`}
+          href={localePath(`/portfolio/${experience.caseStudySlug}`)}
           className="inline-flex items-center text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
         >
           {t('portfolio.viewCaseStudy')}

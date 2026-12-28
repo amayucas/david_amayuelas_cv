@@ -12,6 +12,7 @@ src/
 │   │   ├── page.tsx        # Portfolio grid page
 │   │   └── [slug]/page.tsx # Project detail page
 │   ├── print/page.tsx      # Print-optimized view
+│   ├── en/                 # English locale routes mirroring the Spanish URLs
 │   └── api/
 │       ├── contact/route.ts   # Contact form handler
 │       └── pdf/
@@ -60,8 +61,11 @@ src/
 │   └── projects.ts         # Portfolio projects
 └── lib/
     ├── utils.ts            # Utility functions
+    ├── localePath.ts       # Spanish/English URL helpers
     └── pdf.ts              # PDF generation helpers
 ```
+
+Language is URL-based: Spanish stays on `/…` and English lives under `/en/…`. The language toggle navigates between those URLs.
 
 ## Key Design Patterns
 

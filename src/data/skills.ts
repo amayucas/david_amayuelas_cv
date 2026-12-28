@@ -21,7 +21,7 @@ export const skills: Skill[] = [
   { name: 'iOS (Swift)', level: 95, category: 'Móvil', yearsOfExperience: 6 },
   { name: 'SwiftUI', level: 90, category: 'Móvil', yearsOfExperience: 6 },
   { name: 'Combine', level: 88, category: 'Móvil', yearsOfExperience: 6 },
-  { name: 'Swift Concurrency (async/await)', level: 88, category: 'Móvil', yearsOfExperience: 6 },
+  { name: 'Swift Concurrency (async/await)', level: 88, category: 'Móvil' },
   { name: 'UIKit', level: 88, category: 'Móvil' },
   { name: 'Clean Architecture / MVVM / MVI', level: 90, category: 'Móvil', yearsOfExperience: 5 },
   { name: 'Android (Kotlin)', level: 85, category: 'Móvil', yearsOfExperience: 7 },

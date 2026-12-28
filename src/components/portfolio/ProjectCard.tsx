@@ -15,7 +15,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const { t, locale } = useLanguage();
+  const { t, locale, localePath } = useLanguage();
 
   const title = getLocalizedValue(project.title, locale) ?? 'Project';
   const description = getLocalizedValue(project.description, locale) ?? '';
@@ -108,7 +108,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         <Link
-          href={`/portfolio/${project.slug}`}
+          href={localePath(`/portfolio/${project.slug}`)}
           className="inline-flex items-center text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
         >
           {project.caseStudy ? t('portfolio.viewCaseStudy') : t('portfolio.viewDetails')}

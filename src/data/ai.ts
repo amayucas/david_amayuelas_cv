@@ -144,9 +144,9 @@ export const aiProjects: { title: LocaleText; desc: LocaleText; href: string }[]
   {
     title: { es: 'Proyectos personales con agentes', en: 'Personal agent projects' },
     desc: {
-      es: 'Experimentación continua con agentes, RAG y automatización doméstica.',
-      en: 'Ongoing experimentation with agents, RAG and home automation.',
+      es: 'Implementación educativa en Python de orquestación, RAG, memoria y herramientas, sin frameworks de agentes.',
+      en: 'Educational Python implementation of orchestration, RAG, memory and tools, without agent frameworks.',
     },
-    href: 'https://github.com/amayucas',
+    href: '/portfolio/agents-from-scratch',
   },
 ];

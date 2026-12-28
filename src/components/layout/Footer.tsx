@@ -8,7 +8,7 @@ import { getLocalizedValue } from '@/lib/localized';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const { t, locale } = useLanguage();
+  const { t, locale, localePath } = useLanguage();
 
   const socialLinks = [
     { href: profile.github, icon: Github, label: 'GitHub' },
@@ -17,10 +17,10 @@ export function Footer() {
   ];
 
   const footerLinks = [
-    { href: '/', label: t('footer.home') },
-    { href: '/portfolio', label: t('nav.portfolio') },
-    { href: '/#contact', label: t('nav.contact') },
-    { href: '/print', label: t('footer.printVersion') },
+    { href: localePath('/'), label: t('footer.home') },
+    { href: localePath('/portfolio'), label: t('nav.portfolio') },
+    { href: localePath('/#contact'), label: t('nav.contact') },
+    { href: localePath('/print'), label: t('footer.printVersion') },
   ];
 
   return (

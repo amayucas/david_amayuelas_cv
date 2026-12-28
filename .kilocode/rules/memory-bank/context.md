@@ -1,5 +1,18 @@
 # Memory context
 
+## 2026-12-28 — Positioning, English URLs, agents case study
+- Public title is now "Senior Mobile Developer (iOS/Android) · Producto e IA aplicada" / "Senior Mobile Developer (iOS/Android) · Product & Applied AI" in hero, footer, metadata, print, OG images and both CV PDFs. The Carrefour job title stays "Mobile Developer — iOS y Android".
+- Hero bullet no longer uses the Forward Deployed Engineer title; it describes end-to-end product delivery, discovery, SDK/API integration and shipping.
+- Carrefour experience now includes acting Tech Product Owner work on Mi Carrefour and the internal HR app built from scratch for 50,000 employees. Stability metric left unchanged.
+- Added portfolio case study `/portfolio/agents-from-scratch` from the public GitHub repo. No hosted demo. `/ia` personal-agents card points to that case study.
+- Hero includes the existing Cal.com link next to Ver CV. Availability copy is unified as "Abierto a oportunidades" / "Open to opportunities".
+- MyMeds project page names Core Data. Impact stat is "6 años / SwiftUI · Combine"; Swift Concurrency no longer claims 6 years.
+- `/print` groups certifications like the PDFs and omits PADI/RPAS.
+- Project pages have their own OG/Twitter images and titles.
+- English is indexable under `/en` with hreflang, sitemap alternates, and a language toggle that navigates between locale URLs. Spanish URLs stay the same.
+- MyMeds icon reduced from 1024×1024 / ~1.4 MB to 128×128 / ~21 KB.
+- CV PDFs regenerated at 2 pages with the new headline and Carrefour bullets.
+
 ## 2026-12-27 — Approved CV site improvements
 - Hero summary replaced with the approved shorter ES/EN intro. The AI exploration disclaimer now lives only in the AI section (/ and /ia), not in the intro, skills note, print summary, or homepage meta description.
 - Home order is now intro → stats → experience → merged projects → divulgación → IA → skills. Navigation matches. Apps and featured projects were merged without dropping HR, transport, IMbox, IoT or Be Real Talent; Carrefour stays first.

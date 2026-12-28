@@ -10,7 +10,7 @@ import { AIIssuerLogos } from './AIIssuerLogo';
 const icons = [Sparkles, Bot, Home, Clapperboard];
 
 export function AISection() {
-  const { locale } = useLanguage();
+  const { locale, localePath } = useLanguage();
   const es = locale === 'es';
 
   return (
@@ -57,7 +57,7 @@ export function AISection() {
 
       <div className="mt-8 text-center">
         <Link
-          href="/ia"
+          href={localePath('/ia')}
           className="inline-flex items-center gap-2 font-medium text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
         >
           {es ? 'Ver todas las certificaciones y proyectos de IA' : 'View all AI certifications and projects'}

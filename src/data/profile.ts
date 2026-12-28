@@ -21,8 +21,8 @@ export interface Profile {
 export const profile: Profile = {
   name: 'David Amayuelas Díaz',
   title: {
-    es: 'Forward Deployed Engineer · Senior Mobile Developer',
-    en: 'Forward Deployed Engineer · Senior Mobile Developer',
+    es: 'Senior Mobile Developer (iOS/Android) · Producto e IA aplicada',
+    en: 'Senior Mobile Developer (iOS/Android) · Product & Applied AI',
   },
   photo: '/images/profile.jpg',
   email: 'amayudance@gmail.com',
@@ -39,7 +39,7 @@ export const profile: Profile = {
   },
   highlights: {
     es: [
-      'Forward Deployed Engineer: construir con el cliente, delivery end-to-end',
+      'Delivery de producto de extremo a extremo: descubrimiento, integración de SDKs y APIs, y entrega',
       'Tech Product Owner en funciones de Mi Carrefour (millones de usuarios)',
       'Apps iOS y Android con millones de usuarios activos',
       'Especialista en Swift, SwiftUI, Combine y Swift Concurrency',
@@ -47,7 +47,7 @@ export const profile: Profile = {
       'Agentes IA y RAGs en proyectos propios y divulgación @amayucas',
     ],
     en: [
-      'Forward Deployed Engineer: building with the customer, end-to-end delivery',
+      'End-to-end product delivery: discovery, SDK and API integration, and shipping',
       'Acting Tech Product Owner of Mi Carrefour (millions of users)',
       'iOS and Android apps with millions of active users',
       'Specialist in Swift, SwiftUI, Combine and Swift Concurrency',

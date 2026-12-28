@@ -41,6 +41,7 @@ export interface Project {
   description: string | LocalizedText;
   longDescription?: string | LocalizedText;
   thumbnail: string;
+  ogImage?: string;
   images: string[];
   technologies: string[];
   category: string | LocalizedText;
@@ -79,6 +80,7 @@ export const projects: Project[] = [
       en: 'Contribution to the development and maintenance of Carrefour Spain’s official app, one of the most used retail apps in Spain. The app supports online purchases, offers, and loyalty features.',
     },
     thumbnail: '/projects/carrefour-thumb.png',
+    ogImage: '/projects/og/app-carrefour-espana.png',
     images: [],
     technologies: ['Swift', 'SwiftUI', 'Combine', 'Kotlin', 'Jetpack Compose', 'XCFramework', 'Swift Package Manager', 'Fastlane', 'GitHub Actions', 'REST APIs'],
     category: { es: 'App móvil', en: 'Mobile App' },
@@ -239,6 +241,7 @@ export const projects: Project[] = [
       en: 'iOS application that lets users search Ryanair flights by selecting origin, destination, and departure date. Built with the latest SwiftUI features, state management, and a clean architecture designed for future expansion.',
     },
     thumbnail: '/projects/ryanair-thumb.png',
+    ogImage: '/projects/og/ryanair-lab.png',
     images: [],
     technologies: ['Swift 5', 'SwiftUI', 'MVVM', 'async/await', 'Codable', 'iOS 16+'],
     category: { es: 'Proyecto personal', en: 'Personal Project' },
@@ -356,16 +359,17 @@ func search() async {
     slug: 'mymeds',
     title: { es: 'MyMeds – Medication Log', en: 'MyMeds – Medication Log' },
     description: {
-      es: 'App iOS para registrar la toma de medicamentos con SwiftUI + MVVM, persistencia local y micro-interacciones nativas.',
-      en: 'iOS app for tracking medication intake with SwiftUI + MVVM, local persistence, and native micro-interactions.',
+      es: 'App iOS para registrar la toma de medicamentos con SwiftUI + MVVM, persistencia con Core Data y micro-interacciones nativas.',
+      en: 'iOS app for tracking medication intake with SwiftUI + MVVM, Core Data persistence, and native micro-interactions.',
     },
     longDescription: {
       es: 'MyMeds es una app de salud personal para llevar el control de la ingesta de medicamentos. Permite seleccionar medicamento, introducir dosis, elegir fecha/hora y añadir nota personal.',
       en: 'MyMeds is a personal health app for tracking medication intake. It allows users to select a medicine, enter dosage, choose date and time, and add personal notes.',
     },
     thumbnail: '/projects/mymeds-thumb.png',
+    ogImage: '/projects/og/mymeds.png',
     images: [],
-    technologies: ['Swift', 'SwiftUI', 'MVVM', 'iOS 17+', 'Persistence'],
+    technologies: ['Swift', 'SwiftUI', 'MVVM', 'Core Data', 'iOS 17+'],
     category: { es: 'Proyecto personal', en: 'Personal Project' },
     role: { es: 'Developer', en: 'Developer' },
     duration: { es: 'Nov 2025', en: 'Nov 2025' },
@@ -373,13 +377,13 @@ func search() async {
     featured: true,
     highlights: {
       es: [
-        'Persistencia local de registros entre sesiones',
+        'Persistencia de registros con Core Data entre sesiones',
         'Timeline inversa con swipe-to-delete',
         'Haptic feedback y efectos de material blur nativos',
         'Sin dependencias externas, 100% Swift',
       ],
       en: [
-        'Local persistence for records across sessions',
+        'Core Data persistence for records across sessions',
         'Reverse timeline with swipe-to-delete interactions',
         'Native haptic feedback and blur material effects',
         'No external dependencies, 100% Swift',
@@ -415,10 +419,10 @@ func search() async {
         {
           name: 'Persistence',
           description: {
-            es: 'Persistencia local: los registros se conservan entre sesiones.',
-            en: 'Local persistence: records are kept across sessions.',
+            es: 'Persistencia con Core Data: los registros se conservan entre sesiones.',
+            en: 'Core Data persistence: records are kept across sessions.',
           },
-          items: ['Local persistence'],
+          items: ['Core Data', 'CoreController', 'MedicationLog'],
         },
       ],
     },
@@ -454,6 +458,100 @@ func search() async {
     ],
   },
   {
+    id: 'proj-6',
+    slug: 'agents-from-scratch',
+    title: { es: 'Agents from Scratch', en: 'Agents from Scratch' },
+    description: {
+      es: 'Proyecto educativo en Python para construir agentes de IA desde cero: orquestación, RAG, memoria y herramientas.',
+      en: 'Educational Python project for building AI agents from scratch: orchestration, RAG, memory and tools.',
+    },
+    longDescription: {
+      es: 'Repositorio público con una implementación pequeña y legible de las piezas que hay detrás de un stack de agentes: bucle de llamada a herramientas, salidas estructuradas, orquestación, RAG y memoria. El código no depende de LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen ni frameworks similares. Los tests y ejemplos se ejecutan sin clave de API gracias a un modelo falso determinista; las mismas interfaces hablan con OpenAI, xAI, Ollama u otro servidor HTTP compatible con OpenAI. No hay demo alojada: el código fuente está en GitHub.',
+      en: 'Public repository with a small, readable implementation of the pieces behind an agent stack: a tool-calling loop, structured outputs, orchestration, RAG and memory. The code does not depend on LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen or similar frameworks. Tests and examples run without an API key thanks to a deterministic fake model; the same interfaces talk to OpenAI, xAI, Ollama or any other OpenAI-compatible HTTP server. There is no hosted demo: the source code is on GitHub.',
+    },
+    thumbnail: '/projects/agents-from-scratch-thumb.png',
+    ogImage: '/projects/og/agents-from-scratch.png',
+    images: [],
+    technologies: ['Python', 'RAG', 'AI agents', 'SQLite', 'httpx'],
+    category: { es: 'Proyecto personal', en: 'Personal Project' },
+    role: { es: 'Developer', en: 'Developer' },
+    duration: { es: 'Dic 2026', en: 'Dec 2026' },
+    githubUrl: 'https://github.com/amayucas/agents-from-scratch',
+    featured: true,
+    highlights: {
+      es: [
+        'Bucle de agente con llamada a herramientas, salidas estructuradas y límite de pasos',
+        'Orquestación: pipelines secuenciales, fan-out en paralelo, supervisor/worker y handoffs',
+        'RAG: carga, fragmentación, embeddings, almacén, búsqueda y respuestas con citas',
+        'Memoria: recorte de ventana de conversación y recuperación a largo plazo en SQLite',
+        'Ejemplos y tests offline con FakeLLM; cliente compatible con OpenAI para modelos en vivo',
+      ],
+      en: [
+        'Agent loop with tool calling, structured outputs and step limits',
+        'Orchestration: sequential pipelines, parallel fan-out, supervisor/worker and handoffs',
+        'RAG: load, chunk, embed, store, search and answer with citations',
+        'Memory: conversation window trimming and SQLite long-term retrieval',
+        'Offline examples and tests with FakeLLM; OpenAI-compatible client for live models',
+      ],
+    },
+    architecture: {
+      title: { es: 'Flujo del agente', en: 'Agent flow' },
+      layers: [
+        {
+          name: 'Guardrails',
+          description: {
+            es: 'Comprobaciones de entrada y salida antes y después del bucle del agente.',
+            en: 'Input and output checks before and after the agent loop.',
+          },
+          items: ['guardrails.py'],
+        },
+        {
+          name: 'Agent loop',
+          description: {
+            es: 'Bucle con llamada a herramientas, salidas estructuradas, límite de pasos y manejo de errores.',
+            en: 'Loop with tool calling, structured outputs, step limits and error handling.',
+          },
+          items: ['Agent', 'structured outputs', 'max_steps'],
+        },
+        {
+          name: 'LLM',
+          description: {
+            es: 'Protocolo LLM independiente del proveedor, cliente compatible con OpenAI y FakeLLM offline.',
+            en: 'Provider-agnostic LLM protocol, OpenAI-compatible client and offline FakeLLM.',
+          },
+          items: ['LLM', 'OpenAICompatibleLLM', 'FakeLLM'],
+        },
+        {
+          name: 'Tools / RAG / memory',
+          description: {
+            es: 'Herramientas, recuperación con citas, memoria de conversación y SQLite, delegación y handoff.',
+            en: 'Tools, retrieval with citations, conversation and SQLite memory, delegation and handoff.',
+          },
+          items: ['@tool', 'RAG', 'memory', 'orchestration'],
+        },
+      ],
+    },
+    codeSamples: [
+      {
+        title: {
+          es: 'Ejemplo mínimo de uso del README',
+          en: 'Minimal usage example from the README',
+        },
+        file: 'README.md',
+        code: `from agents_from_scratch import Agent, FakeLLM, calculator
+
+llm = FakeLLM(
+    script=[
+        FakeLLM.tool_call("calculator", {"expression": "19 + 23"}),
+        FakeLLM.text("19 + 23 equals 42."),
+    ]
+)
+agent = Agent(llm, tools=[calculator])
+print(agent.run("What is 19 + 23?").output)`,
+      },
+    ],
+  },
+  {
     id: 'proj-4',
     slug: 'iot-energy-monitoring',
     title: { es: 'IoT Energy Efficiency Monitoring', en: 'IoT Energy Efficiency Monitoring' },
@@ -466,6 +564,7 @@ func search() async {
       en: 'An IoT engineering project implementing a measurement prototype to capture temperature, humidity, light, motion, and current data for energy-efficiency analysis.',
     },
     thumbnail: '/projects/iot-thumb.png',
+    ogImage: '/projects/og/iot-energy-monitoring.png',
     images: [],
     technologies: ['Java', 'Arduino', 'C++', 'Raspberry Pi', 'MQTT', 'XBee', 'JSON'],
     category: { es: 'IoT', en: 'IoT' },
@@ -501,6 +600,7 @@ func search() async {
       en: 'Development of several features for the Be Real Talent app, a Madrid startup connecting companies with technology profiles. Work was carried out in an agile environment with iterative deliveries.',
     },
     thumbnail: '/projects/beretalent-thumb.png',
+    ogImage: '/projects/og/be-real-talent-app.png',
     images: [],
     technologies: ['Android', 'Kotlin', 'iOS', 'Swift', 'REST APIs'],
     category: { es: 'App móvil', en: 'Mobile App' },

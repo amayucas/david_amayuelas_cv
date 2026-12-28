@@ -43,6 +43,8 @@ export const experience: Experience[] = [
     achievements: {
       es: [
         'Desarrollo de funcionalidades clave en la app Mi Carrefour, con millones de usuarios activos',
+        'Tech Product Owner en funciones de Mi Carrefour: descubrimiento, integración de SDKs y APIs, y entrega',
+        'App interna de RR. HH. creada desde cero para una plantilla de 50.000 empleados',
         'Colaboración en la app de transporte de Carrefour',
         'Mejora de la estabilidad general de la app en un 70%, hasta situarla por encima del 95%, con desarrollo nativo Swift/SwiftUI, CI/CD automatizado y controles de calidad con SonarQube',
         'Reducción de los tiempos de despliegue en un 30% con pipelines de CI/CD en Fastlane y GitHub Actions',
@@ -51,6 +53,8 @@ export const experience: Experience[] = [
       ],
       en: [
         'Development of key features in the Mi Carrefour app, with millions of active users',
+        'Acting Tech Product Owner of Mi Carrefour: discovery, SDK and API integration, and delivery',
+        'Internal HR app built from scratch for a 50,000-employee workforce',
         'Collaboration on the Carrefour transport app',
         'Improved overall app stability by 70%, taking it above 95%, through native Swift/SwiftUI development, automated CI/CD pipelines and SonarQube quality checks',
         'Reduced deployment times by 30% with CI/CD pipelines in Fastlane and GitHub Actions',

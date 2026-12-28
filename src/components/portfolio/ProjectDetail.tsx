@@ -15,7 +15,7 @@ interface ProjectDetailProps {
 }
 
 export function ProjectDetail({ project }: ProjectDetailProps) {
-  const { t, locale } = useLanguage();
+  const { t, locale, localePath } = useLanguage();
 
   const title = getLocalizedValue(project.title, locale) ?? 'Project';
   const description = getLocalizedValue(project.longDescription, locale) ?? getLocalizedValue(project.description, locale) ?? '';
@@ -27,7 +27,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
   return (
     <div>
       <Link
-        href="/portfolio"
+        href={localePath('/portfolio')}
         className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-8 transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />

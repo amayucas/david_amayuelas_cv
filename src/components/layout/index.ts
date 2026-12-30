@@ -4,3 +4,4 @@ export { Footer } from './Footer';
 export { Navigation } from './Navigation';
 export { SiteChrome } from './SiteChrome';
 export { SkipLink } from './SkipLink';
+export { IntroCurtain } from './IntroCurtain';

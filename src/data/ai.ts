@@ -43,8 +43,8 @@ export const aiBadgeGroups: AIBadgeGroup[] = [
     id: 'openai',
     issuer: { es: 'OpenAI Academy', en: 'OpenAI Academy' },
     note: {
-      es: '11 insignias · dic. 2026 · verificadas en Credential.net',
-      en: '11 badges · Dec 2026 · verified on Credential.net',
+      es: '17 insignias · dic. 2026 · verificadas en Credential.net',
+      en: '17 badges · Dec 2026 · verified on Credential.net',
     },
     badges: [
       ['AI Foundations', 'https://www.credential.net/27b4b376-7929-4cc7-9cd2-b1d767903bd3'],
@@ -58,12 +58,18 @@ export const aiBadgeGroups: AIBadgeGroup[] = [
       ['Optimize AI Application Performance', 'https://www.credential.net/5e24c271-846c-46fb-8e0d-1a3f85057191'],
       ['Apply AI at Work Pathway Completion', 'https://www.credential.net/8dabd2e1-7790-40cc-9e77-6512124d784c'],
       ['Build With AI - OpenAI API Pathway Completion', 'https://www.credential.net/2f1e1d14-7153-4d56-ab5b-6fda295858c8'],
+      ['Build with AI - Codex Pathway Completion', 'https://www.credential.net/5c38a992-82bb-4aab-ad69-3bb9cf79192f'],
+      ['Extend Codex Workflows', 'https://www.credential.net/f3c3889a-d257-4f0a-a53d-a7619cf5467c'],
+      ['Scale Codex Across Teams and Systems', 'https://www.credential.net/e19b65a5-5ef9-4e4c-9e62-cc44644a1218'],
+      ['AI Leadership', 'https://www.credential.net/bfd50534-1cab-48f3-b978-5ae51427ca77'],
+      ['AI for Educators', 'https://www.credential.net/d56b0b13-d28a-476f-b50d-66343e240b46'],
+      ['AI for College Students', 'https://www.credential.net/f9352c52-35c7-4718-8af8-5bf082de192c'],
     ],
   },
   {
     id: 'anthropic',
     issuer: { es: 'Claude Academy (Anthropic)', en: 'Claude Academy (Anthropic)' },
-    note: { es: '17 insignias · 2026', en: '17 badges · 2026' },
+    note: { es: '21 insignias · 2026', en: '21 badges · 2026' },
     badges: [
       ['Claude Code 101', 'https://academy.claude.com/badges/518434a8-0fbc-4fc3-8eeb-23c53687ba2c'],
       ['Teaching AI Fluency', 'https://academy.claude.com/badges/3e6f9db6-af39-4227-897a-96762b947719'],
@@ -82,6 +88,23 @@ export const aiBadgeGroups: AIBadgeGroup[] = [
       ['Building with the Claude API', 'https://academy.claude.com/badges/4840540f-4874-45ef-b1d4-4a0caaa303f2'],
       ['Claude on Google Cloud', 'https://academy.claude.com/badges/6bc59996-71c3-467e-af5f-d9f7e1c1741f'],
       ['Claude with Amazon Bedrock', 'https://academy.claude.com/badges/d8e7f3ac-9b5f-4c07-a716-a69706ab8798'],
+      ['Introduction to Claude Tag', 'https://academy.claude.com/badges/b5980066-d825-4d62-a46c-8924a693e9b8'],
+      ['AI Fluency for creative work', 'https://academy.claude.com/badges/5af47e20-d50e-4776-9e55-5c8930f1f3fb'],
+      ['AI Fluency for educators', 'https://academy.claude.com/badges/706bc468-450e-470a-b1c8-920bad0f7970'],
+      ['AI Fluency for nonprofits', 'https://academy.claude.com/badges/01289fa2-5bf0-4ec8-8f15-87f5ce5a72db'],
+    ],
+  },
+  {
+    id: 'grok',
+    issuer: { es: 'SpaceXSI - Grok University (Accredible)', en: 'SpaceXSI - Grok University (Accredible)' },
+    note: {
+      es: '3 credenciales · dic. 2026 · verificadas en grokcredentials.com',
+      en: '3 credentials · Dec 2026 · verified on grokcredentials.com',
+    },
+    badges: [
+      ['Directing Agents', 'https://grokcredentials.com/1c3f61b8-1165-4569-b9e4-28fecd81681f'],
+      ['Introduction to Grok Bot', 'https://grokcredentials.com/5933067d-4b31-40d2-aab5-4a7f14c831c5'],
+      ['Grok Bot for Marketing', 'https://grokcredentials.com/86c7525f-a317-4033-8f24-c3015335dcd2'],
     ],
   },
   {

@@ -2,17 +2,20 @@
 
 import { motion } from 'framer-motion';
 import type { Skill } from '@/data/skills';
+import { getSkillName } from '@/data/skills';
+import { useLanguage } from '@/lib/LanguageContext';
 
 interface SkillBarProps {
   skill: Skill;
 }
 
 export function SkillBar({ skill }: SkillBarProps) {
+  const { locale } = useLanguage();
   return (
     <div className="mb-4">
       <div className="flex justify-between mb-1.5">
         <span className="font-medium text-gray-900 dark:text-white text-sm">
-          {skill.name}
+          {getSkillName(skill, locale)}
         </span>
         <span className="text-gray-500 dark:text-gray-400 text-sm">
           {skill.level}%

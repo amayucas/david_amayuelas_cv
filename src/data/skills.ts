@@ -3,7 +3,7 @@ import type { Localized } from '@/lib/localized';
 export type LocalizedText = Localized<string>;
 
 export interface Skill {
-  name: string;
+  name: string | LocalizedText;
   level: number;
   category: string;
   icon?: string;
@@ -15,7 +15,7 @@ export interface Language {
   level: 'Native' | 'Fluent' | 'Professional' | 'Intermediate' | 'Basic';
 }
 
-export const skillCategories: string[] = ['Móvil', 'Lenguajes', 'Testing y Calidad', 'DevOps', 'Backend', 'Cloud', 'IA (proyectos propios)'];
+export const skillCategories: string[] = ['Móvil', 'Producto', 'Lenguajes', 'Testing y Calidad', 'DevOps', 'Backend', 'Cloud', 'IA (proyectos propios)'];
 
 export const skills: Skill[] = [
   { name: 'iOS (Swift)', level: 95, category: 'Móvil', yearsOfExperience: 6 },
@@ -29,6 +29,12 @@ export const skills: Skill[] = [
   { name: 'XCFramework', level: 85, category: 'Móvil' },
   { name: 'Swift Package Manager (SPM)', level: 85, category: 'Móvil' },
   { name: 'CocoaPods', level: 80, category: 'Móvil', yearsOfExperience: 5 },
+
+  { name: 'GA4', level: 85, category: 'Producto' },
+  { name: 'KPIs', level: 85, category: 'Producto' },
+  { name: { es: 'Descubrimiento', en: 'Discovery' }, level: 85, category: 'Producto' },
+  { name: { es: 'Gestión del backlog', en: 'Backlog management' }, level: 85, category: 'Producto' },
+  { name: { es: 'Historias de usuario', en: 'User stories' }, level: 85, category: 'Producto' },
 
   { name: 'Swift', level: 95, category: 'Lenguajes', yearsOfExperience: 6 },
   { name: 'Kotlin', level: 85, category: 'Lenguajes', yearsOfExperience: 7 },
@@ -70,6 +76,10 @@ export const languages: Language[] = [
   { name: { es: 'Inglés', en: 'English' }, level: 'Professional' },
   { name: { es: 'Chino', en: 'Chinese' }, level: 'Basic' },
 ];
+
+export function getSkillName(skill: Skill, locale: 'es' | 'en' = 'es'): string {
+  return typeof skill.name === 'string' ? skill.name : skill.name[locale];
+}
 
 export function getSkillsByCategory(category: string): Skill[] {
   return skills.filter((skill) => skill.category === category);

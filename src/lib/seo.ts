@@ -11,8 +11,8 @@ export const titles = {
 } as const;
 
 export const descriptions = {
-  es: 'Senior Mobile Developer (iOS/Android). Más de 7 años construyendo y entregando producto, incluido Mi Carrefour.',
-  en: 'Senior Mobile Developer (iOS/Android). More than 7 years building and shipping product, including Mi Carrefour.',
+  es: 'Senior Mobile Developer (iOS/Android) · Producto e IA aplicada. Más de 7 años entregando producto, con resultados medibles en Mi Carrefour y proyectos propios de agentes de IA.',
+  en: 'Senior Mobile Developer (iOS/Android) · Product & Applied AI. More than 7 years shipping product, with measurable results at Mi Carrefour and personal AI agent projects.',
 } as const;
 
 export const defaultTitle = titles.es;

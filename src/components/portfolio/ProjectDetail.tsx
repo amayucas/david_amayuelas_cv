@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Github, Calendar, User, CheckCircle, Lock } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Github, Calendar, User, CheckCircle, Lock, CalendarClock, Mail } from 'lucide-react';
 import { Badge, Button, Card, CardContent } from '@/components/ui';
 import type { Project } from '@/data/projects';
 import { useLanguage } from '@/lib/LanguageContext';
 import { getLocalizedValue } from '@/lib/localized';
 import { ArchitectureDiagram, CodeSamples } from './ArchitectureDiagram';
 import { CaseStudy } from './CaseStudy';
+import { CAL_BOOKING_URL } from '@/lib/localePath';
 
 interface ProjectDetailProps {
   project: Project;
@@ -191,6 +192,33 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           </Card>
         </motion.div>
       </div>
+
+      <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 md:p-8">
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+          {t('portfolio.contactCtaTitle')}
+        </h2>
+        <p className="mt-2 text-gray-600 dark:text-gray-300">
+          {t('portfolio.contactCtaBody')}
+        </p>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <Link
+            href={localePath('/#contact')}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            {t('portfolio.contactCtaContact')}
+          </Link>
+          <a
+            href={CAL_BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2.5 font-medium text-gray-800 transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-800"
+          >
+            <CalendarClock className="h-4 w-4" aria-hidden="true" />
+            {t('contact.bookMeeting')}
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

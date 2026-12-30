@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { HomePage } from '@/components/home/HomePage';
+import { ProfileJsonLd } from '@/components/seo/ProfileJsonLd';
 import { descriptions, pageMetadata, titles } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -11,5 +12,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <HomePage />;
+  return (
+    <>
+      <ProfileJsonLd locale="es" />
+      <HomePage />
+    </>
+  );
 }

@@ -64,7 +64,7 @@ export interface Project {
   proprietaryNote?: string | LocalizedText;
 }
 
-export const projectCategories: string[] = ['All', 'Mobile App', 'IoT', 'Personal Project'];
+export const projectCategories: string[] = ['All', 'Mobile App', 'AI', 'IoT', 'Personal Project'];
 
 export const projects: Project[] = [
   {
@@ -140,8 +140,8 @@ export const projects: Project[] = [
     },
     caseStudy: {
       intro: {
-        es: 'Mi Carrefour es una de las apps de retail más utilizadas en España, con millones de usuarios activos en iOS y Android para compra online, ofertas y fidelización. Trabajo en ella desde octubre de 2021, principalmente en Swift y SwiftUI en iOS. Como Tech Product Owner en funciones de Mi Carrefour, me ocupo del descubrimiento, la toma de requisitos y necesidades de negocio, la gestión de KPIs, la integración de SDKs y APIs y la entrega, y hago seguimiento de métricas de adopción de producto y retención con GA4.',
-        en: 'Mi Carrefour is one of the most used retail apps in Spain, with millions of active users on iOS and Android for online shopping, offers and loyalty. I have worked on it since October 2021, mainly in Swift and SwiftUI on iOS. As acting Tech Product Owner for Mi Carrefour, I handle discovery, gathering requirements and business needs, KPI management, SDK and API integration, and delivery, and I track product adoption and retention metrics with GA4.',
+        es: 'Mi Carrefour es una de las apps de retail más utilizadas en España, con millones de usuarios activos en iOS y Android para compra online, ofertas y fidelización. Trabajo en ella desde octubre de 2021, principalmente en Swift y SwiftUI en iOS. Como Tech Product Owner en funciones de Mi Carrefour, me ocupo del descubrimiento, la toma de requisitos y necesidades de negocio, la gestión de KPIs, la integración de SDKs y APIs y la entrega. También gestiono el backlog y redacto historias de usuario, en coordinación con los equipos de UX y QA, y hago seguimiento de métricas de adopción de producto y retención con GA4.',
+        en: 'Mi Carrefour is one of the most used retail apps in Spain, with millions of active users on iOS and Android for online shopping, offers and loyalty. I have worked on it since October 2021, mainly in Swift and SwiftUI on iOS. As acting Tech Product Owner for Mi Carrefour, I handle discovery, gathering requirements and business needs, KPI management, SDK and API integration, and delivery. I also manage the backlog and write user stories, in coordination with UX and QA teams, and I track product adoption and retention metrics with GA4.',
       },
       context: {
         es: 'La app es el canal digital principal de Carrefour España y forma parte de su programa de transformación digital. Cada cambio llega a millones de personas, así que la estabilidad y la velocidad de entrega no son opcionales: son el producto.',
@@ -227,6 +227,100 @@ export const projects: Project[] = [
       es: 'El código de la app de Carrefour es propietario y no se puede compartir. La arquitectura y el pipeline descritos arriba son un resumen de cómo está construido el trabajo, sin código interno.',
       en: 'The Carrefour app code is proprietary and cannot be shared. The architecture and pipeline described above summarise how the work is built, without internal code.',
     },
+  },
+  {
+    id: 'proj-6',
+    slug: 'agents-from-scratch',
+    title: { es: 'Agents from Scratch', en: 'Agents from Scratch' },
+    description: {
+      es: 'Proyecto educativo en Python para construir agentes de IA desde cero: orquestación, RAG, memoria y herramientas.',
+      en: 'Educational Python project for building AI agents from scratch: orchestration, RAG, memory and tools.',
+    },
+    longDescription: {
+      es: 'Repositorio público con una implementación pequeña y legible de las piezas que hay detrás de un stack de agentes: bucle de llamada a herramientas, salidas estructuradas, orquestación, RAG y memoria. El código no depende de LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen ni frameworks similares. Los tests y ejemplos se ejecutan sin clave de API gracias a un modelo falso determinista; las mismas interfaces hablan con OpenAI, xAI, Ollama u otro servidor HTTP compatible con OpenAI. No hay demo alojada: el código fuente está en GitHub.',
+      en: 'Public repository with a small, readable implementation of the pieces behind an agent stack: a tool-calling loop, structured outputs, orchestration, RAG and memory. The code does not depend on LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen or similar frameworks. Tests and examples run without an API key thanks to a deterministic fake model; the same interfaces talk to OpenAI, xAI, Ollama or any other OpenAI-compatible HTTP server. There is no hosted demo: the source code is on GitHub.',
+    },
+    thumbnail: '/projects/agents-from-scratch-thumb.png',
+    ogImage: '/projects/og/agents-from-scratch.png',
+    images: [],
+    technologies: ['Python', 'RAG', 'AI agents', 'SQLite', 'httpx'],
+    category: { es: 'IA', en: 'AI' },
+    role: { es: 'Developer', en: 'Developer' },
+    duration: { es: 'Dic 2026', en: 'Dec 2026' },
+    githubUrl: 'https://github.com/amayucas/agents-from-scratch',
+    featured: true,
+    highlights: {
+      es: [
+        'Bucle de agente con llamada a herramientas, salidas estructuradas y límite de pasos',
+        'Orquestación: pipelines secuenciales, fan-out en paralelo, supervisor/worker y handoffs',
+        'RAG: carga, fragmentación, embeddings, almacén, búsqueda y respuestas con citas',
+        'Memoria: recorte de ventana de conversación y recuperación a largo plazo en SQLite',
+        'Ejemplos y tests offline con FakeLLM; cliente compatible con OpenAI para modelos en vivo',
+      ],
+      en: [
+        'Agent loop with tool calling, structured outputs and step limits',
+        'Orchestration: sequential pipelines, parallel fan-out, supervisor/worker and handoffs',
+        'RAG: load, chunk, embed, store, search and answer with citations',
+        'Memory: conversation window trimming and SQLite long-term retrieval',
+        'Offline examples and tests with FakeLLM; OpenAI-compatible client for live models',
+      ],
+    },
+    architecture: {
+      title: { es: 'Flujo del agente', en: 'Agent flow' },
+      layers: [
+        {
+          name: 'Guardrails',
+          description: {
+            es: 'Comprobaciones de entrada y salida antes y después del bucle del agente.',
+            en: 'Input and output checks before and after the agent loop.',
+          },
+          items: ['guardrails.py'],
+        },
+        {
+          name: 'Agent loop',
+          description: {
+            es: 'Bucle con llamada a herramientas, salidas estructuradas, límite de pasos y manejo de errores.',
+            en: 'Loop with tool calling, structured outputs, step limits and error handling.',
+          },
+          items: ['Agent', 'structured outputs', 'max_steps'],
+        },
+        {
+          name: 'LLM',
+          description: {
+            es: 'Protocolo LLM independiente del proveedor, cliente compatible con OpenAI y FakeLLM offline.',
+            en: 'Provider-agnostic LLM protocol, OpenAI-compatible client and offline FakeLLM.',
+          },
+          items: ['LLM', 'OpenAICompatibleLLM', 'FakeLLM'],
+        },
+        {
+          name: 'Tools / RAG / memory',
+          description: {
+            es: 'Herramientas, recuperación con citas, memoria de conversación y SQLite, delegación y handoff.',
+            en: 'Tools, retrieval with citations, conversation and SQLite memory, delegation and handoff.',
+          },
+          items: ['@tool', 'RAG', 'memory', 'orchestration'],
+        },
+      ],
+    },
+    codeSamples: [
+      {
+        title: {
+          es: 'Ejemplo mínimo de uso del README',
+          en: 'Minimal usage example from the README',
+        },
+        file: 'README.md',
+        code: `from agents_from_scratch import Agent, FakeLLM, calculator
+
+llm = FakeLLM(
+    script=[
+        FakeLLM.tool_call("calculator", {"expression": "19 + 23"}),
+        FakeLLM.text("19 + 23 equals 42."),
+    ]
+)
+agent = Agent(llm, tools=[calculator])
+print(agent.run("What is 19 + 23?").output)`,
+      },
+    ],
   },
   {
     id: 'proj-1',
@@ -458,98 +552,93 @@ func search() async {
     ],
   },
   {
-    id: 'proj-6',
-    slug: 'agents-from-scratch',
-    title: { es: 'Agents from Scratch', en: 'Agents from Scratch' },
+    id: 'proj-7',
+    slug: 'carrefour-hr-app',
+    title: { es: 'App interna de RR. HH. · Carrefour', en: 'Internal HR app · Carrefour' },
     description: {
-      es: 'Proyecto educativo en Python para construir agentes de IA desde cero: orquestación, RAG, memoria y herramientas.',
-      en: 'Educational Python project for building AI agents from scratch: orchestration, RAG, memory and tools.',
+      es: 'App creada desde cero para una plantilla de 50.000 empleados.',
+      en: 'App built from scratch for a 50,000-employee workforce.',
     },
     longDescription: {
-      es: 'Repositorio público con una implementación pequeña y legible de las piezas que hay detrás de un stack de agentes: bucle de llamada a herramientas, salidas estructuradas, orquestación, RAG y memoria. El código no depende de LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen ni frameworks similares. Los tests y ejemplos se ejecutan sin clave de API gracias a un modelo falso determinista; las mismas interfaces hablan con OpenAI, xAI, Ollama u otro servidor HTTP compatible con OpenAI. No hay demo alojada: el código fuente está en GitHub.',
-      en: 'Public repository with a small, readable implementation of the pieces behind an agent stack: a tool-calling loop, structured outputs, orchestration, RAG and memory. The code does not depend on LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen or similar frameworks. Tests and examples run without an API key thanks to a deterministic fake model; the same interfaces talk to OpenAI, xAI, Ollama or any other OpenAI-compatible HTTP server. There is no hosted demo: the source code is on GitHub.',
+      es: 'App interna de RR. HH. de Carrefour, creada desde cero para una plantilla de 50.000 empleados.',
+      en: 'Carrefour internal HR app, built from scratch for a 50,000-employee workforce.',
     },
-    thumbnail: '/projects/agents-from-scratch-thumb.png',
-    ogImage: '/projects/og/agents-from-scratch.png',
+    thumbnail: '',
     images: [],
-    technologies: ['Python', 'RAG', 'AI agents', 'SQLite', 'httpx'],
-    category: { es: 'Proyecto personal', en: 'Personal Project' },
-    role: { es: 'Developer', en: 'Developer' },
-    duration: { es: 'Dic 2026', en: 'Dec 2026' },
-    githubUrl: 'https://github.com/amayucas/agents-from-scratch',
+    technologies: ['iOS', 'Android'],
+    category: { es: 'App móvil', en: 'Mobile App' },
+    role: { es: 'Mobile Developer', en: 'Mobile Developer' },
+    duration: { es: 'Oct 2021 – Actualidad', en: 'Oct 2021 – Present' },
     featured: true,
     highlights: {
       es: [
-        'Bucle de agente con llamada a herramientas, salidas estructuradas y límite de pasos',
-        'Orquestación: pipelines secuenciales, fan-out en paralelo, supervisor/worker y handoffs',
-        'RAG: carga, fragmentación, embeddings, almacén, búsqueda y respuestas con citas',
-        'Memoria: recorte de ventana de conversación y recuperación a largo plazo en SQLite',
-        'Ejemplos y tests offline con FakeLLM; cliente compatible con OpenAI para modelos en vivo',
+        'App creada desde cero para una plantilla de 50.000 empleados',
+        'Producto interno de Carrefour para iOS y Android',
       ],
       en: [
-        'Agent loop with tool calling, structured outputs and step limits',
-        'Orchestration: sequential pipelines, parallel fan-out, supervisor/worker and handoffs',
-        'RAG: load, chunk, embed, store, search and answer with citations',
-        'Memory: conversation window trimming and SQLite long-term retrieval',
-        'Offline examples and tests with FakeLLM; OpenAI-compatible client for live models',
+        'App built from scratch for a 50,000-employee workforce',
+        'Internal Carrefour product for iOS and Android',
       ],
     },
-    architecture: {
-      title: { es: 'Flujo del agente', en: 'Agent flow' },
-      layers: [
-        {
-          name: 'Guardrails',
-          description: {
-            es: 'Comprobaciones de entrada y salida antes y después del bucle del agente.',
-            en: 'Input and output checks before and after the agent loop.',
-          },
-          items: ['guardrails.py'],
-        },
-        {
-          name: 'Agent loop',
-          description: {
-            es: 'Bucle con llamada a herramientas, salidas estructuradas, límite de pasos y manejo de errores.',
-            en: 'Loop with tool calling, structured outputs, step limits and error handling.',
-          },
-          items: ['Agent', 'structured outputs', 'max_steps'],
-        },
-        {
-          name: 'LLM',
-          description: {
-            es: 'Protocolo LLM independiente del proveedor, cliente compatible con OpenAI y FakeLLM offline.',
-            en: 'Provider-agnostic LLM protocol, OpenAI-compatible client and offline FakeLLM.',
-          },
-          items: ['LLM', 'OpenAICompatibleLLM', 'FakeLLM'],
-        },
-        {
-          name: 'Tools / RAG / memory',
-          description: {
-            es: 'Herramientas, recuperación con citas, memoria de conversación y SQLite, delegación y handoff.',
-            en: 'Tools, retrieval with citations, conversation and SQLite memory, delegation and handoff.',
-          },
-          items: ['@tool', 'RAG', 'memory', 'orchestration'],
-        },
+    proprietaryNote: {
+      es: 'El código de esta app interna de Carrefour es propietario y no se puede compartir.',
+      en: 'The code for this internal Carrefour app is proprietary and cannot be shared.',
+    },
+  },
+  {
+    id: 'proj-8',
+    slug: 'imbox',
+    title: { es: 'IMbox.me', en: 'IMbox.me' },
+    description: {
+      es: 'Aplicación Android de mensajería empresarial: desarrollo y diseño, coordinando con varios equipos.',
+      en: 'Android business-messaging app: development and design, coordinating with several teams.',
+    },
+    longDescription: {
+      es: 'Desarrollador y diseñador de la aplicación Android de IMbox.me, con coordinación con varios equipos de desarrolladores.',
+      en: 'Android developer and designer for the IMbox.me application, coordinating with several development teams.',
+    },
+    thumbnail: '/logos/imbox.png',
+    images: [],
+    technologies: ['Android SDK', 'Java', 'Android'],
+    category: { es: 'App móvil', en: 'Mobile App' },
+    role: { es: 'Android Developer', en: 'Android Developer' },
+    duration: { es: 'Feb 2020 – Oct 2021', en: 'Feb 2020 – Oct 2021' },
+    liveUrl: 'https://www.imbox.me',
+    featured: true,
+    highlights: {
+      es: [
+        'Aplicación Android de mensajería empresarial',
+        'Trabajo en un entorno ágil',
+      ],
+      en: [
+        'Android business-messaging application',
+        'Work in an agile environment',
       ],
     },
-    codeSamples: [
-      {
-        title: {
-          es: 'Ejemplo mínimo de uso del README',
-          en: 'Minimal usage example from the README',
-        },
-        file: 'README.md',
-        code: `from agents_from_scratch import Agent, FakeLLM, calculator
-
-llm = FakeLLM(
-    script=[
-        FakeLLM.tool_call("calculator", {"expression": "19 + 23"}),
-        FakeLLM.text("19 + 23 equals 42."),
-    ]
-)
-agent = Agent(llm, tools=[calculator])
-print(agent.run("What is 19 + 23?").output)`,
-      },
-    ],
+  },
+  {
+    id: 'proj-9',
+    slug: 'carrefour-transport-app',
+    title: { es: 'App de transporte · Carrefour', en: 'Transport app · Carrefour' },
+    description: {
+      es: 'Colaboración en la app de transporte de Carrefour.',
+      en: 'Collaboration on the Carrefour transport app.',
+    },
+    thumbnail: '',
+    images: [],
+    technologies: ['Carrefour'],
+    category: { es: 'App móvil', en: 'Mobile App' },
+    role: { es: 'Mobile Developer', en: 'Mobile Developer' },
+    duration: { es: 'Oct 2021 – Actualidad', en: 'Oct 2021 – Present' },
+    featured: false,
+    highlights: {
+      es: ['Colaboración en la app de transporte de Carrefour'],
+      en: ['Collaboration on the Carrefour transport app'],
+    },
+    proprietaryNote: {
+      es: 'El código de esta app de Carrefour es propietario y no se puede compartir.',
+      en: 'The code for this Carrefour app is proprietary and cannot be shared.',
+    },
   },
   {
     id: 'proj-4',

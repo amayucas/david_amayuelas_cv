@@ -90,6 +90,10 @@ export const translations: Record<Locale, Record<string, string>> = {
     'portfolio.filter.mobile': 'App móvil',
     'portfolio.filter.iot': 'IoT',
     'portfolio.filter.personal': 'Proyecto personal',
+    'portfolio.filter.ai': 'IA',
+    'portfolio.contactCtaTitle': '¿Hablamos de tu próximo proyecto?',
+    'portfolio.contactCtaBody': 'Escríbeme o agenda una reunión de 30 minutos.',
+    'portfolio.contactCtaContact': 'Contactar',
 
     // Impact bar
     'impact.years': '7+ años',
@@ -167,6 +171,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'print.education': 'Educación',
     'print.certifications': 'Certificaciones',
     'print.languages': 'Idiomas',
+    'print.projects': 'Proyectos',
     'print.friendlyVersion': 'Versión para imprimir del currículum',
 
     // Language toggle
@@ -180,6 +185,7 @@ export const translations: Record<Locale, Record<string, string>> = {
 
     // Skill categories
     'category.Móvil': 'Móvil',
+    'category.Producto': 'Producto',
     'category.Lenguajes': 'Lenguajes',
     'category.Testing y Calidad': 'Testing y Calidad',
     'category.Backend': 'Backend',
@@ -281,6 +287,10 @@ export const translations: Record<Locale, Record<string, string>> = {
     'portfolio.filter.mobile': 'Mobile App',
     'portfolio.filter.iot': 'IoT',
     'portfolio.filter.personal': 'Personal Project',
+    'portfolio.filter.ai': 'AI',
+    'portfolio.contactCtaTitle': 'Shall we talk about your next project?',
+    'portfolio.contactCtaBody': 'Send a message or book a 30-minute meeting.',
+    'portfolio.contactCtaContact': 'Get in touch',
 
     // Impact bar
     'impact.years': '7+ years',
@@ -358,6 +368,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'print.education': 'Education',
     'print.certifications': 'Certifications',
     'print.languages': 'Languages',
+    'print.projects': 'Projects',
     'print.friendlyVersion': 'Print-friendly resume version',
 
     // Language toggle
@@ -371,6 +382,7 @@ export const translations: Record<Locale, Record<string, string>> = {
 
     // Skill categories
     'category.Móvil': 'Mobile',
+    'category.Producto': 'Product',
     'category.Lenguajes': 'Languages',
     'category.Testing y Calidad': 'Testing and Quality',
     'category.Backend': 'Backend',

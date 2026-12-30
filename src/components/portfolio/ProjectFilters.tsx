@@ -12,6 +12,7 @@ interface ProjectFiltersProps {
 const filterKeys: Record<string, string> = {
   All: 'portfolio.filter.all',
   'Mobile App': 'portfolio.filter.mobile',
+  AI: 'portfolio.filter.ai',
   IoT: 'portfolio.filter.iot',
   'Personal Project': 'portfolio.filter.personal',
 };

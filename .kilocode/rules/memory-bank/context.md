@@ -1,5 +1,14 @@
 # Memory context
 
+## 2026-12-30 — Second review website updates
+- Homepage and CV summaries now mention Carrefour backlog/user stories, stability from 50% to around 99%, GA4, and availability for Forward Deployed Engineer, Senior Mobile Developer, Tech Product Owner, iOS Developer and Android Developer roles in Madrid or remote from Spain. Headline unchanged.
+- Carrefour bullets lead with stability, then product work, and add backlog management and user stories with UX/QA right after the Tech Product Owner line. IMbox and Be Real Talent bullets no longer repeat the role description.
+- Skills include a Producto/Product category: GA4, KPIs, discovery, backlog management, user stories.
+- Homepage featured projects are Mi Carrefour, Agents from Scratch, the internal HR app and IMbox.me, with a link to the full portfolio. Agents homepage card uses the CPU icon. `/portfolio` has an IA/AI filter. Every project page ends with contact and meeting CTAs.
+- English AI certification cards link to `/en/ia#…`. `/en` SSR HTML uses `lang="en"`. Homepage JSON-LD includes Person/ProfilePage and sameAs LinkedIn/GitHub. Meta descriptions mention product, applied AI and measurable results.
+- Contact API escapes HTML, returns an error if `RESEND_API_KEY` or `CONTACT_EMAIL` is missing, and no longer falls back to `contact@portfolio.com`.
+- Both CV PDFs regenerated at 2 pages. Page 2 starts with Agents from Scratch, Ryanair Finder and MyMeds, then certifications and languages. PDF title metadata is `David Amayuelas Díaz CV`.
+
 ## 2026-12-28 — Carrefour wording polish to match LinkedIn
 - Carrefour product and stability copy now follows the approved LinkedIn wording in Spanish and English: “toma de requisitos y necesidades de negocio”, “nuevas funcionalidades”, and GA4 adoption/retention tracking folded into the product description.
 - Case-study challenge is again only about shipping, stability and deployment times. Adoption/retention metrics sit with the product-work description.

@@ -1,5 +1,11 @@
 # Memory context
 
+## 2026-12-30 — 13 new AI credentials + homepage intro
+- Added 13 verified credentials: 3 SpaceXSI / Grok University (Accredible), 4 Claude Academy badges (Anthropic now 21) and 6 OpenAI Academy badges from 23 Dec 2026 (OpenAI now 17).
+- New Grok University issuer card and logo on `/`, `/en`, `/ia` and `/en/ia`. English issuer cards keep linking to `/en/ia#…`.
+- Print view and both 2-page CV PDFs now mention OpenAI 17, Claude 21 and Grok University 3 credentials. PDF title remains `David Amayuelas Díaz CV`.
+- Homepage (`/` and `/en`) plays a once-per-tab intro: “David Amayuelas” letter reveal, bouncing accent dot, fade-out. Skippable by click or key, skipped for `prefers-reduced-motion` and `/print`, theme-aware before first paint.
+
 ## 2026-12-30 — Second review website updates
 - Homepage and CV summaries now mention Carrefour backlog/user stories, stability from 50% to around 99%, GA4, and availability for Forward Deployed Engineer, Senior Mobile Developer, Tech Product Owner, iOS Developer and Android Developer roles in Madrid or remote from Spain. Headline unchanged.
 - Carrefour bullets lead with stability, then product work, and add backlog management and user stories with UX/QA right after the Tech Product Owner line. IMbox and Be Real Talent bullets no longer repeat the role description.

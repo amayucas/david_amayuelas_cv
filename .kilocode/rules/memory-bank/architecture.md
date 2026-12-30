@@ -24,7 +24,8 @@ src/
 │   │   ├── Header.tsx      # Navigation header
 │   │   ├── Footer.tsx      # Site footer
 │   │   ├── Navigation.tsx  # Nav links
-│   │   └── SideNav.tsx     # Side navigation (desktop)
+│   │   ├── SideNav.tsx     # Side navigation (desktop)
+│   │   └── IntroCurtain.tsx # Homepage opening animation
 │   ├── resume/             # Resume section components
 │   │   ├── ProfileHeader.tsx  # Name, photo, contact
 │   │   ├── Summary.tsx        # Professional summary

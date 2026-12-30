@@ -42,7 +42,7 @@ export function AIIssuerLogos({ locale }: { locale: 'es' | 'en' }) {
       {issuers.map((issuer) => (
         <li key={issuer.id}>
           <a
-            href={`/ia#${issuer.id}`}
+            href={`${locale === 'en' ? '/en' : ''}/ia#${issuer.id}`}
             className="group flex h-full flex-col items-center gap-2 rounded-2xl border border-gray-200 bg-white p-5 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 motion-reduce:transform-none dark:border-gray-800 dark:bg-gray-900"
             aria-label={
               locale === 'es'

@@ -1,6 +1,6 @@
 import { profile } from '@/data/profile';
 import { experience } from '@/data/experience';
-import { skills, skillCategories, getSkillsByCategory, languages } from '@/data/skills';
+import { skills, skillCategories, getSkillsByCategory, getSkillName, languages } from '@/data/skills';
 import { education, certifications } from '@/data/education';
 import { getLocalizedValue } from '@/lib/localized';
 import type { Locale } from '@/lib/translations';
@@ -66,7 +66,7 @@ export function generateTextResume(locale: Locale = 'es'): string {
   skillCategories.forEach((category) => {
     const categorySkills = getSkillsByCategory(category);
     if (categorySkills.length > 0) {
-      lines.push(`${category}: ${categorySkills.map((s) => s.name).join(', ')}`);
+      lines.push(`${category}: ${categorySkills.map((s) => getSkillName(s, locale)).join(', ')}`);
     }
   });
   lines.push('');

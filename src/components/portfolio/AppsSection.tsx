@@ -42,6 +42,7 @@ const apps: AppItem[] = [
     es: 'App creada desde cero para una plantilla de 50.000 empleados.',
     en: 'App built from scratch for a 50,000-employee workforce.',
     tags: { es: ['iOS', 'Android', 'Producto interno'], en: ['iOS', 'Android', 'Internal product'] },
+    href: '/portfolio/carrefour-hr-app',
     cta: 'viewProject',
   },
   {
@@ -52,6 +53,7 @@ const apps: AppItem[] = [
     es: 'Colaboración en la app de transporte de Carrefour.',
     en: 'Collaboration on the Carrefour transport app.',
     tags: { es: ['Carrefour', 'Transporte'], en: ['Carrefour', 'Transport'] },
+    href: '/portfolio/carrefour-transport-app',
     cta: 'viewProject',
   },
   {
@@ -97,7 +99,6 @@ const apps: AppItem[] = [
     name: { es: 'Agents from Scratch', en: 'Agents from Scratch' },
     kind: 'own',
     icon: Cpu,
-    image: '/projects/agents-from-scratch-thumb.png',
     accent: 'from-violet-600 to-indigo-600',
     es: 'Proyecto educativo en Python: agentes de IA desde cero, con orquestación, RAG, memoria y herramientas.',
     en: 'Educational Python project: AI agents from scratch, with orchestration, RAG, memory and tools.',
@@ -132,13 +133,24 @@ const apps: AppItem[] = [
   },
 ];
 
+const homepageAppNames = [
+  'Mi Carrefour',
+  'Agents from Scratch',
+  'App interna de RR. HH. · Carrefour',
+  'IMbox.me',
+];
+
+const homepageApps = homepageAppNames
+  .map((name) => apps.find((app) => app.name.es === name))
+  .filter((app): app is AppItem => Boolean(app));
+
 export function AppsSection() {
   const { t, locale, localePath } = useLanguage();
 
   return (
     <Section id="apps" title={t('apps.title')} subtitle={t('apps.subtitle')} className="scroll-mt-20">
       <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" role="list">
-        {apps.map((app, i) => {
+        {homepageApps.map((app, i) => {
           const Icon = app.icon;
           const name = app.name[locale];
           const tags = app.tags[locale];
@@ -186,7 +198,7 @@ export function AppsSection() {
           const cls =
             'group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 motion-reduce:transform-none motion-reduce:transition-none dark:border-gray-800 dark:bg-gray-900';
           return (
-            <li key={name} className={i === 0 ? 'sm:col-span-2 xl:col-span-1' : ''}>
+            <li key={name} className={i === 0 || i === 1 ? 'sm:col-span-2 xl:col-span-1' : ''}>
               {app.href ? (
                 app.external ? (
                   <a href={app.href} target="_blank" rel="noopener noreferrer" className={cls} aria-label={`${name}: ${t(`apps.${app.cta}`)}`}>
@@ -204,6 +216,15 @@ export function AppsSection() {
           );
         })}
       </ul>
+      <div className="mt-8 text-center">
+        <Link
+          href={localePath('/portfolio')}
+          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300"
+        >
+          {t('portfolio.viewAll')}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
     </Section>
   );
 }

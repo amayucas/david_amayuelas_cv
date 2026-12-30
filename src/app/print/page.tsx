@@ -6,8 +6,9 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   locale: 'es',
   path: '/print',
-  title: 'Currículum para imprimir',
+  title: 'David Amayuelas Díaz CV',
   description: `Versión para imprimir del currículum de ${profile.name}.`,
+  absoluteTitle: true,
   index: false,
 });
 

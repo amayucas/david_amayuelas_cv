@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { Inter } from 'next/font/google';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import { SiteChrome } from '@/components/layout/SiteChrome';
@@ -6,6 +7,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { defaultDescription, defaultTitle, languageAlternates, ogImage, siteUrl } from '@/lib/seo';
 import { profile } from '@/data/profile';
+import { localeFromPathname } from '@/lib/localePath';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -48,13 +50,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = (await headers()).get('x-pathname') ?? '/';
+  const lang = localeFromPathname(pathname);
+
   return (
-    <html lang="es" className="scroll-smooth" suppressHydrationWarning>
+    <html lang={lang} className="scroll-smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var p=location.pathname;document.documentElement.lang=(p==="/en"||p.indexOf("/en/")===0)?"en":"es";var t=localStorage.getItem("theme");var dark=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",dark);document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){}})();` }} />
       </head>

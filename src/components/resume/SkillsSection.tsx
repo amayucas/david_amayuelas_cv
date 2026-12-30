@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { skillCategories, getSkillsByCategory } from '@/data/skills';
+import { skillCategories, getSkillsByCategory, getSkillName } from '@/data/skills';
 import { Section } from '@/components/ui';
 import { useLanguage } from '@/lib/LanguageContext';
 import type { Skill } from '@/data/skills';
@@ -87,6 +87,11 @@ const categoryIcons: Record<string, React.ReactNode> = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
     </svg>
   ),
+  Producto: (
+    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+    </svg>
+  ),
 };
 
 // Fallback icon so a category without its own entry never renders empty
@@ -96,8 +101,9 @@ const defaultCategoryIcon = (
   </svg>
 );
 
-function SkillChip({ skill, yearsSuffix }: { skill: Skill; yearsSuffix: string }) {
+function SkillChip({ skill, yearsSuffix, locale }: { skill: Skill; yearsSuffix: string; locale: 'es' | 'en' }) {
   const colors = getSkillColors(skill.level);
+  const name = getSkillName(skill, locale);
   
   return (
     <motion.div 
@@ -106,7 +112,7 @@ function SkillChip({ skill, yearsSuffix }: { skill: Skill; yearsSuffix: string }
     >
       <span className={`w-2 h-2 rounded-full ${colors.dot}`} />
       <span className="font-medium text-gray-800 dark:text-gray-200 text-sm">
-        {skill.name}
+        {name}
       </span>
       {skill.yearsOfExperience && (
         <span className="text-xs text-gray-500 dark:text-gray-400 tabular-nums">
@@ -117,7 +123,7 @@ function SkillChip({ skill, yearsSuffix }: { skill: Skill; yearsSuffix: string }
   );
 }
 
-function SkillCategory({ category, index, categoryLabel, yearsSuffix }: { category: string; index: number; categoryLabel: string; yearsSuffix: string }) {
+function SkillCategory({ category, index, categoryLabel, yearsSuffix, locale }: { category: string; index: number; categoryLabel: string; yearsSuffix: string; locale: 'es' | 'en' }) {
   const categorySkills = getSkillsByCategory(category);
   if (categorySkills.length === 0) return null;
 
@@ -141,7 +147,7 @@ function SkillCategory({ category, index, categoryLabel, yearsSuffix }: { catego
       </div>
       <div className="flex flex-wrap gap-2">
         {sortedSkills.map((skill) => (
-          <SkillChip key={skill.name} skill={skill} yearsSuffix={yearsSuffix} />
+          <SkillChip key={getSkillName(skill, locale)} skill={skill} yearsSuffix={yearsSuffix} locale={locale} />
         ))}
       </div>
     </motion.div>
@@ -149,7 +155,7 @@ function SkillCategory({ category, index, categoryLabel, yearsSuffix }: { catego
 }
 
 export function SkillsSection() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
     <Section id="skills" title={t('skills.title')} subtitle={t('skills.subtitle')}>
@@ -175,7 +181,7 @@ export function SkillsSection() {
       {/* Skills Grid - 3 columns on large screens, 2 on medium, 1 on small */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {skillCategories.map((category, index) => (
-          <SkillCategory key={category} category={category} index={index} categoryLabel={t(`category.${category}`)} yearsSuffix={t('skills.yearsSuffix')} />
+          <SkillCategory key={category} category={category} index={index} categoryLabel={t(`category.${category}`)} yearsSuffix={t('skills.yearsSuffix')} locale={locale} />
         ))}
       </div>
     </Section>

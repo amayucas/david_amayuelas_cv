@@ -132,8 +132,8 @@ export const aiBadgeGroups: AIBadgeGroup[] = [
     id: 'microsoft',
     issuer: { es: 'Microsoft Learn', en: 'Microsoft Learn' },
     note: {
-      es: 'Copilot e IA · dic. 2026 · 11 insignias, 2 trofeos y GitHub Copilot Proficient (Credly)',
-      en: 'Copilot and AI · Dec 2026 · 11 badges and 2 trophies in Copilot Studio agent and Copilot Chat learning paths',
+      es: 'Copilot e IA · dic. 2026 · 11 insignias, 2 trofeos, Applied Skills de Copilot Studio y GitHub Copilot Proficient (Credly)',
+      en: 'Copilot and AI · Dec 2026 · 11 badges, 2 trophies, Copilot Studio Applied Skills and GitHub Copilot Proficient (Credly)',
     },
     badges: [
       [
@@ -141,6 +141,28 @@ export const aiBadgeGroups: AIBadgeGroup[] = [
         'https://learn.microsoft.com/es-es/users/davidamayuelas-7669/?username=DAVIDAMAYUELAS-7669&section=activity',
       ],
       ['Microsoft Pro Badge: GitHub Copilot - Proficient', 'https://www.credly.com/badges/c5080cd9-ffa8-4088-b3ba-14deaccecb67'],
+      [
+        'Microsoft Applied Skills: Build an agent in Microsoft Copilot Studio',
+        'https://learn.microsoft.com/api/credentials/share/en-gb/DAVIDAMAYUELAS-7669/789E18EC4E640C3E?sharingId',
+      ],
+    ],
+  },
+  {
+    id: 'linkedin-learning',
+    issuer: { es: 'LinkedIn Learning', en: 'LinkedIn Learning' },
+    note: {
+      es: '2 cursos de IA para nonprofits · 2026 · Microsoft and NetHope',
+      en: '2 AI courses for nonprofits · 2026 · Microsoft and NetHope',
+    },
+    badges: [
+      [
+        'Leveraging AI in Your Nonprofit Organization by Microsoft and NetHope',
+        'https://www.linkedin.com/learning/certificates/4a111b25250e10aa09fafe952cf1df4b919ef1f6c801c4443fb1f9a594df96e0',
+      ],
+      [
+        'Leveraging AI in Your Nonprofit Role by Microsoft and NetHope',
+        'https://www.linkedin.com/learning/certificates/4c8f5a7ea7cf2c2d3d979ad75edce52e69dc2a5c2a920c1eae29ff775605f627',
+      ],
     ],
   },
   {

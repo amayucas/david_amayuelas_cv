@@ -69,7 +69,7 @@ export const aiBadgeGroups: AIBadgeGroup[] = [
   {
     id: 'anthropic',
     issuer: { es: 'Claude Academy (Anthropic)', en: 'Claude Academy (Anthropic)' },
-    note: { es: '21 insignias · 2026', en: '21 badges · 2026' },
+    note: { es: '24 insignias · 2026', en: '24 badges · 2026' },
     badges: [
       ['Claude Code 101', 'https://academy.claude.com/badges/518434a8-0fbc-4fc3-8eeb-23c53687ba2c'],
       ['Teaching AI Fluency', 'https://academy.claude.com/badges/3e6f9db6-af39-4227-897a-96762b947719'],
@@ -92,19 +92,23 @@ export const aiBadgeGroups: AIBadgeGroup[] = [
       ['AI Fluency for creative work', 'https://academy.claude.com/badges/5af47e20-d50e-4776-9e55-5c8930f1f3fb'],
       ['AI Fluency for educators', 'https://academy.claude.com/badges/706bc468-450e-470a-b1c8-920bad0f7970'],
       ['AI Fluency for nonprofits', 'https://academy.claude.com/badges/01289fa2-5bf0-4ec8-8f15-87f5ce5a72db'],
+      ['AI Fluency for small businesses', 'https://academy.claude.com/badges/9a233a20-b962-4424-9e06-1cf73aea1f29'],
+      ['AI Fluency for students', 'https://academy.claude.com/badges/5a9e4891-4198-42dc-9542-5db4281beebf'],
+      ['Building effective human-agent teams (beta)', 'https://academy.claude.com/badges/e5c2d683-de9e-42ac-b750-6a37fa5dce84'],
     ],
   },
   {
     id: 'grok',
     issuer: { es: 'SpaceXSI - Grok University (Accredible)', en: 'SpaceXSI - Grok University (Accredible)' },
     note: {
-      es: '3 credenciales · dic. 2026 · verificadas en grokcredentials.com',
-      en: '3 credentials · Dec 2026 · verified on grokcredentials.com',
+      es: '4 credenciales · dic. 2026 · verificadas en grokcredentials.com',
+      en: '4 credentials · Dec 2026 · verified on grokcredentials.com',
     },
     badges: [
       ['Directing Agents', 'https://grokcredentials.com/1c3f61b8-1165-4569-b9e4-28fecd81681f'],
       ['Introduction to Grok Bot', 'https://grokcredentials.com/5933067d-4b31-40d2-aab5-4a7f14c831c5'],
       ['Grok Bot for Marketing', 'https://grokcredentials.com/86c7525f-a317-4033-8f24-c3015335dcd2'],
+      ['Getting Started With Grok Build', 'https://grokcredentials.com/5749e431-a147-45ba-8b8b-aca679974561'],
     ],
   },
   {

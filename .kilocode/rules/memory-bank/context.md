@@ -1,5 +1,10 @@
 # Memory context
 
+## 2027-01-01 — 4 new AI credentials from 31 Dec 2026
+- Added 4 verified credentials: Getting Started With Grok Build (Grok University now 4) and 3 Claude Academy badges (Anthropic now 24): AI Fluency for small businesses, AI Fluency for students, and Building effective human-agent teams (beta).
+- Issuer cards, `/ia` notes and print certification groups now show Grok University 4 and Claude Academy 24 in Spanish and English.
+- Both 2-page CV PDFs regenerated. PDF title remains `David Amayuelas Díaz CV`.
+
 ## 2026-12-30 — 13 new AI credentials + homepage intro
 - Added 13 verified credentials: 3 SpaceXSI / Grok University (Accredible), 4 Claude Academy badges (Anthropic now 21) and 6 OpenAI Academy badges from 23 Dec 2026 (OpenAI now 17).
 - New Grok University issuer card and logo on `/`, `/en`, `/ia` and `/en/ia`. English issuer cards keep linking to `/en/ia#…`.

@@ -2,8 +2,8 @@
 
 const issuers = [
   { id: 'openai', name: 'OpenAI', detail: { es: '17 insignias', en: '17 badges' } },
-  { id: 'anthropic', name: 'Claude', detail: { es: 'Anthropic · 21 insignias', en: 'Anthropic · 21 badges' } },
-  { id: 'grok', name: 'Grok', detail: { es: 'University · 3 credenciales', en: 'University · 3 credentials' } },
+  { id: 'anthropic', name: 'Claude', detail: { es: 'Anthropic · 24 insignias', en: 'Anthropic · 24 badges' } },
+  { id: 'grok', name: 'Grok', detail: { es: 'University · 4 credenciales', en: 'University · 4 credentials' } },
   { id: 'google', name: 'Google', detail: { es: '10 certificaciones IA', en: '10 AI certifications' } },
   { id: 'microsoft', name: 'Microsoft', detail: { es: 'Copilot · 11 insignias', en: 'Copilot · 11 badges' } },
   { id: 'big-school', name: 'BIG school', detail: { es: 'Desarrollo con IA', en: 'AI Development' } },

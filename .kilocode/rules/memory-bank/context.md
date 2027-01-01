@@ -1,5 +1,15 @@
 # Memory context
 
+## 2027-01-01 — LinkedIn certifications and MCP server guide
+- Added 5 certifications that were on LinkedIn and missing from the site: Microsoft Applied Skills Copilot Studio agent, Gestión de proyectos con Microsoft 365, Samsung Dev Challenge, and two LinkedIn Learning AI-for-nonprofits courses.
+- Microsoft `/ia` group now lists Copilot Studio Applied Skills next to GitHub Copilot Proficient. The two nonprofit AI courses sit in a LinkedIn Learning group on `/ia`.
+- Added the public MCP server guide (`guia-servidor-mcp`) as an AI portfolio project with ES/EN detail pages, homepage card next to Agents from Scratch, OG image, and a fourth line in the CV projects block when it still fits on 2 pages.
+
+## 2027-01-01 — 4 new AI credentials from 31 Dec 2026
+- Added 4 verified credentials: Getting Started With Grok Build (Grok University now 4) and 3 Claude Academy badges (Anthropic now 24): AI Fluency for small businesses, AI Fluency for students, and Building effective human-agent teams (beta).
+- Issuer cards, `/ia` notes and print certification groups now show Grok University 4 and Claude Academy 24 in Spanish and English.
+- Both 2-page CV PDFs regenerated. PDF title remains `David Amayuelas Díaz CV`.
+
 ## 2026-12-30 — 13 new AI credentials + homepage intro
 - Added 13 verified credentials: 3 SpaceXSI / Grok University (Accredible), 4 Claude Academy badges (Anthropic now 21) and 6 OpenAI Academy badges from 23 Dec 2026 (OpenAI now 17).
 - New Grok University issuer card and logo on `/`, `/en`, `/ia` and `/en/ia`. English issuer cards keep linking to `/en/ia#…`.

@@ -22,7 +22,7 @@ export function PrintContent() {
   const title = getLocalizedValue(profile.title, locale) ?? profile.name;
   const location = getLocalizedValue(profile.location, locale) ?? '';
   const summary = getLocalizedValue(profile.summary, locale) ?? '';
-  const cvProjects = ['agents-from-scratch', 'ryanair-lab', 'mymeds']
+  const cvProjects = ['agents-from-scratch', 'guia-servidor-mcp', 'ryanair-lab', 'mymeds']
     .map((slug) => getProjectBySlug(slug))
     .filter((project): project is NonNullable<typeof project> => Boolean(project));
   const printAchievements: Record<string, { es: string[]; en: string[] }> = {

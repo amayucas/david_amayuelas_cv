@@ -107,6 +107,18 @@ const apps: AppItem[] = [
     cta: 'viewCase',
   },
   {
+    name: { es: 'Guía servidor MCP', en: 'MCP Server Guide' },
+    kind: 'own',
+    icon: Cpu,
+    image: '/projects/guia-servidor-mcp-thumb.png',
+    accent: 'from-indigo-600 to-violet-600',
+    es: 'Guía práctica en español para construir un servidor MCP desde cero, con el mismo cuaderno en Python y TypeScript sobre SQLite.',
+    en: 'Practical Spanish guide to building an MCP server from scratch, with the same notebook in Python and TypeScript over SQLite.',
+    tags: { es: ['MCP', 'Python', 'TypeScript'], en: ['MCP', 'Python', 'TypeScript'] },
+    href: '/portfolio/guia-servidor-mcp',
+    cta: 'viewProject',
+  },
+  {
     name: { es: 'IoT Energy Efficiency Monitoring', en: 'IoT Energy Efficiency Monitoring' },
     kind: 'academic',
     icon: Cpu,
@@ -136,6 +148,7 @@ const apps: AppItem[] = [
 const homepageAppNames = [
   'Mi Carrefour',
   'Agents from Scratch',
+  'Guía servidor MCP',
   'App interna de RR. HH. · Carrefour',
   'IMbox.me',
 ];

@@ -323,6 +323,100 @@ print(agent.run("What is 19 + 23?").output)`,
     ],
   },
   {
+    id: 'proj-7',
+    slug: 'guia-servidor-mcp',
+    title: { es: 'Guía servidor MCP', en: 'MCP Server Guide' },
+    description: {
+      es: 'Guía práctica en español para construir un servidor MCP desde cero, con el mismo cuaderno de notas y tareas en Python y TypeScript sobre SQLite.',
+      en: 'Practical Spanish guide to building an MCP server from scratch, with the same notes-and-tasks notebook implemented in Python and TypeScript over SQLite.',
+    },
+    longDescription: {
+      es: 'Guía práctica, en español, para construir un servidor Model Context Protocol desde cero. El repositorio incluye dos implementaciones del mismo cuaderno personal, Cuaderno: una en Python y otra en TypeScript. Las dos guardan notas y tareas en SQLite, exponen tools, resources y prompts, y se pueden probar sin claves de API. Cubre tests, CI, hosts como Claude Desktop, Cursor y VS Code, MCP Inspector, seguridad y publicación. No hay demo alojada: el código fuente está en GitHub.',
+      en: 'Practical Spanish guide to building a Model Context Protocol server from scratch. The repository includes two implementations of the same personal notebook, Cuaderno: one in Python and one in TypeScript. Both store notes and tasks in SQLite, expose tools, resources and prompts, and can be tried without API keys. It covers tests, CI, hosts such as Claude Desktop, Cursor and VS Code, MCP Inspector, security and publishing. There is no hosted demo: the source code is on GitHub.',
+    },
+    thumbnail: '/projects/guia-servidor-mcp-thumb.png',
+    ogImage: '/projects/og/guia-servidor-mcp.png',
+    images: [],
+    technologies: ['MCP', 'Python', 'TypeScript', 'SQLite', 'Zod'],
+    category: { es: 'IA', en: 'AI' },
+    role: { es: 'Developer', en: 'Developer' },
+    duration: { es: 'Ene 2027', en: 'Jan 2027' },
+    githubUrl: 'https://github.com/amayucas/guia-servidor-mcp',
+    featured: true,
+    highlights: {
+      es: [
+        'Mismo servidor Cuaderno en Python y TypeScript, con notas y tareas en SQLite',
+        'Tools, resources y prompts: crear y buscar notas, listar tareas, resumir y planificar el día',
+        'Tests con un cliente MCP en el mismo proceso; CI en GitHub Actions y Origin',
+        'Conexión a Claude Desktop, Cursor y VS Code, y prueba con MCP Inspector',
+        'Seguridad: mínimo privilegio, validación, secretos fuera del código y HTTP solo en localhost',
+        'Publicación como paquete local o servicio remoto, incluido el registro MCP',
+      ],
+      en: [
+        'The same Cuaderno server in Python and TypeScript, with notes and tasks in SQLite',
+        'Tools, resources and prompts: create and search notes, list tasks, summarise and plan the day',
+        'Tests with an MCP client in the same process; CI on GitHub Actions and Origin',
+        'Connect to Claude Desktop, Cursor and VS Code, and try the server with MCP Inspector',
+        'Security: least privilege, input validation, secrets kept out of code, and HTTP on localhost only',
+        'Publishing as a local package or remote service, including the MCP Registry',
+      ],
+    },
+    architecture: {
+      title: { es: 'Piezas de MCP', en: 'MCP pieces' },
+      layers: [
+        {
+          name: 'Host',
+          description: {
+            es: 'La aplicación que usa la persona: Claude Desktop, Cursor o VS Code.',
+            en: 'The application the person uses: Claude Desktop, Cursor or VS Code.',
+          },
+          items: ['Claude Desktop', 'Cursor', 'VS Code'],
+        },
+        {
+          name: 'MCP client',
+          description: {
+            es: 'La parte del host que habla MCP. Hay un cliente por cada servidor conectado.',
+            en: 'The part of the host that speaks MCP. There is one client per connected server.',
+          },
+          items: ['stdio', 'Streamable HTTP'],
+        },
+        {
+          name: 'Cuaderno server',
+          description: {
+            es: 'Tools para actuar, resources de lectura y prompts que la persona elige por nombre.',
+            en: 'Tools to act, read-only resources, and prompts the person picks by name.',
+          },
+          items: ['tools', 'resources', 'prompts'],
+        },
+        {
+          name: 'SQLite',
+          description: {
+            es: 'Notas y tareas en un fichero local. Por defecto data/cuaderno.db; CUADERNO_DB cambia la ruta.',
+            en: 'Notes and tasks in a local file. Default path data/cuaderno.db; CUADERNO_DB changes it.',
+          },
+          items: ['notes', 'tasks'],
+        },
+      ],
+    },
+    codeSamples: [
+      {
+        title: {
+          es: 'Servidor mínimo con MCPServer, del README',
+          en: 'Minimal MCPServer example from the README',
+        },
+        file: 'README.md',
+        code: `from mcp.server import MCPServer
+
+mcp = MCPServer("Cuaderno")
+
+@mcp.tool()
+def create_note(title: str, body: str) -> str:
+    """Guarda una nota personal."""
+    return f"Guardada: {title}"`,
+      },
+    ],
+  },
+  {
     id: 'proj-1',
     slug: 'ryanair-lab',
     title: { es: 'Ryanair Finder (iOS)', en: 'Ryanair Finder (iOS)' },

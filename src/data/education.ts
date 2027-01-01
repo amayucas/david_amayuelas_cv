@@ -593,6 +593,87 @@ export const certifications: Certification[] = [
     credentialId: 'f9352c52-35c7-4718-8af8-5bf082de192c',
     credentialUrl: 'https://www.credential.net/f9352c52-35c7-4718-8af8-5bf082de192c',
   },
+  {
+    id: 'cert-63',
+    name: { es: 'Getting Started With Grok Build', en: 'Getting Started With Grok Build' },
+    issuer: { es: 'SpaceXSI - Grok University (Accredible)', en: 'SpaceXSI - Grok University (Accredible)' },
+    date: '2026-12',
+    credentialId: '5749e431-a147-45ba-8b8b-aca679974561',
+    credentialUrl: 'https://grokcredentials.com/5749e431-a147-45ba-8b8b-aca679974561',
+  },
+  {
+    id: 'cert-64',
+    name: { es: 'AI Fluency for small businesses', en: 'AI Fluency for small businesses' },
+    issuer: { es: 'Claude Academy (Anthropic)', en: 'Claude Academy (Anthropic)' },
+    date: '2026-12',
+    credentialId: '9a233a20-b962-4424-9e06-1cf73aea1f29',
+    credentialUrl: 'https://academy.claude.com/badges/9a233a20-b962-4424-9e06-1cf73aea1f29',
+  },
+  {
+    id: 'cert-65',
+    name: { es: 'AI Fluency for students', en: 'AI Fluency for students' },
+    issuer: { es: 'Claude Academy (Anthropic)', en: 'Claude Academy (Anthropic)' },
+    date: '2026-12',
+    credentialId: '5a9e4891-4198-42dc-9542-5db4281beebf',
+    credentialUrl: 'https://academy.claude.com/badges/5a9e4891-4198-42dc-9542-5db4281beebf',
+  },
+  {
+    id: 'cert-66',
+    name: { es: 'Building effective human-agent teams (beta)', en: 'Building effective human-agent teams (beta)' },
+    issuer: { es: 'Claude Academy (Anthropic)', en: 'Claude Academy (Anthropic)' },
+    date: '2026-12',
+    credentialId: 'e5c2d683-de9e-42ac-b750-6a37fa5dce84',
+    credentialUrl: 'https://academy.claude.com/badges/e5c2d683-de9e-42ac-b750-6a37fa5dce84',
+  },
+  {
+    id: 'cert-67',
+    name: {
+      es: 'Microsoft Applied Skills: Build an agent in Microsoft Copilot Studio',
+      en: 'Microsoft Applied Skills: Build an agent in Microsoft Copilot Studio',
+    },
+    issuer: { es: 'Microsoft', en: 'Microsoft' },
+    date: '2026-12',
+    credentialId: '789E18EC4E640C3E',
+    credentialUrl: 'https://learn.microsoft.com/api/credentials/share/en-gb/DAVIDAMAYUELAS-7669/789E18EC4E640C3E?sharingId',
+  },
+  {
+    id: 'cert-68',
+    name: {
+      es: 'Gestión de proyectos con Microsoft 365',
+      en: 'Gestión de proyectos con Microsoft 365',
+    },
+    issuer: { es: 'LinkedIn Learning', en: 'LinkedIn Learning' },
+    date: '2026-10',
+    credentialUrl: 'https://www.linkedin.com/learning/certificates/61fc0b5b402820aa25679a0f106e3e0a7a7154fa5e47a87820cd36c223b6703c',
+  },
+  {
+    id: 'cert-69',
+    name: { es: 'Dev Challenge', en: 'Dev Challenge' },
+    issuer: { es: 'Samsung Innovation Campus', en: 'Samsung Innovation Campus' },
+    date: '2026-10',
+    credentialId: '9acee1ef-8689-4ba3-91a1-b2e37831430c',
+    credentialUrl: 'https://credsverse.com/credentials/9acee1ef-8689-4ba3-91a1-b2e37831430c',
+  },
+  {
+    id: 'cert-70',
+    name: {
+      es: 'Leveraging AI in Your Nonprofit Organization by Microsoft and NetHope',
+      en: 'Leveraging AI in Your Nonprofit Organization by Microsoft and NetHope',
+    },
+    issuer: { es: 'LinkedIn Learning', en: 'LinkedIn Learning' },
+    date: '2026-10',
+    credentialUrl: 'https://www.linkedin.com/learning/certificates/4a111b25250e10aa09fafe952cf1df4b919ef1f6c801c4443fb1f9a594df96e0',
+  },
+  {
+    id: 'cert-71',
+    name: {
+      es: 'Leveraging AI in Your Nonprofit Role by Microsoft and NetHope',
+      en: 'Leveraging AI in Your Nonprofit Role by Microsoft and NetHope',
+    },
+    issuer: { es: 'LinkedIn Learning', en: 'LinkedIn Learning' },
+    date: '2026-09',
+    credentialUrl: 'https://www.linkedin.com/learning/certificates/4c8f5a7ea7cf2c2d3d979ad75edce52e69dc2a5c2a920c1eae29ff775605f627',
+  },
 ];
 
 export const awards: Award[] = [];
@@ -605,8 +686,8 @@ export const printCertificationGroups: Array<{
   {
     title: { es: 'Móvil y desarrollo', en: 'Mobile and development' },
     body: {
-      es: 'Advanced Kotlin (KeepCoding, 2018); Mobile Apps (Actívate con Google, 2017); Django + Python & REST (KeepCoding, 2018); JavaScript + Node.js + Express + MongoDB (KeepCoding, 2018); Microsoft Pro Badge: GitHub Copilot – Proficient (2026).',
-      en: 'Advanced Kotlin (KeepCoding, 2018); Mobile Apps (Actívate con Google, 2017); Django + Python & REST (KeepCoding, 2018); JavaScript + Node.js + Express + MongoDB (KeepCoding, 2018); Microsoft Pro Badge: GitHub Copilot – Proficient (2026).',
+      es: 'Advanced Kotlin (KeepCoding, 2018); Mobile Apps (Actívate con Google, 2017); Django + Python & REST (KeepCoding, 2018); JavaScript + Node.js + Express + MongoDB (KeepCoding, 2018); Microsoft Pro Badge: GitHub Copilot – Proficient (2026); Microsoft Applied Skills: Build an agent in Microsoft Copilot Studio (2026); Gestión de proyectos con Microsoft 365 (LinkedIn Learning, 2026); Dev Challenge (Samsung Innovation Campus, 2026).',
+      en: 'Advanced Kotlin (KeepCoding, 2018); Mobile Apps (Actívate con Google, 2017); Django + Python & REST (KeepCoding, 2018); JavaScript + Node.js + Express + MongoDB (KeepCoding, 2018); Microsoft Pro Badge: GitHub Copilot – Proficient (2026); Microsoft Applied Skills: Build an agent in Microsoft Copilot Studio (2026); Gestión de proyectos con Microsoft 365 (LinkedIn Learning, 2026); Dev Challenge (Samsung Innovation Campus, 2026).',
     },
   },
   {
@@ -619,8 +700,8 @@ export const printCertificationGroups: Array<{
   {
     title: { es: 'IA', en: 'AI' },
     body: {
-      es: 'Certificado de Desarrollo con IA (BIG school, 2026); Google AI: AI for App Building y certificados asociados (2026); OpenAI Academy: 17 insignias, entre ellas AI Foundations, Agents and Workflows, Codex y Design and Build Agentic Systems (2026); Claude Academy: 21 insignias, entre ellas Claude Code 101, Claude 101 y AI Fluency (2026); Grok University: 3 credenciales, entre ellas Directing Agents e Introduction to Grok Bot (2026).',
-      en: 'AI Development Certification (BIG school, 2026); Google AI: AI for App Building and related certificates (2026); OpenAI Academy: 17 badges, including AI Foundations, Agents and Workflows, Codex and Design and Build Agentic Systems (2026); Claude Academy: 21 badges, including Claude Code 101, Claude 101 and AI Fluency (2026); Grok University: 3 credentials, including Directing Agents and Introduction to Grok Bot (2026).',
+      es: 'Certificado de Desarrollo con IA (BIG school, 2026); Google AI: AI for App Building y certificados asociados (2026); OpenAI Academy: 17 insignias, entre ellas AI Foundations, Agents and Workflows, Codex y Design and Build Agentic Systems (2026); Claude Academy: 24 insignias, entre ellas Claude Code 101, Claude 101 y AI Fluency (2026); Grok University: 4 credenciales, entre ellas Directing Agents e Introduction to Grok Bot (2026); LinkedIn Learning: Leveraging AI in Your Nonprofit Organization y Leveraging AI in Your Nonprofit Role, by Microsoft and NetHope (2026).',
+      en: 'AI Development Certification (BIG school, 2026); Google AI: AI for App Building and related certificates (2026); OpenAI Academy: 17 badges, including AI Foundations, Agents and Workflows, Codex and Design and Build Agentic Systems (2026); Claude Academy: 24 badges, including Claude Code 101, Claude 101 and AI Fluency (2026); Grok University: 4 credentials, including Directing Agents and Introduction to Grok Bot (2026); LinkedIn Learning: Leveraging AI in Your Nonprofit Organization and Leveraging AI in Your Nonprofit Role, by Microsoft and NetHope (2026).',
     },
   },
   {

@@ -29,9 +29,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
-            <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-4">
+            <p className="font-bold text-lg text-gray-900 dark:text-white mb-4">
               {profile.name}
-            </h3>
+            </p>
             <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
               {getLocalizedValue(profile.title, locale) ?? ''}
             </p>
@@ -42,9 +42,9 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-4">
+            <p className="font-semibold text-gray-900 dark:text-white mb-4">
               {t('footer.quickLinks')}
-            </h3>
+            </p>
             <ul className="space-y-2">
               {footerLinks.map((link) => (
                 <li key={link.href}>
@@ -61,9 +61,9 @@ export function Footer() {
 
           {/* Connect */}
           <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-4">
+            <p className="font-semibold text-gray-900 dark:text-white mb-4">
               {t('footer.connect')}
-            </h3>
+            </p>
             <div className="flex gap-4">
               {socialLinks.map(({ href, icon: Icon, label }) => (
                 <a

@@ -2,7 +2,10 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Container } from '@/components/ui';
 import { ProjectDetail } from '@/components/portfolio';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { ProjectJsonLd } from '@/components/seo/ProjectJsonLd';
 import { projects, getProjectBySlug } from '@/data/projects';
+import { getLocalizedValue } from '@/lib/localized';
 import { projectPageMetadata } from '@/lib/projectMetadata';
 
 interface ProjectPageProps {
@@ -28,8 +31,19 @@ export default async function EnglishProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const title = getLocalizedValue(project.title, 'en') ?? project.slug;
+
   return (
     <Container size="lg" className="py-12">
+      <BreadcrumbJsonLd
+        locale="en"
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+          { name: title, path: `/portfolio/${project.slug}` },
+        ]}
+      />
+      <ProjectJsonLd project={project} locale="en" />
       <ProjectDetail project={project} />
     </Container>
   );

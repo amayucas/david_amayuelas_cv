@@ -131,7 +131,7 @@ function SkillCategory({ category, index, categoryLabel, yearsSuffix, locale }: 
   const sortedSkills = [...categorySkills].sort((a, b) => b.level - a.level);
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.05 }}
       viewport={{ once: true }}

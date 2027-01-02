@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Building2, Cpu, ExternalLink, HeartPulse, Plane, ShoppingBag, Truck, Users } from 'lucide-react';
 import { Section } from '@/components/ui';
@@ -172,9 +173,16 @@ export function AppsSection() {
               <div className={`flex items-center justify-between bg-gradient-to-br ${app.accent} p-5 text-white`}>
                 <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-md">
                   {app.logo ? (
-                    <img src={app.logo} alt="" width={64} height={64} loading="lazy" className="h-full w-full object-contain p-2" />
+                    <Image
+                      src={app.logo}
+                      alt=""
+                      width={64}
+                      height={64}
+                      unoptimized={app.logo.endsWith('.svg')}
+                      className="h-full w-full object-contain p-2"
+                    />
                   ) : app.image ? (
-                    <img src={app.image} alt="" width={64} height={64} loading="lazy" className="h-full w-full object-cover" />
+                    <Image src={app.image} alt="" width={64} height={64} className="h-full w-full object-cover" />
                   ) : (
                     <Icon className="h-8 w-8 text-gray-800" aria-hidden="true" />
                   )}

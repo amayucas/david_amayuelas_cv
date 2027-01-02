@@ -6,15 +6,17 @@ interface SectionProps {
   title?: string;
   subtitle?: string;
   className?: string;
+  headingLevel?: 'h1' | 'h2';
 }
 
-export function Section({ children, id, title, subtitle, className }: SectionProps) {
+export function Section({ children, id, title, subtitle, className, headingLevel = 'h2' }: SectionProps) {
+  const Heading = headingLevel;
   return (
     <section id={id} className={cn('py-16', className)}>
       {(title || subtitle) && (
         <div className="mb-10">
           {title && (
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{title}</h2>
+            <Heading className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{title}</Heading>
           )}
           {subtitle && (
             <p className="text-lg text-gray-600 dark:text-gray-400">{subtitle}</p>

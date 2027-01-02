@@ -33,6 +33,7 @@ export const profile: Profile = {
   website: 'https://david-amayuelas-cv.vercel.app',
   linkedin: 'https://www.linkedin.com/in/amayuelas',
   github: 'https://github.com/amayucas',
+  twitter: 'https://x.com/amayucas',
   summary: {
     es: 'Llevo más de 7 años construyendo y entregando producto. En Mi Carrefour, una app con millones de usuarios, hago de Tech Product Owner y me ocupo del descubrimiento, la gestión del backlog y las historias de usuario, la integración de SDKs y APIs y la entrega. La estabilidad de la app pasó del 50% a cerca del 99%, y hago seguimiento de adopción y retención con GA4. Fuera del trabajo desarrollo agentes de IA y RAG en proyectos propios. Abierto a posiciones de Forward Deployed Engineer, Senior Mobile Developer, Tech Product Owner, iOS Developer y Android Developer, en Madrid o en remoto desde España.',
     en: 'I have spent more than 7 years building and shipping product. At Mi Carrefour, an app used by millions of people, I work as Tech Product Owner and handle discovery, backlog management and user stories, SDK and API integration, and delivery. App stability rose from 50% to around 99%, and I track adoption and retention with GA4. Outside of work I build AI agents and RAG systems in personal projects. Open to Forward Deployed Engineer, Senior Mobile Developer, Tech Product Owner, iOS Developer, and Android Developer roles, in Madrid or remote from Spain.',

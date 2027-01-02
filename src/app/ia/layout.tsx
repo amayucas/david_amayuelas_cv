@@ -1,14 +1,25 @@
 import type { Metadata } from 'next';
-import { profile } from '@/data/profile';
-import { pageMetadata } from '@/lib/seo';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { pageCopy, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   locale: 'es',
   path: '/ia',
-  title: 'Inteligencia Artificial',
-  description: `Conocimientos, certificaciones y proyectos propios de IA de ${profile.name}.`,
+  title: pageCopy.ia.es.title,
+  description: pageCopy.ia.es.description,
 });
 
 export default function IALayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        locale="es"
+        items={[
+          { name: 'Inicio', path: '/' },
+          { name: 'Inteligencia Artificial', path: '/ia' },
+        ]}
+      />
+      {children}
+    </>
+  );
 }

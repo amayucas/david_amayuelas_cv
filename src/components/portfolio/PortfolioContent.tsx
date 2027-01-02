@@ -12,6 +12,7 @@ export function PortfolioContent() {
       <Section
         title={t('portfolio.title')}
         subtitle={t('portfolio.subtitle')}
+        headingLevel="h1"
       >
         <ProjectGrid showFilters />
       </Section>

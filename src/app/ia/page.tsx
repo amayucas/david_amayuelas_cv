@@ -30,6 +30,7 @@ export default function IAPage() {
             : 'AI certifications, knowledge and personal projects. Exploration and content creation, not professional AI/ML experience in mobile apps.'
         }
         className="scroll-mt-20"
+        headingLevel="h1"
       >
         <div className="mb-8 flex items-start gap-4 rounded-2xl border border-violet-200 bg-violet-50 p-5 dark:border-violet-900 dark:bg-violet-950/40">
           <BrainCircuit className="mt-1 h-8 w-8 shrink-0 text-violet-700 dark:text-violet-300" aria-hidden="true" />
@@ -44,7 +45,7 @@ export default function IAPage() {
           <AIIssuerLogos locale={locale} />
         </div>
 
-        <h3 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">{es ? 'Conocimientos' : 'Knowledge'}</h3>
+        <h2 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">{es ? 'Conocimientos' : 'Knowledge'}</h2>
         <ul className="mb-10 grid gap-5 sm:grid-cols-2" role="list">
           {aiKnowledge.map((item) => (
             <li
@@ -57,12 +58,12 @@ export default function IAPage() {
           ))}
         </ul>
 
-        <h3 className="mb-6 text-xl font-bold text-gray-900 dark:text-white">
+        <h2 className="mb-6 text-xl font-bold text-gray-900 dark:text-white">
           {es ? 'Certificaciones de IA' : 'AI certifications'}
-        </h3>
+        </h2>
         {aiBadgeGroups.map((group) => (
           <div key={group.id} id={group.id} className="mb-10 scroll-mt-24">
-            <h4 className="flex items-center gap-3 text-lg font-bold text-gray-900 dark:text-white"><AIIssuerMark id={group.id} className="h-8 w-8" />{group.issuer[locale]}</h4>
+            <h3 className="flex items-center gap-3 text-lg font-bold text-gray-900 dark:text-white"><AIIssuerMark id={group.id} className="h-8 w-8" />{group.issuer[locale]}</h3>
             <p className="mb-5 mt-3 text-sm text-gray-600 dark:text-gray-300">{group.note[locale]}</p>
             <ul className="grid gap-3 sm:grid-cols-2" role="list">
               {group.badges.map(([name, href]) => (
@@ -72,7 +73,7 @@ export default function IAPage() {
                 >
                   <AIIssuerMark id={group.id} className="mt-0.5 h-7 w-7" />
                   <div>
-                    <h5 className="font-semibold text-gray-900 dark:text-white">{name}</h5>
+                    <h4 className="font-semibold text-gray-900 dark:text-white">{name}</h4>
                     <a
                       href={href}
                       target="_blank"
@@ -89,7 +90,7 @@ export default function IAPage() {
           </div>
         ))}
 
-        <h3 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">{es ? 'Proyectos IA' : 'AI projects'}</h3>
+        <h2 className="mb-4 text-xl font-bold text-gray-900 dark:text-white">{es ? 'Proyectos IA' : 'AI projects'}</h2>
         <ul className="grid gap-5 sm:grid-cols-3" role="list">
           {aiProjects.map((project) => {
             const external = project.href.startsWith('http');
@@ -97,9 +98,11 @@ export default function IAPage() {
               'group flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 motion-reduce:transform-none dark:border-gray-800 dark:bg-gray-900';
             const content = (
               <>
-                <h4 className="font-bold text-gray-900 dark:text-white">{project.title[locale]}</h4>
+                <h3 className="font-bold text-gray-900 dark:text-white">{project.title[locale]}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-gray-600 dark:text-gray-300">{project.desc[locale]}</p>
-                <span className="mt-4 text-sm font-semibold text-blue-700 dark:text-blue-300">{es ? 'Ver' : 'View'} →</span>
+                <span className="mt-4 text-sm font-semibold text-blue-700 dark:text-blue-300">
+                  {es ? `Ver ${project.title.es}` : `View ${project.title.en}`} →
+                </span>
               </>
             );
 

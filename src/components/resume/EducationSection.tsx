@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { GraduationCap, MapPin, Award } from 'lucide-react';
 import { education } from '@/data/education';
@@ -24,7 +25,7 @@ export function EducationSection() {
           return (
             <motion.div
               key={edu.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
@@ -34,9 +35,12 @@ export function EducationSection() {
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0 overflow-hidden">
                       {edu.schoolLogo ? (
-                        <img
+                        <Image
                           src={edu.schoolLogo}
                           alt={school}
+                          width={48}
+                          height={48}
+                          unoptimized={edu.schoolLogo.endsWith('.svg')}
                           className="object-contain w-full h-full p-1"
                         />
                       ) : (

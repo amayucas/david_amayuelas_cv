@@ -19,7 +19,7 @@ export function ExperienceTimeline() {
           {experience.map((exp, index) => (
             <motion.div
               key={exp.id}
-              initial={{ opacity: 0, x: -20 }}
+              initial={false}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}

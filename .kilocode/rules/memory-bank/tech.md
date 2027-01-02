@@ -136,8 +136,8 @@ bun typecheck      # Run TypeScript type checking
 
 ### Image Optimization
 
-- Uses Next.js `Image` component for optimization
-- Profile photo and project screenshots should be optimized
+- Uses Next.js `Image` component for the profile photo, project images and local logos
+- Open Graph images stay 1200×630; project pages use per-project OG files when present
 - SVG for icons via Lucide
 
 ### Bundle Size

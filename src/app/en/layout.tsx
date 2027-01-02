@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { descriptions, languageAlternates, ogImages, titles } from '@/lib/seo';
+import { descriptions, languageAlternates, ogImages, titles, twitterHandle } from '@/lib/seo';
 import { profile } from '@/data/profile';
 
 export const metadata: Metadata = {
@@ -8,24 +8,37 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description: descriptions.en,
+  keywords: [
+    'David Amayuelas',
+    'David Amayuelas Díaz',
+    'Senior Mobile Developer',
+    'iOS Developer',
+    'Android Developer',
+    'Tech Product Owner',
+    'Forward Deployed Engineer',
+    'Madrid',
+  ],
   alternates: {
-    canonical: '/en',
+    canonical: languageAlternates('/').languages.en,
     languages: languageAlternates('/').languages,
   },
   openGraph: {
     title: titles.en,
     description: descriptions.en,
     type: 'profile',
-    url: '/en',
+    url: languageAlternates('/').languages.en,
     locale: 'en_US',
+    alternateLocale: ['es_ES'],
     siteName: profile.name,
     images: [ogImages.en],
   },
   twitter: {
     card: 'summary_large_image',
+    site: twitterHandle,
+    creator: twitterHandle,
     title: titles.en,
     description: descriptions.en,
-    images: [ogImages.en.url],
+    images: [{ url: ogImages.en.url, alt: ogImages.en.alt }],
   },
 };
 

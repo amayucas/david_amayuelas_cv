@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, ArrowRight } from 'lucide-react';
@@ -23,7 +24,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
@@ -33,10 +34,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
     >
       <div className="relative h-48 bg-gradient-to-br from-blue-500 to-purple-600 overflow-hidden">
         {project.thumbnail ? (
-          <img
+          <Image
             src={project.thumbnail}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+            alt={title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
@@ -84,9 +87,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="p-6">
         <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className="font-semibold text-lg text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+          <h2 className="font-semibold text-lg text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
             {title}
-          </h3>
+          </h2>
           <Badge variant="secondary" size="sm">{String(category)}</Badge>
         </div>
 
@@ -112,6 +115,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           className="inline-flex items-center text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
         >
           {project.caseStudy ? t('portfolio.viewCaseStudy') : t('portfolio.viewDetails')}
+          <span className="sr-only">: {title}</span>
           <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>

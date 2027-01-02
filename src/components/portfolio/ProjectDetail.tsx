@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Github, Calendar, User, CheckCircle, Lock, CalendarClock, Mail } from 'lucide-react';
@@ -38,15 +39,18 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className="relative h-64 md:h-96 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl overflow-hidden mb-8"
           >
             {project.thumbnail ? (
-              <img
+              <Image
                 src={project.thumbnail}
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover"
+                alt={title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="object-cover"
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">
@@ -58,7 +62,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4"
@@ -67,7 +71,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="text-lg text-gray-600 dark:text-gray-400 mb-6"
@@ -76,7 +80,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
             className="mb-8"
@@ -95,7 +99,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
             className="mb-8"
@@ -145,7 +149,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2 }}
           className="lg:col-span-1"

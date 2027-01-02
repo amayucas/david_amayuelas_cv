@@ -1,5 +1,11 @@
 # Memory context
 
+## 2027-01-02 — Technical and on-page SEO
+- Audited and completed SEO for the bilingual CV site: unique ES/EN titles and descriptions, absolute canonicals, hreflang with x-default, Open Graph/Twitter cards, sitemap without noindex print URLs, robots.txt, and JSON-LD.
+- Homepage structured data now includes WebSite, ProfilePage and Person with sameAs LinkedIn, GitHub and X. Inner pages add BreadcrumbList; project pages add CreativeWork or SoftwareSourceCode.
+- Portfolio and `/ia` use a single h1. Project images have descriptive alt text. Profile photo and content images use next/image. Intro letters stay visible for LCP while the same animation still plays. Print pages remain noindex. Added a bilingual 404 page.
+- Google Search Console verification still needs a token from David; none was invented.
+
 ## 2027-01-01 — LinkedIn certifications and MCP server guide
 - Added 5 certifications that were on LinkedIn and missing from the site: Microsoft Applied Skills Copilot Studio agent, Gestión de proyectos con Microsoft 365, Samsung Dev Challenge, and two LinkedIn Learning AI-for-nonprofits courses.
 - Microsoft `/ia` group now lists Copilot Studio Applied Skills next to GitHub Copilot Proficient. The two nonprofit AI courses sit in a LinkedIn Learning group on `/ia`.

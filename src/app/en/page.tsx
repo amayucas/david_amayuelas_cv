@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMetadata({
   title: titles.en,
   description: descriptions.en,
   absoluteTitle: true,
+  ogType: 'profile',
 });
 
 export default function EnglishHomePage() {

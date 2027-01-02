@@ -1,15 +1,26 @@
 import type { Metadata } from 'next';
-import { profile } from '@/data/profile';
 import { PortfolioContent } from '@/components/portfolio/PortfolioContent';
-import { pageMetadata } from '@/lib/seo';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { pageCopy, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   locale: 'es',
   path: '/portfolio',
-  title: 'Portfolio',
-  description: `Proyectos y trabajos de ${profile.name}: Mi Carrefour, apps propias y otros desarrollos.`,
+  title: pageCopy.portfolio.es.title,
+  description: pageCopy.portfolio.es.description,
 });
 
 export default function PortfolioPage() {
-  return <PortfolioContent />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        locale="es"
+        items={[
+          { name: 'Inicio', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+        ]}
+      />
+      <PortfolioContent />
+    </>
+  );
 }

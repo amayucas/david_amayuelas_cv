@@ -29,7 +29,7 @@ export function ArchitectureDiagram({ title, layers }: ArchitectureDiagramProps)
           return (
             <div key={layer.name}>
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.08 }}
                 viewport={{ once: true }}

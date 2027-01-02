@@ -63,7 +63,7 @@ export function Header() {
             <button
               onClick={toggleLanguage}
               className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white border border-gray-300 dark:border-gray-700 rounded-lg transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
-              aria-label="Toggle language"
+              aria-label={locale === 'es' ? 'Cambiar idioma' : 'Switch language'}
             >
               <Globe className="w-4 h-4" />
               {locale === 'es' ? 'EN' : 'ES'}

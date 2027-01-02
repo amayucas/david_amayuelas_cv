@@ -12,6 +12,9 @@ src/
 │   │   ├── page.tsx        # Portfolio grid page
 │   │   └── [slug]/page.tsx # Project detail page
 │   ├── print/page.tsx      # Print-optimized view
+│   ├── not-found.tsx       # Bilingual 404
+│   ├── sitemap.ts          # Sitemap with hreflang alternates
+│   ├── robots.ts           # robots.txt
 │   ├── en/                 # English locale routes mirroring the Spanish URLs
 │   └── api/
 │       ├── contact/route.ts   # Contact form handler
@@ -39,6 +42,7 @@ src/
 │   │   ├── ProjectCard.tsx
 │   │   ├── ProjectFilters.tsx
 │   │   └── ProjectDetail.tsx
+│   ├── seo/                # JSON-LD for profile, breadcrumbs and projects
 │   ├── contact/            # Contact components
 │   │   ├── ContactForm.tsx
 │   │   ├── ContactSection.tsx
@@ -63,6 +67,7 @@ src/
 └── lib/
     ├── utils.ts            # Utility functions
     ├── localePath.ts       # Spanish/English URL helpers
+    ├── seo.ts              # Titles, descriptions, canonicals, hreflang, OG
     └── pdf.ts              # PDF generation helpers
 ```
 

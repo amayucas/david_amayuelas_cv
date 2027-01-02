@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Badge } from '@/components/ui';
@@ -26,9 +27,12 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
       <div className="flex flex-col sm:flex-row sm:items-start gap-4 mb-4">
         <div className="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center flex-shrink-0 overflow-hidden">
           {experience.companyLogo ? (
-            <img
+            <Image
               src={experience.companyLogo}
               alt={experience.company}
+              width={48}
+              height={48}
+              unoptimized={experience.companyLogo.endsWith('.svg')}
               className="object-contain w-full h-full p-1"
             />
           ) : (

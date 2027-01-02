@@ -6,12 +6,19 @@ import { SiteChrome } from '@/components/layout/SiteChrome';
 import { IntroCurtain } from '@/components/layout/IntroCurtain';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { defaultDescription, defaultTitle, languageAlternates, ogImage, siteUrl } from '@/lib/seo';
+import {
+  defaultDescription,
+  defaultTitle,
+  languageAlternates,
+  ogImage,
+  siteUrl,
+  twitterHandle,
+} from '@/lib/seo';
 import { profile } from '@/data/profile';
 import { localeFromPathname } from '@/lib/localePath';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -22,15 +29,18 @@ export const metadata: Metadata = {
   description: defaultDescription,
   keywords: [
     'David Amayuelas',
+    'David Amayuelas Díaz',
     'Senior Mobile Developer',
-    'iOS',
-    'Android',
+    'iOS Developer',
+    'Android Developer',
+    'Tech Product Owner',
+    'Forward Deployed Engineer',
     'SwiftUI',
     'Swift',
     'Mi Carrefour',
     'Madrid',
   ],
-  authors: [{ name: profile.name }],
+  authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
   alternates: languageAlternates('/'),
   robots: { index: true, follow: true },
@@ -38,16 +48,19 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description: defaultDescription,
     type: 'profile',
-    url: '/',
+    url: siteUrl,
     locale: 'es_ES',
+    alternateLocale: ['en_US'],
     siteName: profile.name,
     images: [ogImage],
   },
   twitter: {
     card: 'summary_large_image',
+    site: twitterHandle,
+    creator: twitterHandle,
     title: defaultTitle,
     description: defaultDescription,
-    images: [ogImage.url],
+    images: [{ url: ogImage.url, alt: ogImage.alt }],
   },
 };
 

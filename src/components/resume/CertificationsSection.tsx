@@ -61,7 +61,7 @@ function CertificationCard({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: Math.min(index, 5) * 0.06 }}
       viewport={{ once: true }}

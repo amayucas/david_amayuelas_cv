@@ -47,7 +47,7 @@ export function CaseStudy({ project }: CaseStudyProps) {
   return (
     <div className="mt-12 space-y-12">
       <motion.p
-        initial={{ opacity: 0, y: 12 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
         viewport={{ once: true }}

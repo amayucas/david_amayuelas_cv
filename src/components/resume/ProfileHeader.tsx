@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { Mail, Phone, MapPin, CalendarClock } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { DownloadCvButton } from '@/components/ui/DownloadCvButton';
@@ -17,12 +18,13 @@ export function ProfileHeader() {
     <header className="flex flex-col md:flex-row items-center gap-8 mb-12">
       <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-blue-600 shadow-lg flex-shrink-0 bg-gray-200 dark:bg-gray-700 relative">
         {profile.photo ? (
-          <img
+          <Image
             src={profile.photo}
             alt={profile.name}
             width={160}
             height={160}
-            decoding="async"
+            priority
+            sizes="160px"
             className="w-full h-full object-cover"
           />
         ) : (
